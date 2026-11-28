@@ -89,6 +89,8 @@ alias zsh-time='time zsh -i -c exit'
 ## Claude
 alias reload-claude='make -C ~/.local/share/chezmoi setup-claude-config'
 alias claude-resume='atuin threads resume'  # pick a past session and resume it
+# Re-cache the Bifrost MCP key from 1Password into the keychain (after rotating it in op)
+alias bifrost-rotate='_vk=$(op read "op://HomeLab/bifrost-vk-homelab/credential" </dev/null) && [[ -n $_vk ]] && security add-generic-password -U -s bifrost-vk -a "$USER" -w "$_vk" && echo "bifrost-vk updated from 1Password; reconnect via /mcp" || echo "bifrost-rotate failed (1Password locked?); keychain unchanged"; unset _vk BIFROST_VK'
 
 ## Zellij
 alias zj-a='zellij attach'
