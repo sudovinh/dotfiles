@@ -1,0 +1,6 @@
+# Rex plugins, pinned to a release. Bump the tag to update.
+[".config/rex/rex-obsidian"]
+    type = "archive"
+    url = "https://github.com/sudovinh/rex-obsidian/archive/refs/tags/v0.1.4.tar.gz"
+    exact = true
+    stripComponents = 1

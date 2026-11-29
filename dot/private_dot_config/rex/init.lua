@@ -13,3 +13,11 @@ rex.bind("ctrl+a>r", "client.config.reload")
 
 -- iTerm2 (GlobalKeyMap): shift+enter sends a newline
 rex.bind("shift+enter", "pane.send_key", { key = "ctrl+j" })
+
+-- Obsidian (github.com/sudovinh/rex-obsidian)
+local ok, obsidian = pcall(require, "rex-obsidian")
+if ok then
+  obsidian.setup({})
+else
+  rex.log("error", "rex-obsidian: " .. tostring(obsidian))
+end

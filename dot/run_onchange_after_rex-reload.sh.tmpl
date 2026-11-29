@@ -1,6 +1,7 @@
 #!/bin/bash
-# Check and reload Rex whenever init.lua changes (macOS app or Linux server).
+# Check and reload Rex whenever init.lua or a pinned plugin changes (macOS app or Linux server).
 # init.lua hash: {{ include "private_dot_config/rex/init.lua" | sha256sum }}
+# plugins hash: {{ include ".chezmoiexternal.toml" | sha256sum }}
 set -euo pipefail
 
 {{ if eq .chezmoi.os "darwin" -}}
