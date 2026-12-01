@@ -3,3 +3,5 @@ export PATH=$PATH:$HOME/go/bin
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 # nix-managed tools (flox, etc.)
 export PATH="$HOME/.nix-profile/bin:$PATH"
+# Amber (Rex plugin manager) command
+export PATH="$PATH:$HOME/.local/share/rex/amber/bin"

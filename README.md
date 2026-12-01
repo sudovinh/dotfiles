@@ -107,7 +107,15 @@ Window frames, sidebar width, sessions and other per-machine state aren't synced
 
 `make update` runs `rex-check` first, so you see local changes before chezmoi applies.
 
-On a new machine: run `make`, install Rex, then choose **Reload Config** in Rex.
+On a new machine: run `make`, install Rex, then choose **Reload Config** in Rex and run `amber install`.
+
+Plugins load through [Amber](https://github.com/rawnly/amber). Chezmoi installs it once
+with its `curl` installer to `~/.local/share/rex/amber` and puts `amber` on your `PATH`.
+Declare plugins in `init.lua`; the reload script runs `amber install` after each change.
+Update with `amber update` and `amber self-update`.
+
+[rex-obsidian](https://github.com/sudovinh/rex-obsidian) loads from `~/code/sudovinh/rex-obsidian`
+when that clone exists, else from the latest `0.x` release.
 
 - Prefix: `Ctrl-a` (`Ctrl-a Ctrl-a` sends `Ctrl-a` to the program)
 - Splits: `prefix + |` (right) / `prefix + -` (down)
