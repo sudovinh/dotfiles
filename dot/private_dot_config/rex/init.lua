@@ -14,10 +14,27 @@ rex.bind("ctrl+a>r", "client.config.reload")
 -- iTerm2 (GlobalKeyMap): shift+enter sends a newline
 rex.bind("shift+enter", "pane.send_key", { key = "ctrl+j" })
 
--- Obsidian (github.com/sudovinh/rex-obsidian)
-local ok, obsidian = pcall(require, "rex-obsidian")
+-- Plugins, via Amber (github.com/rawnly/amber). After adding one, run `amber install`.
+local home = os.getenv("HOME")
+
+local function exists(path)
+  local f = io.open(path)
+  if f then
+    f:close()
+  end
+  return f ~= nil
+end
+
+-- rex-obsidian: use the dev clone when it exists, else the latest 0.x release.
+local obsidian = { "sudovinh/rex-obsidian", version = "^0.1.0", opts = {} }
+local obsidian_dev = home .. "/code/sudovinh/rex-obsidian"
+if exists(obsidian_dev .. "/init.lua") then
+  obsidian = { "sudovinh/rex-obsidian", path = obsidian_dev, opts = {} }
+end
+
+local ok, amber = pcall(dofile, home .. "/.local/share/rex/amber/amber.lua")
 if ok then
-  obsidian.setup({})
+  amber.setup({ plugins = { obsidian } })
 else
-  rex.log("error", "rex-obsidian: " .. tostring(obsidian))
+  rex.log("error", "amber: " .. tostring(amber))
 end
