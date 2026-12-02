@@ -122,3 +122,7 @@ alias flox-help='_flox_help'
 
 ## Herdr
 alias herdrrestart='echo "Restarting Herdr server (this kills running Herdr panes)..."; herdr server stop; herdr'
+
+## Rex
+# Pull the rex-obsidian dev clone and reload Rex (the macOS app keeps rex off PATH).
+alias rex-obsidian-pull='git -C ~/code/sudovinh/rex-obsidian pull --ff-only && "${commands[rex]:-$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex}" --autostart=false config reload'
