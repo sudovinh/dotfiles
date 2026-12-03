@@ -9,8 +9,8 @@
 SKILL_PACKAGES := DietrichGebert/ponytail q-qp-p/pstack kunchenguid/no-mistakes vercel-labs/skills
 # Personal-profile-only packages (skipped and cleaned up on PROFILE=work).
 # When adding one, also add its installed skill dirs to MAIN_ONLY_SKILL_DIRS.
-SKILL_PACKAGES_MAIN := latent-spaces/brag
-MAIN_ONLY_SKILL_DIRS := brag brag-slim
+SKILL_PACKAGES_MAIN := latent-spaces/brag nutlope/hallmark meta/astryx lucasmarkes/hairline heydamir/unslop
+MAIN_ONLY_SKILL_DIRS := brag brag-slim hallmark astryx hairline-create hairline-adopt unslop
 
 .PHONY: setup-claude-config
 setup-claude-config:
