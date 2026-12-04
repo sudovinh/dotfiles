@@ -6,7 +6,7 @@
 # ~/.claude/skills, so they survive the symlink cleanup below).
 # obra/superpowers is NOT here: it's installed as the official Claude Code
 # plugin (superpowers@claude-plugins-official).
-SKILL_PACKAGES := DietrichGebert/ponytail q-qp-p/pstack kunchenguid/no-mistakes vercel-labs/skills
+SKILL_PACKAGES := DietrichGebert/ponytail q-qp-p/pstack kunchenguid/no-mistakes vercel-labs/skills agavra/tuicr campfireshuffle/rex-teams
 # Personal-profile-only packages (skipped and cleaned up on PROFILE=work).
 # When adding one, also add its installed skill dirs to MAIN_ONLY_SKILL_DIRS.
 SKILL_PACKAGES_MAIN := latent-spaces/brag nutlope/hallmark meta/astryx lucasmarkes/hairline heydamir/unslop
@@ -155,6 +155,13 @@ setup-claude-config:
 		if [ $$FAILED = 0 ]; then touch "$$STAMP"; fi; \
 	else \
 		echo "Warning: npx not found, skipping skill package install."; \
+	fi
+	@# rexpad (Brewfile go entry) ships its skill in the binary; write it to ~/.claude/skills.
+	@REXPAD=$$(command -v rexpad || echo "$(HOME)/go/bin/rexpad"); \
+	if [ -x "$$REXPAD" ]; then \
+		"$$REXPAD" skill install >/dev/null && echo "rexpad skill installed." || echo "Warning: rexpad skill install failed."; \
+	else \
+		echo "rexpad not installed, skipping its skill (run brew-bundle-default)."; \
 	fi
 	@# Skill prerequisites. The no-mistakes skill needs its Go CLI on PATH.
 	@# The npm package of the same name is unrelated, so use the upstream
