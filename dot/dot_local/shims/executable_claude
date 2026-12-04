@@ -1,0 +1,41 @@
+#!/bin/bash
+# claude: the one entry point for Claude Code, for interactive shells and
+# non-interactive launchers alike (Rex run, rex-teams spawns, cron, scripts).
+#
+# - Runs only a flox-managed CLI: the first */.flox/run/*/bin/claude on PATH,
+#   else the work env's. Refuses any other install (native installer, brew).
+# - Runs `make setup-claude-config` unless already inside Claude Code.
+# - Adds the statline plugin dir.
+#
+# ~/.zshenv puts this directory first on PATH.
+set -euo pipefail
+
+shim_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+work_bin="$HOME/.local/share/chezmoi/flox/work/.flox/run/aarch64-darwin.work-run/bin/claude"
+
+bin=""
+IFS=: read -ra dirs <<<"$PATH"
+for d in "${dirs[@]}"; do
+  [[ -z $d || $d == "$shim_dir" ]] && continue
+  if [[ -x $d/claude && $d/claude == *"/.flox/run/"*"/bin/claude" ]]; then
+    bin="$d/claude"
+    break
+  fi
+done
+[[ -z $bin && -x $work_bin ]] && bin="$work_bin"
+
+if [[ -z $bin ]]; then
+  echo "claude: no flox-managed claude found on PATH or at $work_bin" >&2
+  echo "claude: activate the flox env — check 'flox list'." >&2
+  exit 1
+fi
+
+# The setup step and Claude's own tools expect the flox env's binaries (jq, etc.).
+# Keep this directory first so nested `claude` calls come back through the shim.
+export PATH="$shim_dir:$(dirname "$bin"):$PATH"
+
+if [[ -z ${CLAUDE_CODE_EXECPATH:-} ]]; then
+  make -C "$HOME/.local/share/chezmoi" setup-claude-config 2>/dev/null || true
+fi
+
+exec "$bin" --plugin-dir "$HOME/dev_setup/claude/plugins/statline" "$@"

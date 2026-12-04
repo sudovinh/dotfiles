@@ -122,7 +122,7 @@ source $DEV_DIR/zsh_main
 {{- end }}
 
 # Claude Code settings are materialized by `make setup-claude-config` (see make/claude.mk),
-# which the `claude` shell function runs on every invocation. Do not symlink them here:
+# which ~/.local/shims/claude runs on every invocation. Do not symlink them here:
 # a symlinked settings.json lets in-session changes drift straight into the repo.
 
 # Atuin history search (ctrl-r). Runs after zsh_work/zsh_main so flox has put it on PATH.
