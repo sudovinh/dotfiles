@@ -114,6 +114,9 @@ setup-claude-config:
 	@if [ "$(PROFILE)" != "main" ]; then \
 		echo "Skipping REA skill (profile '$(PROFILE)', personal-only)."; \
 		rm -rf "$(CLAUDE_CONFIG_DIR)/skills/reverse-engineer-anything"; \
+	elif [ -d "$(CLAUDE_CONFIG_DIR)/skills/reverse-engineer-anything" ] \
+		&& [ -n "$$(find "$(CLAUDE_CONFIG_DIR)/.skills-refreshed-$(PROFILE)" -mmin -1440 2>/dev/null)" ]; then \
+		:; \
 	elif command -v npx >/dev/null 2>&1; then \
 		echo "Refreshing REA skill..."; \
 		npx -y rea-agents@latest setup --skill-client claude_code --yes --json >/dev/null 2>&1 || true; \
@@ -129,22 +132,25 @@ setup-claude-config:
 	@# CLAUDECODE=1 makes the skills CLI treat this as an agent run (fully
 	@# non-interactive); without it the CLI tries to render prompts and fails
 	@# when output is redirected. Errors are logged and shown on failure.
-	@# Refreshed at most once a day (stamp file); delete the stamp to force.
+	@# Packages missing from the skills lock file are added on every run; installed
+	@# ones get a single `skills update` at most once a day (stamp file; delete to force).
 	@STAMP="$(CLAUDE_CONFIG_DIR)/.skills-refreshed-$(PROFILE)"; \
-	if [ -n "$$(find "$$STAMP" -mmin -1440 2>/dev/null)" ]; then \
-		:; \
-	elif command -v npx >/dev/null 2>&1; then \
+	LOCK="$(HOME)/.agents/.skill-lock.json"; \
+	if command -v npx >/dev/null 2>&1; then \
 		FAILED=0; \
 		PKGS="$(SKILL_PACKAGES)"; \
 		if [ "$(PROFILE)" = "main" ]; then \
 			PKGS="$$PKGS $(SKILL_PACKAGES_MAIN)"; \
 		else \
-			echo "Skipping personal-only skill packages (profile '$(PROFILE)')."; \
 			for d in $(MAIN_ONLY_SKILL_DIRS); do \
+				if grep -q "\"$$d\":" "$$LOCK" 2>/dev/null; then \
+					CLAUDECODE=1 npx -y skills@latest remove -g -y -q "$$d" >/dev/null 2>&1; \
+				fi; \
 				rm -rf "$(CLAUDE_CONFIG_DIR)/skills/$$d"; \
 			done; \
 		fi; \
 		for pkg in $$PKGS; do \
+			grep -qi "\"source\": *\"$$pkg\"" "$$LOCK" 2>/dev/null && continue; \
 			echo "Installing skills from $$pkg..."; \
 			if ! CLAUDECODE=1 npx -y skills@latest add "$$pkg" -g -y -a claude-code -s '*' >/tmp/skills-add.log 2>&1; then \
 				echo "Warning: skills add $$pkg failed:"; \
@@ -152,7 +158,15 @@ setup-claude-config:
 				FAILED=1; \
 			fi; \
 		done; \
-		if [ $$FAILED = 0 ]; then touch "$$STAMP"; fi; \
+		if [ -z "$$(find "$$STAMP" -mmin -1440 2>/dev/null)" ]; then \
+			echo "Updating installed skills..."; \
+			if ! CLAUDECODE=1 npx -y skills@latest update -g -y --discover >/tmp/skills-add.log 2>&1; then \
+				echo "Warning: skills update failed:"; \
+				tail -5 /tmp/skills-add.log | sed 's/^/    /'; \
+				FAILED=1; \
+			fi; \
+			if [ $$FAILED = 0 ]; then touch "$$STAMP"; fi; \
+		fi; \
 	else \
 		echo "Warning: npx not found, skipping skill package install."; \
 	fi
