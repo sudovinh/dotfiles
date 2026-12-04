@@ -1,0 +1,8 @@
+# Read by every zsh, including non-interactive ones (Rex run, scripts).
+# Keep it to PATH. Don't source anything that acts on "$@" here: a sourced file
+# with no arguments inherits the shell's own argv (e.g. `env claude ...`).
+# zr-assume belongs in ~/dev_setup/zsh_work, which already sources it.
+
+# Shims that must win over flox and project envs (see ~/.local/shims/claude).
+path=("$HOME/.local/shims" ${path:#$HOME/.local/shims})
+export PATH
