@@ -14,6 +14,15 @@ rex.bind("ctrl+a>r", "client.config.reload")
 -- iTerm2 (GlobalKeyMap): shift+enter sends a newline
 rex.bind("shift+enter", "pane.send_key", { key = "ctrl+j" })
 
+-- rexboard: agent board popup on ctrl+a>b (rexboard.lua beside this file).
+require("rexboard")
+
+-- rex-teams skill (make/claude.mk): let Rex resume its postman after a restart.
+rex.set("resume.trust.rex-teams", {
+  command = { "rex", "do", rex.match.under(os.getenv("HOME") .. "/.claude/skills/rex-teams/scripts") },
+  flags = { ["--args"] = { "keep", values = 1 } },
+})
+
 -- Plugins, via Amber (github.com/rawnly/amber). After adding one, run `amber install`.
 local home = os.getenv("HOME")
 

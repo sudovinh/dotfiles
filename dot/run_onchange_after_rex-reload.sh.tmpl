@@ -2,6 +2,7 @@
 # Check and reload Rex whenever init.lua changes (macOS app or Linux server), then install
 # missing Amber plugins.
 # init.lua hash: {{ include "private_dot_config/rex/init.lua" | sha256sum }}
+# rexboard.lua hash: {{ include "private_dot_config/rex/rexboard.lua" | sha256sum }}
 set -euo pipefail
 
 {{ if eq .chezmoi.os "darwin" -}}
