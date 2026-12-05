@@ -38,7 +38,7 @@ BREW_FORMULAE=(
 	bat cmctl coreutils unbound gnutls prometheus thanos
 	kubectl-argo-rollouts granted
 	# second pass: brew/work, brew/default, brew/main
-	shellcheck actionlint checkmake duckdb gitleaks opa pre-commit logcli
+	actionlint shellcheck duckdb gitleaks opa pre-commit logcli
 	docker-compose bun tuicr smartmontools nsnake
 )
 
@@ -73,14 +73,17 @@ fi
 
 # --- 2. Uninstall migrated brew formulae (only if installed) -----------
 if command -v brew >/dev/null 2>&1; then
+	# Read lists once: `brew list | grep -q` under pipefail fails on SIGPIPE.
+	installed="$(brew list --formula -1)"
+	taps="$(brew tap)"
 	for f in "${BREW_FORMULAE[@]}" "${BREW_DEPS[@]}"; do
-		if brew list --formula 2>/dev/null | grep -qx "$f"; then
+		if grep -qx "$f" <<<"$installed"; then
 			echo "==> brew uninstall $f"
 			brew uninstall "$f" || echo "    (skipped: $f still has dependents)"
 		fi
 	done
 	for t in "${BREW_TAPS[@]}"; do
-		if brew tap 2>/dev/null | grep -qx "$t"; then
+		if grep -qx "$t" <<<"$taps"; then
 			echo "==> brew untap $t"
 			brew untap "$t" || true
 		fi
