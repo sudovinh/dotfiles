@@ -37,6 +37,16 @@ BREW_FORMULAE=(
 	# from brew/work
 	bat cmctl coreutils unbound gnutls prometheus thanos
 	kubectl-argo-rollouts granted
+	# second pass: brew/work, brew/default, brew/main
+	shellcheck actionlint checkmake duckdb gitleaks opa pre-commit logcli
+	docker-compose bun tuicr smartmontools nsnake
+)
+
+# Removed after BREW_FORMULAE but not verified: libraries left behind by
+# migrated tools, and formulae whose binary name differs from the formula.
+BREW_DEPS=(
+	libgit2 libssh2 llhttp oniguruma python@3.14
+	docker-credential-helper-ecr sevenzip
 )
 
 # Taps that only existed to serve a migrated formula.
@@ -63,7 +73,7 @@ fi
 
 # --- 2. Uninstall migrated brew formulae (only if installed) -----------
 if command -v brew >/dev/null 2>&1; then
-	for f in "${BREW_FORMULAE[@]}"; do
+	for f in "${BREW_FORMULAE[@]}" "${BREW_DEPS[@]}"; do
 		if brew list --formula 2>/dev/null | grep -qx "$f"; then
 			echo "==> brew uninstall $f"
 			brew uninstall "$f" || echo "    (skipped: $f still has dependents)"
@@ -89,18 +99,18 @@ done
 
 # --- 4. Verify resolution ----------------------------------------------
 echo
-echo "Verification (each should resolve under a .flox/run path):"
+echo "Verification (none should resolve to Homebrew):"
 missing=0
 for b in "${BREW_FORMULAE[@]}" "${GO_BINS[@]}"; do
 	resolved="$(command -v "$b" 2>/dev/null || true)"
 	printf "  %-24s %s\n" "$b" "${resolved:-<not found>}"
-	[[ "$resolved" == *"/.flox/run/"* ]] || missing=1
+	[[ "$resolved" == /opt/homebrew/* ]] && missing=1
 done
 
 echo
 if [[ "$missing" -eq 0 ]]; then
-	echo "All tools resolve from Flox. Migration complete."
+	echo "No migrated tool resolves to Homebrew. Migration complete."
 else
-	echo "Some tools did not resolve from Flox. Open a NEW terminal so herdr"
+	echo "Some tools still resolve to Homebrew. Open a NEW terminal so herdr"
 	echo "re-activates the env, then re-run this script to re-check."
 fi
