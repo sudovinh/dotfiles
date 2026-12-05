@@ -49,6 +49,11 @@ cloudquery.pkg-group = "cloudquery"
 nodejs_24.pkg-path = "nodejs_24"
 sherlock.pkg-path = "sherlock"
 atuin.pkg-path = "atuin"
+_7zz.pkg-path = "_7zz"
+smartmontools.pkg-path = "smartmontools"
+bun.pkg-path = "bun"
+nsnake.pkg-path = "nsnake"
+tuicr.pkg-path = "tuicr"
 
 
 ## Environment Variables ---------------------------------------------

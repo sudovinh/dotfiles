@@ -6,6 +6,9 @@
       "_1password-cli": {
         "pkg-path": "_1password-cli"
       },
+      "_7zz": {
+        "pkg-path": "_7zz"
+      },
       "atuin": {
         "pkg-path": "atuin"
       },
@@ -14,6 +17,9 @@
       },
       "awscli2": {
         "pkg-path": "awscli2"
+      },
+      "bun": {
+        "pkg-path": "bun"
       },
       "checkmake": {
         "pkg-path": "checkmake"
@@ -84,6 +90,9 @@
       "nodejs_24": {
         "pkg-path": "nodejs_24"
       },
+      "nsnake": {
+        "pkg-path": "nsnake"
+      },
       "opentofu": {
         "pkg-path": "opentofu"
       },
@@ -100,6 +109,9 @@
       "sherlock": {
         "pkg-path": "sherlock"
       },
+      "smartmontools": {
+        "pkg-path": "smartmontools"
+      },
       "terraform": {
         "pkg-path": "terraform"
       },
@@ -108,6 +120,9 @@
       },
       "tree": {
         "pkg-path": "tree"
+      },
+      "tuicr": {
+        "pkg-path": "tuicr"
       },
       "wget": {
         "pkg-path": "wget"
@@ -479,6 +494,99 @@
       "priority": 5
     },
     {
+      "attr_path": "_7zz",
+      "broken": false,
+      "derivation": "/nix/store/liw543b0001x0avb3kkf25kk651702d0-7zz-26.06.drv",
+      "description": "Command line version of the 7-Zip archiver utility",
+      "install_id": "_7zz",
+      "license": "[ LGPL-2.0-or-later, BSD-3-Clause ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "7zz-26.06",
+      "pname": "_7zz",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:49.842262Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "26.06",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/qh7z9ss8yprv97yzcmqbd4w5ckqghw8c-7zz-26.06-doc",
+        "lib": "/nix/store/95r3sdz9qzjcmmvknwzkp9ajkgcyccw1-7zz-26.06-lib",
+        "out": "/nix/store/gzz58z0akg3wwxj1455cy7cb3wm4dlap-7zz-26.06"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "_7zz",
+      "broken": false,
+      "derivation": "/nix/store/zvcpmbwp64f9c5fyvdikh4rgr7ahxd1h-7zz-26.06.drv",
+      "description": "Command line version of the 7-Zip archiver utility",
+      "install_id": "_7zz",
+      "license": "[ LGPL-2.0-or-later, BSD-3-Clause ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "7zz-26.06",
+      "pname": "_7zz",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.096675Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "26.06",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/mdzs5prmlb1jamrw7yh398r85qniyyxq-7zz-26.06-doc",
+        "lib": "/nix/store/n5cl0fdgw2fhhym7rqrrcw9wdbxbznzv-7zz-26.06-lib",
+        "out": "/nix/store/rhr0vz16ln9df3brz48cvxiy08gwdqx8-7zz-26.06"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "_7zz",
+      "broken": false,
+      "derivation": "/nix/store/cjy4h4ma34x9q1s6563svahzc3b6qmc6-7zz-26.06.drv",
+      "description": "Command line version of the 7-Zip archiver utility",
+      "install_id": "_7zz",
+      "license": "[ LGPL-2.0-or-later, BSD-3-Clause ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "7zz-26.06",
+      "pname": "_7zz",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.068308Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "26.06",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/xx5nn9bs7mhbgm8amsdy4a80r8jvj1lp-7zz-26.06-doc",
+        "lib": "/nix/store/y79hvi3569y9s1cwbidcnkcc3s4a7xgq-7zz-26.06-lib",
+        "out": "/nix/store/c51y4h5rpp14chcp5a5vzqxmi66bxplr-7zz-26.06"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "atuin",
       "broken": false,
       "derivation": "/nix/store/qlzybn855vs0wzd16nlg1n1z4x9myp9h-atuin-18.24.8.drv",
@@ -740,6 +848,93 @@
       "outputs": {
         "dist": "/nix/store/2fnajf7idch292vq058xbs8dpp5slxr8-awscli2-2.36.31-dist",
         "out": "/nix/store/b0cgf343iqw1nm4v54xrpk05kv5j4bqc-awscli2-2.36.31"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "bun",
+      "broken": false,
+      "derivation": "/nix/store/1xqwln6bf3y99fjwlwqbazy6zz286gp3-bun-1.4.4.drv",
+      "description": "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one",
+      "install_id": "bun",
+      "license": "[ MIT, LGPL-2.1-only ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "bun-1.4.4",
+      "pname": "bun",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:49.927884Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.4.4",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/92ivw8fpllmvx9wdk923qk841g5d738v-bun-1.4.4"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "bun",
+      "broken": false,
+      "derivation": "/nix/store/dw0m166w2j7pnz2wy8f7af9z49rdmnsb-bun-1.4.4.drv",
+      "description": "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one",
+      "install_id": "bun",
+      "license": "[ MIT, LGPL-2.1-only ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "bun-1.4.4",
+      "pname": "bun",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.126394Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.4.4",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/h69bg9fqybvpp0wv1kpnp1g8glpqsjzm-bun-1.4.4"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "bun",
+      "broken": false,
+      "derivation": "/nix/store/adjgw8s632irlxk0zcna6scsq5m20gjf-bun-1.4.4.drv",
+      "description": "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one",
+      "install_id": "bun",
+      "license": "[ MIT, LGPL-2.1-only ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "bun-1.4.4",
+      "pname": "bun",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.095388Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.4.4",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/bgip03q613kv21hdvc81xgir5w2ldg7b-bun-1.4.4"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -2471,6 +2666,93 @@
       "priority": 5
     },
     {
+      "attr_path": "nsnake",
+      "broken": false,
+      "derivation": "/nix/store/46w47b6y4bv3z7dr0m0b1fh2gjmd48xv-nsnake-3.0.1.drv",
+      "description": "ncurses based snake game for the terminal",
+      "install_id": "nsnake",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "nsnake-3.0.1",
+      "pname": "nsnake",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:50.112741Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "3.0.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/77lv7zybb9f3vic6sw731c5fvf586pkv-nsnake-3.0.1"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "nsnake",
+      "broken": false,
+      "derivation": "/nix/store/c8bcnvhnp7wx7whzkwqf8i9zrryp0y4g-nsnake-3.0.1.drv",
+      "description": "ncurses based snake game for the terminal",
+      "install_id": "nsnake",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "nsnake-3.0.1",
+      "pname": "nsnake",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.485893Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "3.0.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/s2x82mzl6kc6fpsqa4vr32vgk2yi0yc1-nsnake-3.0.1"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "nsnake",
+      "broken": false,
+      "derivation": "/nix/store/jk78wi8gm7s529gnl3605gddymgzv6k1-nsnake-3.0.1.drv",
+      "description": "ncurses based snake game for the terminal",
+      "install_id": "nsnake",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "nsnake-3.0.1",
+      "pname": "nsnake",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.265791Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "3.0.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/p5lgb7xcngbkpza3q3abig6amf5fycvc-nsnake-3.0.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "opentofu",
       "broken": false,
       "derivation": "/nix/store/diildpzdbwzpxrnblhy0xw5rx80phylh-opentofu-1.13.11.drv",
@@ -2919,6 +3201,102 @@
       "priority": 5
     },
     {
+      "attr_path": "smartmontools",
+      "broken": false,
+      "derivation": "/nix/store/7hiyzj034lqbyrq8pijl39spp74qpj5x-smartmontools-7.5.drv",
+      "description": "Tools for monitoring the health of hard drives",
+      "install_id": "smartmontools",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "smartmontools-7.5",
+      "pname": "smartmontools",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:50.311435Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "7.5",
+      "outputs_to_install": [
+        "man",
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/vaa614jp44vdx0xz7hlwp2q6998fzrin-smartmontools-7.5-doc",
+        "man": "/nix/store/cffyjmca2gnl4v06r5lc53g1lj3nfg77-smartmontools-7.5-man",
+        "out": "/nix/store/6nlzqzq7p0hycszvcpy0zayjwain46l7-smartmontools-7.5"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "smartmontools",
+      "broken": false,
+      "derivation": "/nix/store/jhpxyigviprpj3fbhhp6mg7xn7zkx7vi-smartmontools-7.5.drv",
+      "description": "Tools for monitoring the health of hard drives",
+      "install_id": "smartmontools",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "smartmontools-7.5",
+      "pname": "smartmontools",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.666953Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "7.5",
+      "outputs_to_install": [
+        "man",
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/pnd74zx8hinr09w1p94ra4dwg1q6dlcj-smartmontools-7.5-doc",
+        "man": "/nix/store/n3dj2n9vfig394cv1pnwsza2prdygsbd-smartmontools-7.5-man",
+        "out": "/nix/store/x2c1nqgp28hk50x2gv8c09scc4lq6fi2-smartmontools-7.5"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "smartmontools",
+      "broken": false,
+      "derivation": "/nix/store/ab6vfc2plpak8xv26i1dqi8s9lz1ww59-smartmontools-7.5.drv",
+      "description": "Tools for monitoring the health of hard drives",
+      "install_id": "smartmontools",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "smartmontools-7.5",
+      "pname": "smartmontools",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.426594Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "7.5",
+      "outputs_to_install": [
+        "man",
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/6y5gwkl72pw1b3v1jvzbspafw82523sd-smartmontools-7.5-doc",
+        "man": "/nix/store/v4k2d355af91ars4vhwadsj59zhklc3a-smartmontools-7.5-man",
+        "out": "/nix/store/vj4d6rd33c39hh04zgccd07ya8rqhk82-smartmontools-7.5"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "terraform",
       "broken": false,
       "derivation": "/nix/store/ayi9icznakgn16crk20lp03py9g5h1x8-terraform-1.17.2.drv",
@@ -3186,6 +3564,93 @@
       "outputs": {
         "man": "/nix/store/pk4l7zhsnhv2wmijz3y52h916k438qq4-tree-2.3.2-man",
         "out": "/nix/store/k5gw67dg7sy8yn1209jnhrgssflg27ks-tree-2.3.2"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/zdgmx7acw3ywzaaf5rggmcbiy6frd6qi-tuicr-0.30.0.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "tuicr-0.30.0",
+      "pname": "tuicr",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:50.340978Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.30.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/pccscagk9p7b1q5hgvky924gki76r7xn-tuicr-0.30.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/fqcf7mka0spvjs71y1j5x2s8b9ykl5ds-tuicr-0.30.0.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "tuicr-0.30.0",
+      "pname": "tuicr",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.728240Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.30.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/n032qlk71psyvpwkg5fn0cf17w55gyfd-tuicr-0.30.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/m2drwi6plvi0qrarammjl9vlmqvnx62g-tuicr-0.30.0.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "tuicr-0.30.0",
+      "pname": "tuicr",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.464693Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.30.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/6spmygw73n3qz264dq367igsbnhbq2n5-tuicr-0.30.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
