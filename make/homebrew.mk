@@ -51,7 +51,8 @@ ifeq ($(UNAME_S), Darwin)
 		nikitabobko/tap \
 		oktadeveloper/tap \
 		peonping/tap \
-		vanducng/tap; do \
+		vanducng/tap \
+		yoshimoriryu/tap; do \
 		brew tap $$tap 2>/dev/null || true; \
 		brew trust $$tap 2>/dev/null || true; \
 	done
