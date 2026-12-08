@@ -34,8 +34,10 @@ fi
 # Keep this directory first so nested `claude` calls come back through the shim.
 export PATH="$shim_dir:$(dirname "$bin"):$PATH"
 
-if [[ -z ${CLAUDE_CODE_EXECPATH:-} ]]; then
-  make -C "$HOME/.local/share/chezmoi" setup-claude-config 2>/dev/null || true
+# Skip for `claude agents`: status bars (Nudge Lamp) poll it and parse its stdout.
+# Send make's output to stderr so piped callers get only Claude's output.
+if [[ -z ${CLAUDE_CODE_EXECPATH:-} && ${1:-} != agents ]]; then
+  make -C "$HOME/.local/share/chezmoi" setup-claude-config >&2 2>/dev/null || true
 fi
 
 exec "$bin" --plugin-dir "$HOME/dev_setup/claude/plugins/statline" "$@"
