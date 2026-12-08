@@ -6,11 +6,11 @@
 # ~/.claude/skills, so they survive the symlink cleanup below).
 # obra/superpowers is NOT here: it's installed as the official Claude Code
 # plugin (superpowers@claude-plugins-official).
-SKILL_PACKAGES := DietrichGebert/ponytail q-qp-p/pstack kunchenguid/no-mistakes vercel-labs/skills agavra/tuicr campfireshuffle/rex-teams
+SKILL_PACKAGES := DietrichGebert/ponytail q-qp-p/pstack kunchenguid/no-mistakes vercel-labs/skills agavra/tuicr campfireshuffle/rex-teams latent-spaces/brag
 # Personal-profile-only packages (skipped and cleaned up on PROFILE=work).
 # When adding one, also add its installed skill dirs to MAIN_ONLY_SKILL_DIRS.
-SKILL_PACKAGES_MAIN := latent-spaces/brag nutlope/hallmark meta/astryx lucasmarkes/hairline heydamir/unslop
-MAIN_ONLY_SKILL_DIRS := brag brag-slim hallmark astryx hairline-create hairline-adopt unslop
+SKILL_PACKAGES_MAIN := nutlope/hallmark meta/astryx lucasmarkes/hairline heydamir/unslop
+MAIN_ONLY_SKILL_DIRS := hallmark astryx hairline-create hairline-adopt unslop
 
 .PHONY: setup-claude-config
 setup-claude-config:
