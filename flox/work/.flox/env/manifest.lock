@@ -64,6 +64,9 @@
       "duckdb": {
         "pkg-path": "duckdb"
       },
+      "ffmpeg": {
+        "pkg-path": "ffmpeg"
+      },
       "fzf": {
         "pkg-path": "fzf"
       },
@@ -401,6 +404,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.842535Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -431,6 +435,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.097104Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -461,6 +466,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.068751Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -491,6 +497,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.845306Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -520,6 +527,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.100105Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -549,6 +557,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.071358Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -578,6 +587,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.907223Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -607,6 +617,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.106411Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -636,6 +647,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.077745Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -665,6 +677,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.907230Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -694,6 +707,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.106419Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -723,6 +737,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.077752Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -752,6 +767,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.908505Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -781,6 +797,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.107601Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -810,6 +827,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.079249Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -839,6 +857,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.908981Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -868,6 +887,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.108211Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -897,6 +917,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.090714Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -926,6 +947,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.908991Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -957,6 +979,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.108221Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -988,6 +1011,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.090727Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1019,6 +1043,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.910225Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1053,6 +1078,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.110145Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1089,6 +1115,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.092027Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1125,6 +1152,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.910312Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1154,6 +1182,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.110268Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1183,6 +1212,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.092145Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1212,6 +1242,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.927884Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1241,6 +1272,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.126394Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1270,6 +1302,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.095388Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1299,6 +1332,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.929963Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1328,6 +1362,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.128873Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1357,6 +1392,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.097654Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1386,6 +1422,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.934718Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1415,6 +1452,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.134101Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1444,6 +1482,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.102531Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1473,6 +1512,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.935162Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1502,6 +1542,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.134603Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1531,6 +1572,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.103047Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1560,11 +1602,13 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.935818Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "9.12",
       "outputs_to_install": [
+        "out",
         "out",
         "out"
       ],
@@ -1591,6 +1635,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.135543Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1624,6 +1669,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.103908Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1657,6 +1703,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.936676Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1664,6 +1711,8 @@
       "outputs_to_install": [
         "bin",
         "bin",
+        "bin",
+        "man",
         "man",
         "man"
       ],
@@ -1693,6 +1742,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.137277Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1732,6 +1782,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.105522Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1771,6 +1822,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.938991Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1800,6 +1852,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.186238Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1829,6 +1882,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.108445Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1858,6 +1912,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.939001Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1887,6 +1942,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.186248Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1916,6 +1972,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.108455Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1945,6 +2002,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.939117Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -1974,6 +2032,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.186355Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2003,6 +2062,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.108562Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2032,6 +2092,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.945154Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2063,6 +2124,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.187853Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2094,6 +2156,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.110096Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2105,6 +2168,117 @@
         "dev": "/nix/store/gbjsrnsbqzzrr69p198k3gc56qf52smn-duckdb-1.5.5-dev",
         "lib": "/nix/store/qva7bjwzg9q2di5mljjv13sj5i09dhjn-duckdb-1.5.5-lib",
         "out": "/nix/store/nmx9k4p0rmccv36slp800sqy4aq57f6m-duckdb-1.5.5"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ffmpeg",
+      "broken": false,
+      "derivation": "/nix/store/1pflmmh0dac3khw6f6z8h50r2r75f0h0-ffmpeg-9.0.2.drv",
+      "description": "Complete, cross-platform solution to record, convert and stream audio and video",
+      "install_id": "ffmpeg",
+      "license": "[ LGPL-2.1-or-later, GPL-2.0-or-later, LGPL-3.0-or-later, GPL-3.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "ffmpeg-9.0.2",
+      "pname": "ffmpeg",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:49.947971Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "9.0.2",
+      "outputs_to_install": [
+        "bin",
+        "man"
+      ],
+      "outputs": {
+        "bin": "/nix/store/9vmyfbjv3jmr95y2szf3y1jff7b0d770-ffmpeg-9.0.2-bin",
+        "data": "/nix/store/3vbs1g1x66kd803pwcrch6x3yiwid3zk-ffmpeg-9.0.2-data",
+        "dev": "/nix/store/ss93271gdl5jy7cfjc1mhgiw76kssr4v-ffmpeg-9.0.2-dev",
+        "doc": "/nix/store/9m7l78z07mfqxh0ic0hnmfarahrdbn3r-ffmpeg-9.0.2-doc",
+        "lib": "/nix/store/2xclcp32y5rxj3i9h22nxm51dc71plyl-ffmpeg-9.0.2-lib",
+        "man": "/nix/store/wgicf4w3ck4hgxl5i4rd884md87nyzr0-ffmpeg-9.0.2-man",
+        "out": "/nix/store/k20i4ffk71mqg7gsrvanz8j8xhzw36n0-ffmpeg-9.0.2"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ffmpeg",
+      "broken": false,
+      "derivation": "/nix/store/kmph45zddih0icbgpz8qxc8n82nkyv67-ffmpeg-9.0.2.drv",
+      "description": "Complete, cross-platform solution to record, convert and stream audio and video",
+      "install_id": "ffmpeg",
+      "license": "[ LGPL-2.1-or-later, GPL-2.0-or-later, LGPL-3.0-or-later, GPL-3.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "ffmpeg-9.0.2",
+      "pname": "ffmpeg",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.192269Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "9.0.2",
+      "outputs_to_install": [
+        "bin",
+        "man"
+      ],
+      "outputs": {
+        "bin": "/nix/store/k54lbzdda96ydsscyha5pi7bm7dgkqcy-ffmpeg-9.0.2-bin",
+        "data": "/nix/store/zxs7hyqy8529qgdafnla0s400xkd810s-ffmpeg-9.0.2-data",
+        "dev": "/nix/store/p328dvdw0m4z16jra5wnvdccfpwlss4j-ffmpeg-9.0.2-dev",
+        "doc": "/nix/store/di98rg9aka8v80zrp2qws428fiz3z7sv-ffmpeg-9.0.2-doc",
+        "lib": "/nix/store/s2xp3xhq46qvbz8mlmqab672slmg0yw2-ffmpeg-9.0.2-lib",
+        "man": "/nix/store/p3w019l29jqxn3iy36j0g4r4xj3dgd2b-ffmpeg-9.0.2-man",
+        "out": "/nix/store/z71ixwc580a0j0yjjy1468pldfdp0rpf-ffmpeg-9.0.2"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ffmpeg",
+      "broken": false,
+      "derivation": "/nix/store/3mn25hc00pia1k4ya28nw0wlh7an9x40-ffmpeg-9.0.2.drv",
+      "description": "Complete, cross-platform solution to record, convert and stream audio and video",
+      "install_id": "ffmpeg",
+      "license": "[ LGPL-2.1-or-later, GPL-2.0-or-later, LGPL-3.0-or-later, GPL-3.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "ffmpeg-9.0.2",
+      "pname": "ffmpeg",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.131046Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "9.0.2",
+      "outputs_to_install": [
+        "bin",
+        "man"
+      ],
+      "outputs": {
+        "bin": "/nix/store/7bkyv5w5fwijn8mgsqdqpmcd88gvr520-ffmpeg-9.0.2-bin",
+        "data": "/nix/store/ib2dmdcya8il2li49my647vyk3if673p-ffmpeg-9.0.2-data",
+        "dev": "/nix/store/48vimn7avai155z8nasws3g9ja4wh0r5-ffmpeg-9.0.2-dev",
+        "doc": "/nix/store/q66lmx3blhy7flwb1ysb3782jg8jd5jy-ffmpeg-9.0.2-doc",
+        "lib": "/nix/store/ksgkyc3dmh843i3khl4j5snpf3hy49nw-ffmpeg-9.0.2-lib",
+        "man": "/nix/store/npv3jpnr1zcccfwdwkrwj5b2fxsc5c2p-ffmpeg-9.0.2-man",
+        "out": "/nix/store/nx180v5nzs2vbjqjcl5k0fqp11agijq5-ffmpeg-9.0.2"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -2125,6 +2299,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.950340Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2156,6 +2331,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.195716Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2187,6 +2363,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.134275Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2218,6 +2395,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.951574Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2247,6 +2425,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.197698Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2277,6 +2456,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.136209Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2307,11 +2487,13 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.951988Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "2.56.1",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -2337,6 +2519,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.198233Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2368,6 +2551,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.136677Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2399,6 +2583,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.952157Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2429,6 +2614,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.198539Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2459,6 +2645,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.136833Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2489,6 +2676,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.952664Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2518,6 +2706,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.199122Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2547,6 +2736,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.137372Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2576,6 +2766,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.953679Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2610,6 +2801,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.206205Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2644,6 +2836,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.144202Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2678,6 +2871,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.953688Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2707,6 +2901,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.206215Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2736,6 +2931,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.144210Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2765,6 +2961,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.953834Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2794,6 +2991,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.206358Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2823,6 +3021,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.144351Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2852,6 +3051,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.953941Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2881,6 +3081,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.206467Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2910,6 +3111,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.144466Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2939,6 +3141,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.954386Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2968,6 +3171,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.206995Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -2997,6 +3201,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.145264Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3026,6 +3231,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.954643Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3055,6 +3261,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.207333Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3084,6 +3291,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.145581Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3113,6 +3321,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.955116Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3142,6 +3351,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.207930Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3171,6 +3381,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.146223Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3200,6 +3411,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:49.955311Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3229,6 +3441,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.208152Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3258,6 +3471,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.146421Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3287,6 +3501,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.029753Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3316,6 +3531,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.284214Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3345,6 +3561,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.218278Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3374,6 +3591,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.030306Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3405,6 +3623,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.315355Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3436,6 +3655,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.219399Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3467,12 +3687,15 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.087402Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "1.8.2",
       "outputs_to_install": [
         "bin",
+        "bin",
+        "man",
         "man"
       ],
       "outputs": {
@@ -3501,6 +3724,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.332154Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3536,6 +3760,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.225002Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3571,6 +3796,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.091398Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3600,6 +3826,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.332736Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3629,6 +3856,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.225578Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3658,6 +3886,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.092505Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3687,6 +3916,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.336148Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3716,6 +3946,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.228661Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3745,6 +3976,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.093294Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3777,6 +4009,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.337464Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3809,6 +4042,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.229889Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3841,6 +4075,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.093436Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3870,6 +4105,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.337612Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3899,6 +4135,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.230064Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3928,6 +4165,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.093592Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3957,6 +4195,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.337798Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -3986,6 +4225,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.230238Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4015,6 +4255,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.111159Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4048,6 +4289,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.480165Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4081,6 +4323,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.263968Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4114,6 +4357,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.112206Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4143,6 +4387,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.481332Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4172,6 +4417,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.265102Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4201,6 +4447,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.112294Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4230,6 +4477,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.481465Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4259,6 +4507,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.265223Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4288,6 +4537,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.124217Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4317,6 +4567,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.498589Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4346,6 +4597,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.278052Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4375,6 +4627,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.132856Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4404,6 +4657,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.504069Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4433,6 +4687,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.279308Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4462,6 +4717,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.155230Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4492,6 +4748,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.528588Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4522,6 +4779,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.302447Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4552,6 +4810,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.155571Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4583,6 +4842,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.528988Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4614,6 +4874,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.302848Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4645,11 +4906,13 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.157090Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "3.14.10",
       "outputs_to_install": [
+        "out",
         "out",
         "out"
       ],
@@ -4675,6 +4938,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.530622Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4707,6 +4971,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.304485Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4739,6 +5004,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.270742Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4768,6 +5034,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.630239Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4797,6 +5064,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.396538Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4826,6 +5094,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.291171Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4855,6 +5124,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.637136Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4884,6 +5154,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.403741Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4913,6 +5184,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.310412Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4948,6 +5220,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.665669Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -4983,6 +5256,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.425259Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5018,6 +5292,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.312074Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5047,6 +5322,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.671568Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5076,6 +5352,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.427414Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5105,6 +5382,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.337778Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5134,6 +5412,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.717970Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5163,6 +5442,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.460794Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5192,6 +5472,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.338468Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5223,6 +5504,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.718850Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5254,6 +5536,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.461712Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5285,6 +5568,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.339318Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5316,6 +5600,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.726430Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5347,6 +5632,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.462848Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5378,6 +5664,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.340725Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5407,6 +5694,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.727885Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5436,6 +5724,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.464362Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5465,6 +5754,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.340978Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5494,6 +5784,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.728240Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5523,6 +5814,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.464693Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5552,6 +5844,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.372353Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5584,6 +5877,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.754232Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5616,6 +5910,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.489100Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5648,6 +5943,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.385684Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5680,6 +5976,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.769750Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5713,6 +6010,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.503610Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5746,6 +6044,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.391258Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5775,6 +6074,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.776642Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5804,6 +6104,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.506712Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5833,6 +6134,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.391926Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5863,6 +6165,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.777627Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5893,6 +6196,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.507745Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5923,6 +6227,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T05:47:50.392499Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5953,6 +6258,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:15:07.778306Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -5983,6 +6289,7 @@
       "rev_date": "2026-12-01T01:18:00Z",
       "scrape_date": "2026-12-03T06:43:40.508406Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,

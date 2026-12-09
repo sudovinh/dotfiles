@@ -76,6 +76,7 @@ grafana-loki.pkg-path = "grafana-loki"
 tuicr.pkg-path = "tuicr"
 actionlint.pkg-path = "actionlint"
 duckdb.pkg-path = "duckdb"
+ffmpeg.pkg-path = "ffmpeg"
 
 
 ## Environment Variables ---------------------------------------------
