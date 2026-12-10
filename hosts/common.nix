@@ -41,6 +41,7 @@
       "yoshimoriryu/homebrew-tap" = inputs.yoshimoriryu-tap;
       "kreuzwerker/homebrew-taps" = inputs.kreuzwerker-taps;
       "oktadeveloper/homebrew-tap" = inputs.oktadeveloper-tap;
+      "xtool-org/homebrew-tap" = inputs.xtool-org-tap;
     };
     # Homebrew requires explicit trust for third-party taps.
     trust.taps = map (lib.replaceStrings [ "/homebrew-" ] [ "/" ])

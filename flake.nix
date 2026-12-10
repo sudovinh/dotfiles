@@ -16,6 +16,7 @@
     yoshimoriryu-tap = { url = "github:yoshimoriryu/homebrew-tap"; flake = false; };
     kreuzwerker-taps = { url = "github:kreuzwerker/homebrew-taps"; flake = false; };
     oktadeveloper-tap = { url = "github:oktadeveloper/homebrew-tap"; flake = false; };
+    xtool-org-tap = { url = "github:xtool-org/homebrew-tap"; flake = false; };
   };
 
   outputs = inputs@{ self, nixpkgs, nix-darwin, nix-homebrew, ... }:
