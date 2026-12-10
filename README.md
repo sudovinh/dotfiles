@@ -2,7 +2,8 @@
 
 Idempotent macOS/Linux environment setup. Run `make` once to set up a new machine, run it again anytime to re-apply — it's always safe.
 
-Managed with [Chezmoi](https://chezmoi.io) (dotfiles), [Flox](https://flox.dev) (packages), and [Homebrew](https://brew.sh) (apps).
+Managed with [Chezmoi](https://chezmoi.io) (dotfiles), [Flox](https://flox.dev) (CLI packages), and
+[nix-darwin](https://github.com/nix-darwin/nix-darwin) (macOS system config + declarative [Homebrew](https://brew.sh) for apps).
 
 ---
 
@@ -51,16 +52,22 @@ PROFILE=main                          # main | work
 | `main`  | Personal machine |
 | `work`  | Work machine (extra devops tools, work-specific configs) |
 
-The profile controls which Brewfile, Flox environment, Claude settings, and chezmoi data (git email) are applied. Dotfiles under `dot/` are the same for both profiles.
+The profile controls which nix-darwin host (Homebrew packages), Flox environment, Claude settings, and chezmoi data (git email) are applied. Dotfiles under `dot/` are the same for both profiles.
 
 ---
 
 ## What Gets Set Up
 
-### Homebrew
-Installs apps and CLI tools from two Brewfiles:
-- `brew/default` — installed on every machine
-- `brew/<profile>` — profile-specific additions
+### nix-darwin + Homebrew (macOS)
+`flake.nix` defines `darwinConfigurations.main` and `.work`. nix-homebrew installs Homebrew itself
+(still at `/opt/homebrew`) with pinned taps; nix-darwin's `homebrew` module installs the brews and casks.
+- `hosts/common.nix`, `hosts/<profile>.nix` — per-host entry points
+- `modules/homebrew/default.nix` — every machine; `modules/homebrew/<profile>.nix` — profile additions
+
+Add a package by editing the module, then `make darwin-switch`. Nix comes from the Flox installer, so
+flakes are enabled per command (`--extra-experimental-features 'nix-command flakes'`).
+On first run, `make install-nix-darwin` moves `/etc/zshrc`, `/etc/bashrc` and `/etc/zshenv` to
+`*.before-nix-darwin` so nix-darwin can manage them.
 
 ### Chezmoi (Dotfiles)
 Manages your dotfiles via templates rendered per-machine:
@@ -88,7 +95,7 @@ Activated automatically in your shell via `flox activate --dir`. Add packages by
 - Flox environment activated on shell start
 
 ### Rex
-Rex (by Superlogical) is in beta, so you install it by hand; it isn't in a Brewfile.
+Rex (by Superlogical) is in beta, so you install it by hand; it isn't in the Homebrew modules.
 Chezmoi still writes `~/.config/rex/init.lua` on every machine. When that file changes,
 `run_onchange_after_rex-reload.sh` checks it with `rex config check` and reloads Rex,
 on macOS and Linux. If Rex isn't installed or running, the script says so and skips.
@@ -162,9 +169,10 @@ make install-zellij        Install zellij (Linux)
 make install-orion         Install Orion browser (Linux)
 make install-powerline-fonts  Install Powerline fonts
 make setup-iterm2-shell-integration  Install iTerm2 shell integration (macOS)
-make brew-bundle-default   Install default Brewfile
-make brew-bundle-profile   Install profile Brewfile
-make brew-reconcile        Interactively reconcile installed brew packages vs Brewfiles
+make install-nix-darwin    First nix-darwin install (macOS, sudo)
+make darwin-switch         Apply flake: system + Homebrew (macOS, sudo)
+make darwin-build          Build flake without applying
+make nix-flake-update      Update flake.lock (nixpkgs, nix-darwin, taps)
 make setup-claude-config   Link Claude settings + agents/commands
 make setup-herdr           Install Herdr agent integrations
 make install-herdr-app     Install Herdr desktop app (needs HERDR_APP=true)
@@ -190,10 +198,6 @@ make help                  Show this message
 
 ```
 dotfiles/
-├── brew/                     # Homebrew Brewfiles
-│   ├── default               # Installed on all profiles
-│   ├── main                  # Personal additions
-│   └── work                  # Work additions
 ├── claude/                   # Shared Claude agents, commands, skills
 ├── configs/
 │   ├── chezmoi/              # Profile chezmoi .toml configs + chezmoiroot
@@ -210,11 +214,15 @@ dotfiles/
 ├── flox/
 │   ├── main/                 # Flox environment for personal profile
 │   └── work/                 # Flox environment for work profile
+├── hosts/                    # nix-darwin hosts: common.nix, main.nix, work.nix
 ├── make/                     # Makefile modules
+├── modules/                  # nix-darwin modules (homebrew/, macos-defaults, custom-pkgs)
+├── pkgs/                     # Custom Nix packages (overlay)
 ├── macos/
 │   └── defaults.sh           # macOS system preferences script
-├── scripts/                  # Brew reconcile, migration, rex-defaults.sh
+├── scripts/                  # rex-defaults.sh
 ├── zsh-helper/               # Aliases, env, functions, prompts sourced by ~/.zshrc
+├── flake.nix, flake.lock     # nix-darwin flake (macOS)
 ├── bootstrap.sh              # Linux first-run prerequisites
 ├── .env.example              # Configuration template
 └── Makefile
@@ -246,6 +254,7 @@ make update
 
 # Or individual pieces
 make update-chezmoi            # Dotfiles only
+make darwin-switch             # macOS system + Homebrew
 make update-oh-my-zsh-plugins  # Zsh plugins
 make refresh-flox-config       # Flox packages
 ```
