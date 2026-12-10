@@ -16,9 +16,6 @@
       autoUpdate = false;
     };
 
-    # Taps are pinned by nix-homebrew (hosts/common.nix); list them so brew bundle won't untap them.
-    taps = builtins.attrNames config.nix-homebrew.taps;
-
     brews = [
       "chezmoi"
       "docker"
