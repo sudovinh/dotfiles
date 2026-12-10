@@ -1,0 +1,221 @@
+{
+  "nodes": {
+    "brew-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795051546,
+        "narHash": "sha256-8qp8StbMuOtXNqnfLa2ABjB+pIdHJBax5LJCs2eMhKQ=",
+        "owner": "Homebrew",
+        "repo": "brew",
+        "rev": "3e47189a707c739ee1278a28a3b845f5834574e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Homebrew",
+        "ref": "7.0.15",
+        "repo": "brew",
+        "type": "github"
+      }
+    },
+    "homebrew-cask": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796937245,
+        "narHash": "sha256-q2esk+uOhRDlLv8teMakvji80ZHYhfR+6L/12PvLFvY=",
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "rev": "e27d0b17683088e63bb25ca3b2f5ca0c9aad84ae",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "type": "github"
+      }
+    },
+    "homebrew-core": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796939452,
+        "narHash": "sha256-2xy1jCM1ntZgSfBJ0k8/5zY7/zikiigZKn7E5v6W45U=",
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "rev": "742246dc4a5c802a7892048cbca61eceabb4df0a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "type": "github"
+      }
+    },
+    "kreuzwerker-taps": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787761266,
+        "narHash": "sha256-YbriTbHXiQg1UXKXQTtTeh/pRoP7dFrHqSOC2wmzLwY=",
+        "owner": "kreuzwerker",
+        "repo": "homebrew-taps",
+        "rev": "c93e6dd17752f4b51b9c8b8e1dd379d4e08fbdf4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kreuzwerker",
+        "repo": "homebrew-taps",
+        "type": "github"
+      }
+    },
+    "nikitabobko-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796923826,
+        "narHash": "sha256-IfOIUvRKEyIE/QqqyxYlcRDwajgq+ZpD30UKI+GIl0o=",
+        "owner": "nikitabobko",
+        "repo": "homebrew-tap",
+        "rev": "8864c8cb703dec573233c0079815b15bc84611bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nikitabobko",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "nix-darwin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796864769,
+        "narHash": "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "6aeca6d08f214472307be8f701f398307e2d0567",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "ref": "master",
+        "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-homebrew": {
+      "inputs": {
+        "brew-src": "brew-src"
+      },
+      "locked": {
+        "lastModified": 1795755327,
+        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796739320,
+        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "oktadeveloper-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1692307692,
+        "narHash": "sha256-cfpg+kfJrUTuwGjZL0Ma9AmFfuxB2bqpec9IilhOdnQ=",
+        "owner": "oktadeveloper",
+        "repo": "homebrew-tap",
+        "rev": "0191e4fcca9e6ff098073d980f321f3634548053",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oktadeveloper",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "peonping-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787784603,
+        "narHash": "sha256-diU5NEoajqlCdlaYmak/GBlRncgAvfUz7Fwb+CME+/s=",
+        "owner": "peonping",
+        "repo": "homebrew-tap",
+        "rev": "9e6a23f9a5904243853bc459e0afc282a28830ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "peonping",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "homebrew-cask": "homebrew-cask",
+        "homebrew-core": "homebrew-core",
+        "kreuzwerker-taps": "kreuzwerker-taps",
+        "nikitabobko-tap": "nikitabobko-tap",
+        "nix-darwin": "nix-darwin",
+        "nix-homebrew": "nix-homebrew",
+        "nixpkgs": "nixpkgs",
+        "oktadeveloper-tap": "oktadeveloper-tap",
+        "peonping-tap": "peonping-tap",
+        "vanducng-tap": "vanducng-tap",
+        "yoshimoriryu-tap": "yoshimoriryu-tap"
+      }
+    },
+    "vanducng-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796551881,
+        "narHash": "sha256-74V7W9eX3JjkbwKDmjVR2nVpPUOTB7qJpEvt3ZAJ1Y4=",
+        "owner": "vanducng",
+        "repo": "homebrew-tap",
+        "rev": "3dc6632fb058b24dec1d498f18022fce4106a8c4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vanducng",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "yoshimoriryu-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795962626,
+        "narHash": "sha256-Y/MbuCA5Mm7piyJFDx7ayPide9sGno6vL6f1w1CfepM=",
+        "owner": "yoshimoriryu",
+        "repo": "homebrew-tap",
+        "rev": "f72ac17936729584eed70521a095343de33479ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yoshimoriryu",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
