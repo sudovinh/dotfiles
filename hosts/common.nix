@@ -1,5 +1,5 @@
 # Shared by every profile. Owner: core.
-{ inputs, self, lib, pkgs, profile, username, ... }:
+{ inputs, self, lib, config, profile, username, ... }:
 {
   imports = [
     ../modules/homebrew/default.nix
@@ -7,19 +7,30 @@
     ../modules/custom-pkgs.nix
   ];
 
-  # Flox installed and owns the Nix daemon; don't let nix-darwin take it over.
+  # Nix was installed by the Flox .pkg (nix-installer), which owns the daemon,
+  # /etc/nix/nix.conf and upgrades. Leave them alone; nix.* options are unused.
+  # Flakes are not enabled in nix.conf: darwin-rebuild adds the flag itself,
+  # other nix commands need `--extra-experimental-features 'nix-command flakes'`.
   nix.enable = false;
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [ (final: prev: import ../pkgs { pkgs = prev; }) ];
+  # `final` so custom packages can depend on each other via callPackage.
+  nixpkgs.overlays = [ (final: prev: import ../pkgs { pkgs = final; }) ];
 
+  # Homebrew, defaults and activation run as this user. Not in
+  # users.knownUsers, so nix-darwin never creates or deletes the account.
   system.primaryUser = username;
   users.users.${username}.home = "/Users/${username}";
 
   nix-homebrew = {
     enable = true;
     user = username;
+    # Replace the existing /opt/homebrew git checkout with the pinned one.
+    # Installed formulae and casks are kept.
     autoMigrate = true;
+    # Taps come only from flake inputs; `brew tap` and auto-update are off.
+    # Taps not listed here are removed on activation.
+    # homebrew/bundle and homebrew/services are built into brew now.
     mutableTaps = false;
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
@@ -31,8 +42,16 @@
       "kreuzwerker/homebrew-taps" = inputs.kreuzwerker-taps;
       "oktadeveloper/homebrew-tap" = inputs.oktadeveloper-tap;
     };
+    # Homebrew requires explicit trust for third-party taps.
+    trust.taps = map (lib.replaceStrings [ "/homebrew-" ] [ "/" ])
+      (lib.filter (t: !lib.hasPrefix "homebrew/" t)
+        (builtins.attrNames config.nix-homebrew.taps));
   };
 
+  # Keep `brew bundle` from trying to tap or untap what nix-homebrew manages.
+  homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
+
   system.configurationRevision = self.rev or self.dirtyRev or null;
-  system.stateVersion = 6;
+  # New install: use the current nix-darwin state version.
+  system.stateVersion = 7;
 }
