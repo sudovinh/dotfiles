@@ -29,7 +29,7 @@ test:
 		setup update \
 		mac-setup linux-setup mac-update linux-update \
 		setup-chezmoi update-chezmoi \
-		brew-bundle-default brew-bundle-profile setup-brewfile \
+		install-nix-darwin darwin-switch darwin-build nix-flake-update \
 		setup-shell setup-zellij update-oh-my-zsh-plugins \
 		setup-flox-config refresh-flox-config install-flox install-direnv \
 		install-chezmoi install-zellij install-orion \

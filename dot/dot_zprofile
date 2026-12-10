@@ -1,3 +1,5 @@
+# Homebrew is installed by nix-homebrew but still lives in /opt/homebrew.
+# nix-darwin's /etc/zshenv and /etc/zshrc add /run/current-system/sw/bin to PATH.
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 fpath=($HOMEBREW_PREFIX/share/zsh/functions $fpath)
