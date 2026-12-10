@@ -6,7 +6,7 @@ export
 
 include make/vars.mk
 include make/validation.mk
-include make/homebrew.mk
+include make/nix-darwin.mk
 include make/chezmoi.mk
 include make/shell.mk
 include make/zellij.mk
@@ -38,16 +38,12 @@ endif
 .PHONY: mac-setup
 mac-setup: request-sudo \
 	install-xcode \
-	install-homebrew \
+	install-flox \
+	install-nix-darwin \
 	install-powerline-fonts \
 	setup-iterm2-shell-integration \
 	setup-chezmoi \
-	install-flox \
 	install-direnv \
-	brew-trust-taps \
-	brew-bundle-default \
-	brew-bundle-profile \
-	brew-reconcile \
 	clone-dev-setup \
 	setup-shell \
 	setup-zellij \
@@ -97,10 +93,7 @@ mac-update: \
 	update-chezmoi \
 	update-repos \
 	update-oh-my-zsh-plugins \
-	brew-trust-taps \
-	brew-bundle-default \
-	brew-bundle-profile \
-	brew-reconcile \
+	darwin-switch \
 	setup-claude-config \
 	setup-herdr \
 	refresh-flox-config
@@ -150,9 +143,10 @@ help:
 	@echo "  setup-flox-config      Verify flox environment for active profile"
 	@echo "  refresh-flox-config    Update packages in the active flox profile"
 	@echo "  upgrade-flox           Upgrade the flox CLI itself"
-	@echo "  brew-bundle-default    Install default Brewfile"
-	@echo "  brew-bundle-profile    Install profile Brewfile"
-	@echo "  brew-reconcile         Interactively reconcile installed brew packages vs Brewfiles"
+	@echo "  install-nix-darwin     First nix-darwin install (macOS, sudo)"
+	@echo "  darwin-switch          Apply flake: system + Homebrew (macOS, sudo)"
+	@echo "  darwin-build           Build flake without applying"
+	@echo "  nix-flake-update       Update flake.lock"
 	@echo "  setup-macos-defaults   Apply macOS system preferences"
 	@echo "  setup-shell            Install/configure Zsh + Oh My Zsh"
 	@echo "  setup-notes            Clone Obsidian notes repo"
