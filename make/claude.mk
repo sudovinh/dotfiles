@@ -170,12 +170,12 @@ setup-claude-config:
 	else \
 		echo "Warning: npx not found, skipping skill package install."; \
 	fi
-	@# rexpad (Brewfile go entry) ships its skill in the binary; write it to ~/.claude/skills.
-	@REXPAD=$$(command -v rexpad || echo "$(HOME)/go/bin/rexpad"); \
+	@# rexpad (Nix package, pkgs/rexpad.nix) ships its skill in the binary; write it to ~/.claude/skills.
+	@REXPAD=$$(command -v rexpad || echo "/run/current-system/sw/bin/rexpad"); \
 	if [ -x "$$REXPAD" ]; then \
 		"$$REXPAD" skill install >/dev/null && echo "rexpad skill installed." || echo "Warning: rexpad skill install failed."; \
 	else \
-		echo "rexpad not installed, skipping its skill (run brew-bundle-default)."; \
+		echo "rexpad not installed, skipping its skill (run make darwin-switch)."; \
 	fi
 	@# Skill prerequisites. The no-mistakes skill needs its Go CLI on PATH.
 	@# The npm package of the same name is unrelated, so use the upstream

@@ -34,8 +34,8 @@
     in {
       darwinConfigurations = {
         main = mkHost { profile = "main"; username = "vinny"; };
-        # TODO: confirm work machine username
-        work = mkHost { profile = "work"; username = "vinny"; };
+        # Set the work Mac's username (`whoami`) before switching it.
+        work = mkHost { profile = "work"; username = throw "flake.nix: set the work username"; };
       };
     };
 }

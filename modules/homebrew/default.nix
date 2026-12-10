@@ -8,7 +8,8 @@
       # TODO: switch to "zap" once the generated Brewfile is checked against `brew list`.
       cleanup = "none";
       autoUpdate = false;
-      upgrade = false;
+      # Casks upgrade when `make update` bumps the pinned taps.
+      upgrade = true;
     };
 
     global = {
@@ -19,6 +20,8 @@
     brews = [
       "chezmoi"
       "docker"
+      # Ghostty starts /opt/homebrew/bin/herdr; keep it independent of Flox.
+      "herdr"
       "zsh"
       "peonping/tap/peon-ping"
       "vanducng/tap/rexboard"

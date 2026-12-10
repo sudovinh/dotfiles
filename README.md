@@ -66,8 +66,12 @@ The profile controls which nix-darwin host (Homebrew packages), Flox environment
 
 Add a package by editing the module, then `make darwin-switch`. Nix comes from the Flox installer, so
 flakes are enabled per command (`--extra-experimental-features 'nix-command flakes'`).
-On first run, `make install-nix-darwin` moves `/etc/zshrc`, `/etc/bashrc` and `/etc/zshenv` to
-`*.before-nix-darwin` so nix-darwin can manage them.
+Apple's `/etc/zsh*` files are left alone; `~/.zprofile` adds `/run/current-system/sw/bin`.
+On first run, `make install-nix-darwin` moves `/opt/homebrew/Library/Taps` to
+`Taps.before-nix-homebrew` (nix-homebrew replaces it with pinned taps).
+- `make update` bumps the pinned taps (`make brew-taps-update`) and upgrades brews/casks; commit `flake.lock`.
+- Cleanup is `none`: brews/casks not in the modules stay installed.
+- Apple Silicon only (`aarch64-darwin`). Set the work username in `flake.nix` before switching a work Mac.
 
 ### Chezmoi (Dotfiles)
 Manages your dotfiles via templates rendered per-machine:
@@ -137,15 +141,11 @@ when that clone exists, else from the latest `0.x` release.
 Links settings and MCP server configs from `dev_setup` (if configured). Safe no-op if `DEV_SETUP_REPO` is not set.
 
 ### Herdr
-Installs the Claude integration. Set `HERDR_APP=true` in `.env` to also install the desktop app.
+Installs the Claude integration.
 
 ### macOS Defaults
-Not part of `make`; run `make setup-macos-defaults` yourself. Applies system preferences (Finder, Dock, keyboard, screenshots). Override any setting in `.env`:
-```bash
-MACOS_DOCK_AUTOHIDE=true
-MACOS_DOCK_ICON_SIZE=48
-MACOS_FINDER_SHOW_HIDDEN=true
-```
+Set in `modules/macos-defaults.nix` and applied on every `make darwin-switch`. Only settings this Mac
+already had are enforced; add new ones there.
 
 ---
 
@@ -172,14 +172,13 @@ make setup-iterm2-shell-integration  Install iTerm2 shell integration (macOS)
 make install-nix-darwin    First nix-darwin install (macOS, sudo)
 make darwin-switch         Apply flake: system + Homebrew (macOS, sudo)
 make darwin-build          Build flake without applying
-make nix-flake-update      Update flake.lock (nixpkgs, nix-darwin, taps)
+make brew-taps-update      Bump pinned Homebrew taps in flake.lock
+make nix-flake-update      Update every flake input (nixpkgs, nix-darwin, taps)
 make setup-claude-config   Link Claude settings + agents/commands
 make setup-herdr           Install Herdr agent integrations
-make install-herdr-app     Install Herdr desktop app (needs HERDR_APP=true)
 make rex-check             Report Rex settings drift vs dotfiles
 make rex-pull              Copy Rex settings back into dotfiles
 make rex-apply             Write dotfiles settings to Rex
-make setup-macos-defaults  Apply macOS system preferences
 make setup-notes           Clone Obsidian notes repo
 make clone-dev-setup       Clone private dev_setup repo
 make update-repos          Pull dev_setup and notes repos
@@ -218,8 +217,6 @@ dotfiles/
 ├── make/                     # Makefile modules
 ├── modules/                  # nix-darwin modules (homebrew/, macos-defaults, custom-pkgs)
 ├── pkgs/                     # Custom Nix packages (overlay)
-├── macos/
-│   └── defaults.sh           # macOS system preferences script
 ├── scripts/                  # rex-defaults.sh
 ├── zsh-helper/               # Aliases, env, functions, prompts sourced by ~/.zshrc
 ├── flake.nix, flake.lock     # nix-darwin flake (macOS)

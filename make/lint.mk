@@ -29,13 +29,13 @@ test:
 		setup update \
 		mac-setup linux-setup mac-update linux-update \
 		setup-chezmoi update-chezmoi \
-		install-nix-darwin darwin-switch darwin-build nix-flake-update \
+		install-nix-darwin darwin-switch darwin-build nix-flake-update brew-taps-update \
 		setup-shell setup-zellij update-oh-my-zsh-plugins \
 		setup-flox-config refresh-flox-config install-flox install-direnv \
 		install-chezmoi install-zellij install-orion \
 		setup-claude-config clone-dev-setup setup-notes update-repos \
 		install-xcode install-powerline-fonts setup-iterm2-shell-integration \
-		setup-macos-defaults select-ide setup-zed-config \
+		select-ide setup-zed-config \
 		rex-check rex-pull rex-apply \
 		check-env print-variables lint help clean; do \
 		$(MAKE) -n "$$target" > /dev/null 2>&1 \
