@@ -38,9 +38,9 @@ jobs:
         run: make test
 
   darwin-eval:
-    # Evaluate both nix-darwin configs (no build, no activation).
+    # Build the main nix-darwin config and pkgs/ (no activation).
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -48,11 +48,13 @@ jobs:
 
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Eval darwin configs
+      # work needs its username set in flake.nix, so only main is built here.
+      - name: Build main config and custom packages
         run: |
-          for p in main work; do
-            nix --extra-experimental-features 'nix-command flakes' eval --raw \
-              ".#darwinConfigurations.$p.system.drvPath"
-            echo
-          done
+          nix --extra-experimental-features 'nix-command flakes' build --no-link \
+            .#darwinConfigurations.main.system \
+            .#darwinConfigurations.main.pkgs.rexpad \
+            .#darwinConfigurations.main.pkgs.mj

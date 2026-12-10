@@ -14,8 +14,7 @@
       "android-platform-tools"
       "openzfs"
       "whatsapp"
-    ]
-    # xtool needs the xtool-org tap, which isn't pinned in hosts/common.nix yet.
-    ++ lib.optional (config.nix-homebrew.taps ? "xtool-org/homebrew-tap") "xtool-org/tap/xtool";
+      "xtool-org/tap/xtool"
+    ];
   };
 }

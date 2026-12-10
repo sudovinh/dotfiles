@@ -13,6 +13,11 @@
   # other nix commands need `--extra-experimental-features 'nix-command flakes'`.
   nix.enable = false;
 
+  # Keep Apple's /etc/zshrc, /etc/zprofile (path_helper), /etc/zshenv and /etc/bashrc.
+  # Zsh config lives in chezmoi; dot_zprofile adds the nix-darwin PATH.
+  programs.zsh.enable = false;
+  programs.bash.enable = false;
+
   nixpkgs.config.allowUnfree = true;
   # `final` so custom packages can depend on each other via callPackage.
   nixpkgs.overlays = [ (final: prev: import ../pkgs { pkgs = final; }) ];

@@ -88,15 +88,18 @@ else
 endif
 
 .PHONY: mac-update
+# darwin-switch runs last: a failing cask stops make, and the rest should run first.
 mac-update: \
+	request-sudo \
 	_rex-check-advisory \
 	update-chezmoi \
 	update-repos \
 	update-oh-my-zsh-plugins \
-	darwin-switch \
 	setup-claude-config \
 	setup-herdr \
-	refresh-flox-config
+	refresh-flox-config \
+	brew-taps-update \
+	darwin-switch
 	@echo "macOS update complete."
 
 .PHONY: linux-update
@@ -139,15 +142,14 @@ help:
 	@echo "  rex-check              Report Rex settings drift vs dotfiles"
 	@echo "  rex-pull               Copy Rex settings back into dotfiles"
 	@echo "  rex-apply              Write dotfiles settings to Rex"
-	@echo "  install-herdr-app      Install Herdr desktop app (needs HERDR_APP=true)"
 	@echo "  setup-flox-config      Verify flox environment for active profile"
 	@echo "  refresh-flox-config    Update packages in the active flox profile"
 	@echo "  upgrade-flox           Upgrade the flox CLI itself"
 	@echo "  install-nix-darwin     First nix-darwin install (macOS, sudo)"
 	@echo "  darwin-switch          Apply flake: system + Homebrew (macOS, sudo)"
 	@echo "  darwin-build           Build flake without applying"
-	@echo "  nix-flake-update       Update flake.lock"
-	@echo "  setup-macos-defaults   Apply macOS system preferences"
+	@echo "  brew-taps-update       Bump pinned Homebrew taps in flake.lock"
+	@echo "  nix-flake-update       Update every flake input"
 	@echo "  setup-shell            Install/configure Zsh + Oh My Zsh"
 	@echo "  setup-notes            Clone Obsidian notes repo"
 	@echo "  clone-dev-setup        Clone private dev_setup repo"

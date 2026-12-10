@@ -53,3 +53,9 @@ FLATHUB_REPO_URL := https://flathub.org/repo/flathub.flatpakrepo
 CHEZMOI_TOML    := $(CONFIGS_DIR)/chezmoi/$(PROFILE).toml
 FLOX_CONFIG_DIR  := $(DOTFILES_DIR)/flox
 FLOX_PROFILE_DIR := $(FLOX_CONFIG_DIR)/$(PROFILE)
+
+# Let later targets see what nix-darwin and Homebrew just installed
+# (make keeps the PATH it started with).
+ifeq ($(UNAME_S), Darwin)
+export PATH := /run/current-system/sw/bin:/opt/homebrew/bin:$(PATH)
+endif

@@ -7,41 +7,47 @@
 
 NIX_FLAGS     := --extra-experimental-features 'nix-command flakes'
 NIX_BIN       := /nix/var/nix/profiles/default/bin/nix
-DARWIN_REBUILD := /run/current-system/sw/bin/darwin-rebuild
 DARWIN_FLAKE  := $(DOTFILES_DIR)\#$(PROFILE)
-# nix-darwin refuses to replace these unless they are moved aside first.
-NIX_DARWIN_ETC_FILES := /etc/zshrc /etc/bashrc /etc/zshenv
+# /run/current-system is linked last during activation; the system profile
+# exists as soon as a switch has built, so check both.
+DARWIN_REBUILD_PATHS := /run/current-system/sw/bin/darwin-rebuild \
+	/nix/var/nix/profiles/system/sw/bin/darwin-rebuild
+BREW_TAPS_DIR := /opt/homebrew/Library/Taps
+# Flake inputs that pin Homebrew taps (bumped by `make brew-taps-update`).
+BREW_TAP_INPUTS := homebrew-core homebrew-cask nikitabobko-tap peonping-tap \
+	vanducng-tap yoshimoriryu-tap kreuzwerker-taps oktadeveloper-tap xtool-org-tap
 
+# Builds first as the user, so a bad config changes nothing on the system.
+# On first run, moves the old Taps dir aside: nix-homebrew with mutableTaps =
+# false needs to replace it with a symlink and stops if it's a real dir.
 # Don't call $(MAKE) in this recipe: make -n would run the whole line, sudo included.
 .PHONY: install-nix-darwin
-install-nix-darwin: ## First run: build and activate the flake (installs Homebrew via nix-homebrew)
+install-nix-darwin: ## Build and activate the flake (first run installs nix-darwin and nix-homebrew)
 ifeq ($(UNAME_S), Darwin)
-	@if [ -x "$(DARWIN_REBUILD)" ]; then \
-		echo "nix-darwin already installed; switching ($(DARWIN_FLAKE))..."; \
-		sudo $(DARWIN_REBUILD) switch --flake "$(DARWIN_FLAKE)"; \
+	@echo "Building nix-darwin ($(DARWIN_FLAKE))..."
+	@$(NIX_BIN) $(NIX_FLAGS) build --no-link \
+		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system" || exit 1
+	@DR=""; for p in $(DARWIN_REBUILD_PATHS); do \
+		if [ -x "$$p" ]; then DR="$$p"; break; fi; \
+	done; \
+	if [ -n "$$DR" ]; then \
+		echo "Switching nix-darwin ($(DARWIN_FLAKE))..."; \
+		sudo -H "$$DR" switch --flake "$(DARWIN_FLAKE)"; \
 	else \
-		for f in $(NIX_DARWIN_ETC_FILES); do \
-			if [ -f "$$f" ] && [ ! -L "$$f" ]; then \
-				echo "Moving $$f to $$f.before-nix-darwin"; \
-				sudo mv "$$f" "$$f.before-nix-darwin" || exit 1; \
-			fi; \
-		done; \
+		if [ -d "$(BREW_TAPS_DIR)" ] && [ ! -L "$(BREW_TAPS_DIR)" ]; then \
+			echo "Moving $(BREW_TAPS_DIR) to $(BREW_TAPS_DIR).before-nix-homebrew"; \
+			sudo mv -n "$(BREW_TAPS_DIR)" "$(BREW_TAPS_DIR).before-nix-homebrew" || exit 1; \
+		fi; \
 		echo "Installing nix-darwin ($(DARWIN_FLAKE))..."; \
-		sudo $(NIX_BIN) $(NIX_FLAGS) run nix-darwin/master#darwin-rebuild -- \
-			switch --flake "$(DARWIN_FLAKE)"; \
+		sudo -H $(NIX_BIN) $(NIX_FLAGS) run --inputs-from "$(DOTFILES_DIR)" \
+			nix-darwin#darwin-rebuild -- switch --flake "$(DARWIN_FLAKE)"; \
 	fi
 else
 	@echo "Skipping nix-darwin (not macOS)."
 endif
 
 .PHONY: darwin-switch
-darwin-switch: ## Build and activate the flake for $(PROFILE)
-ifeq ($(UNAME_S), Darwin)
-	@echo "Switching nix-darwin ($(DARWIN_FLAKE))..."
-	@sudo $(DARWIN_REBUILD) switch --flake "$(DARWIN_FLAKE)"
-else
-	@echo "Skipping darwin-switch (not macOS)."
-endif
+darwin-switch: install-nix-darwin ## Build and activate the flake for $(PROFILE)
 
 .PHONY: darwin-build
 darwin-build: ## Build the flake for $(PROFILE) without activating (no sudo)
@@ -49,7 +55,16 @@ darwin-build: ## Build the flake for $(PROFILE) without activating (no sudo)
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system"
 	@echo "darwin-build OK ($(PROFILE))."
 
+.PHONY: brew-taps-update
+brew-taps-update: ## Bump pinned Homebrew taps in flake.lock (not nixpkgs/nix-darwin)
+ifeq ($(UNAME_S), Darwin)
+	@$(NIX_BIN) $(NIX_FLAGS) flake update $(BREW_TAP_INPUTS) --flake "$(DOTFILES_DIR)"
+	@echo "Homebrew taps bumped; commit flake.lock."
+else
+	@echo "Skipping brew-taps-update (not macOS)."
+endif
+
 .PHONY: nix-flake-update
-nix-flake-update: ## Update flake.lock (nixpkgs, nix-darwin, Homebrew taps)
+nix-flake-update: ## Update every flake input (nixpkgs, nix-darwin, Homebrew taps)
 	@$(NIX_BIN) $(NIX_FLAGS) flake update --flake "$(DOTFILES_DIR)"
 	@echo "flake.lock updated; review and commit it."
