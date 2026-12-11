@@ -17,7 +17,8 @@ while getopts "wfh" opt; do
   case $opt in
     w) watch_only=1 ;;
     f) fast=1 ;;
-    *) usage; exit 0 ;;
+    h) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
   esac
 done
 
@@ -25,13 +26,28 @@ field() { tmutil status -X | plutil -extract "$1" raw - 2>/dev/null || true; }
 running() { [[ $(field Running) =~ ^(true|1)$ ]]; }
 
 if (( fast )); then
-  sudo sysctl -q debug.lowpri_throttle_enabled=0
-  trap 'sudo sysctl -q debug.lowpri_throttle_enabled=1; echo; echo "throttling restored"' EXIT
+  sudo -v
+  # Keep sudo fresh so the restore below doesn't prompt hours later.
+  while sleep 60; do sudo -n -v 2>/dev/null || exit; done &
+  keepalive=$!
+  restore() {
+    kill "$keepalive" 2>/dev/null || true
+    echo
+    if sudo -n sysctl -q debug.lowpri_throttle_enabled=1; then
+      echo "throttling restored"
+    else
+      echo "warning: couldn't restore throttling; run: sudo sysctl debug.lowpri_throttle_enabled=1" >&2
+    fi
+  }
+  trap restore EXIT
+  sudo -n sysctl -q debug.lowpri_throttle_enabled=0
 fi
 
 if (( ! watch_only )) && ! running; then
   tmutil startbackup
-  sleep 3
+  # backupd can take a while to report Running (e.g. mounting a network disk).
+  for _ in $(seq 60); do running && break; sleep 1; done
+  running || { echo "backup didn't start within 60s; check: tmutil status" >&2; exit 1; }
 fi
 
 width=30

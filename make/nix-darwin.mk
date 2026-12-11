@@ -8,7 +8,9 @@
 NIX_FLAGS     := --extra-experimental-features 'nix-command flakes'
 NIX_BIN       := /nix/var/nix/profiles/default/bin/nix
 # sudo clears the environment; root's nix needs a CA bundle for HTTPS.
-SUDO_NIX      := sudo -H env NIX_SSL_CERT_FILE=/etc/ssl/cert.pem
+# Override in .env (e.g. a work proxy's CA bundle).
+NIX_CA_BUNDLE ?= /etc/ssl/cert.pem
+SUDO_NIX      := sudo -H env NIX_SSL_CERT_FILE=$(NIX_CA_BUNDLE)
 DARWIN_FLAKE  := $(DOTFILES_DIR)\#$(PROFILE)
 # /run/current-system is linked last during activation; the system profile
 # exists as soon as a switch has built, so check both.
@@ -65,12 +67,32 @@ darwin-build: ## Build the flake for $(PROFILE) without activating (no sudo)
 	@echo "darwin-build OK ($(PROFILE))."
 
 .PHONY: brew-taps-update
-brew-taps-update: ## Bump pinned brew and Homebrew taps in flake.lock (not nixpkgs/nix-darwin)
+brew-taps-update: ## Bump pinned brew and Homebrew taps and commit flake.lock (not nixpkgs/nix-darwin)
 ifeq ($(UNAME_S), Darwin)
+	@# A dirty lock would collide with the next `chezmoi update` (pull --autostash --rebase).
+	@if ! git -C "$(DOTFILES_DIR)" diff --quiet -- flake.lock; then \
+		echo "flake.lock has uncommitted changes; commit or discard them first." && exit 1; \
+	fi
 	@$(NIX_BIN) $(NIX_FLAGS) flake update $(BREW_TAP_INPUTS) --flake "$(DOTFILES_DIR)"
-	@echo "Homebrew taps bumped; commit flake.lock."
+	@if git -C "$(DOTFILES_DIR)" diff --quiet -- flake.lock; then \
+		echo "Homebrew taps already current."; \
+	else \
+		git -C "$(DOTFILES_DIR)" commit -q -m "chore(nix): bump brew and Homebrew taps" -- flake.lock && \
+		echo "Homebrew taps bumped and committed; push to share with your other Macs."; \
+	fi
 else
 	@echo "Skipping brew-taps-update (not macOS)."
+endif
+
+.PHONY: brew-cleanup-preview
+brew-cleanup-preview: ## List brews/casks the next switch would uninstall (dry run, no sudo)
+ifeq ($(UNAME_S), Darwin)
+	@bf=$$(mktemp) && \
+	$(NIX_BIN) $(NIX_FLAGS) eval --raw \
+		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).config.homebrew.brewfile" > "$$bf" && \
+	brew bundle cleanup --file="$$bf"; rc=$$?; rm -f "$$bf"; exit $$rc
+else
+	@echo "Skipping brew-cleanup-preview (not macOS)."
 endif
 
 .PHONY: nix-flake-update
