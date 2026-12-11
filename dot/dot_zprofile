@@ -1,3 +1,4 @@
+# Homebrew is installed by nix-homebrew but still lives in /opt/homebrew.
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 fpath=($HOMEBREW_PREFIX/share/zsh/functions $fpath)

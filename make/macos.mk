@@ -1,15 +1,6 @@
 # ============================================
-# macOS DEFAULTS / IDE / ZED
+# IDE / ZED
 # ============================================
-
-.PHONY: setup-macos-defaults
-setup-macos-defaults:
-ifeq ($(UNAME_S), Darwin)
-	@echo "Applying macOS defaults..."
-	@chmod +x $(DOTFILES_DIR)/macos/defaults.sh && $(DOTFILES_DIR)/macos/defaults.sh
-else
-	@echo "Skipping macOS defaults (not macOS)."
-endif
 
 .PHONY: select-ide
 select-ide:

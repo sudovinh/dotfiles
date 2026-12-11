@@ -3,6 +3,9 @@
 # with no arguments inherits the shell's own argv (e.g. `env claude ...`).
 # zr-assume belongs in ~/dev_setup/zsh_work, which already sources it.
 
+# nix-darwin packages (it doesn't manage /etc/zsh*; see hosts/common.nix).
+[[ -d /run/current-system/sw/bin ]] && path=(/run/current-system/sw/bin ${path:#/run/current-system/sw/bin})
+
 # Shims that must win over flox and project envs (see ~/.local/shims/claude).
 path=("$HOME/.local/shims" ${path:#$HOME/.local/shims})
 export PATH
