@@ -70,7 +70,7 @@ Apple's `/etc/zsh*` files are left alone; `~/.zprofile` adds `/run/current-syste
 On first run, `make install-nix-darwin` moves `/opt/homebrew/Library/Taps` to
 `Taps.before-nix-homebrew` (nix-homebrew replaces it with pinned taps).
 - `make update` bumps the pinned taps (`make brew-taps-update`) and upgrades brews/casks; commit `flake.lock`.
-- Cleanup is `none`: brews/casks not in the modules stay installed.
+- Cleanup is `uninstall`: brews/casks not in the modules are removed on every switch.
 - Apple Silicon only (`aarch64-darwin`). Set the work username in `flake.nix` before switching a work Mac.
 
 ### Chezmoi (Dotfiles)
@@ -84,7 +84,7 @@ Manages your dotfiles via templates rendered per-machine:
 - `~/.config/herdr/`, `~/.config/herdr-app/` — Herdr CLI and app config, theme, mods
 - `~/.config/rex/init.lua` — Rex keybindings (see [Rex](#rex))
 - `~/.claude/agents/herdr/` — Herdr skill for Claude Code
-- `~/.local/bin/` — `git-clone-bare-for-worktrees`, `wt-add`, `chezmoi-session-sync`
+- `~/.local/bin/` — `git-clone-bare-for-worktrees`, `wt-add`, `chezmoi-session-sync`, `tm-backup`
 
 ### Flox (Package Manager)
 Nix-based reproducible package environments, version-controlled alongside your dotfiles:
