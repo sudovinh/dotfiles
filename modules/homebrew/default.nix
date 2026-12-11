@@ -1,0 +1,58 @@
+# Homebrew packages shared by every Mac profile. GUI apps stay in brew; CLIs live in Flox.
+{ config, lib, pkgs, profile, username, ... }:
+{
+  homebrew = {
+    enable = true;
+
+    onActivation = {
+      # Removes formulae and casks not declared here (CLIs belong in Flox).
+      cleanup = "uninstall";
+      autoUpdate = false;
+      # Casks upgrade when `make update` bumps the pinned taps.
+      upgrade = true;
+      # OpenZFS upgrades reload its kext and restart the Mac; upgrade it by hand:
+      # `brew upgrade --cask openzfs`. Skipped entries are also not installed.
+      extraEnv.HOMEBREW_BUNDLE_CASK_SKIP = "openzfs";
+    };
+
+    global = {
+      brewfile = true;
+      autoUpdate = false;
+    };
+
+    brews = [
+      "chezmoi"
+      "docker"
+      # Ghostty starts /opt/homebrew/bin/herdr; keep it independent of Flox.
+      "herdr"
+      "zsh"
+      "peonping/tap/peon-ping"
+      "vanducng/tap/rexboard"
+    ];
+
+    casks = [
+      "1password"
+      "1password-cli"
+      "aerial"
+      "nikitabobko/tap/aerospace"
+      "claude"
+      "discord"
+      "firefox"
+      "ghostty"
+      "google-chrome"
+      "google-drive"
+      "iterm2"
+      "monitorcontrol"
+      "notion"
+      "obsidian"
+      "orion"
+      "parsec"
+      "slack"
+      "spotify"
+      "visual-studio-code"
+      "yubico-authenticator"
+      "zenmap"
+      "yoshimoriryu/tap/nudge-lamp"
+    ];
+  };
+}

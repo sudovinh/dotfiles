@@ -14,8 +14,6 @@ OBSIDIAN_NOTES_REPO   ?=
 # ============================================
 CHEZMOI_DIR     := $(HOME)/.local/share/chezmoi
 DOTFILES_DIR    := $(CHEZMOI_DIR)
-BREW_DIR        := $(DOTFILES_DIR)/brew
-BREWFILE_DEFAULT := $(BREW_DIR)/default
 CHEZMOI_CONFIG_DIR := $(HOME)/.config/chezmoi
 CONFIGS_DIR     := $(DOTFILES_DIR)/configs
 DIRENV_INSTALL_SCRIPT := https://direnv.net/install.sh
@@ -24,7 +22,6 @@ FLOX_DEB_REPO_URL     := https://downloads.flox.dev/by-env/stable/deb/
 FLOX_OSX_BASE_URL     := https://downloads.flox.dev/by-env/stable/osx
 FLOX_VERSION          ?=
 DOTFILE_SCRIPTS := $(DOTFILES_DIR)/scripts
-HOMEBREW_URL    := https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh
 LOCAL_BIN       := $(HOME)/.local/bin
 ZELLIJ_RELEASE_URL := https://github.com/zellij-org/zellij/releases/latest/download/zellij-x86_64-unknown-linux-musl.tar.gz
 CLAUDE_CONFIG_DIR := $(HOME)/.claude
@@ -54,6 +51,11 @@ FLATHUB_REPO_URL := https://flathub.org/repo/flathub.flatpakrepo
 
 # Derived paths (depend on PROFILE)
 CHEZMOI_TOML    := $(CONFIGS_DIR)/chezmoi/$(PROFILE).toml
-BREWFILE_PROFILE := $(BREW_DIR)/$(PROFILE)
 FLOX_CONFIG_DIR  := $(DOTFILES_DIR)/flox
 FLOX_PROFILE_DIR := $(FLOX_CONFIG_DIR)/$(PROFILE)
+
+# Let later targets see what nix-darwin and Homebrew just installed
+# (make keeps the PATH it started with).
+ifeq ($(UNAME_S), Darwin)
+export PATH := /run/current-system/sw/bin:/opt/homebrew/bin:$(PATH)
+endif

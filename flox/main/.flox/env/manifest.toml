@@ -54,6 +54,8 @@ smartmontools.pkg-path = "smartmontools"
 bun.pkg-path = "bun"
 nsnake.pkg-path = "nsnake"
 tuicr.pkg-path = "tuicr"
+ffmpeg.pkg-path = "ffmpeg"
+stylua.pkg-path = "stylua"
 
 
 ## Environment Variables ---------------------------------------------
