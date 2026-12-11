@@ -39,7 +39,7 @@ endif
 mac-setup: request-sudo \
 	install-xcode \
 	install-flox \
-	install-nix-darwin \
+	_install-nix-darwin-soft \
 	install-powerline-fonts \
 	setup-iterm2-shell-integration \
 	setup-chezmoi \

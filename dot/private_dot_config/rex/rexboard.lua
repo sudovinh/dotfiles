@@ -1,6 +1,6 @@
 -- rexboard popup: ctrl+a then b opens the agent board over the current window.
 -- Adapted from github.com/vanducng/rexboard/blob/main/examples/rex/rexboard.lua.
--- The popup closes on a jump, q or esc; errors wait for enter. Install: brew/default.
+-- The popup closes on a jump, q or esc; errors wait for enter. Install: modules/homebrew/default.nix.
 
 local KEY = "ctrl+a>b"
 local BOUNDS = { 0.08, 0.08, 0.84, 0.84 } -- x, y, width, height as a share of the window

@@ -15,8 +15,8 @@ DARWIN_FLAKE  := $(DOTFILES_DIR)\#$(PROFILE)
 DARWIN_REBUILD_PATHS := /run/current-system/sw/bin/darwin-rebuild \
 	/nix/var/nix/profiles/system/sw/bin/darwin-rebuild
 BREW_TAPS_DIR := /opt/homebrew/Library/Taps
-# Flake inputs that pin Homebrew taps (bumped by `make brew-taps-update`).
-BREW_TAP_INPUTS := homebrew-core homebrew-cask nikitabobko-tap peonping-tap \
+# Flake inputs that pin brew and its taps (bumped together by `make brew-taps-update`).
+BREW_TAP_INPUTS := nix-homebrew homebrew-core homebrew-cask nikitabobko-tap peonping-tap \
 	vanducng-tap yoshimoriryu-tap kreuzwerker-taps oktadeveloper-tap xtool-org-tap
 
 # Builds first as the user, so a bad config changes nothing on the system.
@@ -48,6 +48,13 @@ else
 	@echo "Skipping nix-darwin (not macOS)."
 endif
 
+# mac-setup keeps going if a cask fails (as the old brew targets did);
+# rerun `make darwin-switch` once fixed. The sub-make inherits -n.
+.PHONY: _install-nix-darwin-soft
+_install-nix-darwin-soft:
+	@$(MAKE) install-nix-darwin || \
+		echo "Warning: nix-darwin switch failed; fix it, then run 'make darwin-switch'."
+
 .PHONY: darwin-switch
 darwin-switch: install-nix-darwin ## Build and activate the flake for $(PROFILE)
 
@@ -58,7 +65,7 @@ darwin-build: ## Build the flake for $(PROFILE) without activating (no sudo)
 	@echo "darwin-build OK ($(PROFILE))."
 
 .PHONY: brew-taps-update
-brew-taps-update: ## Bump pinned Homebrew taps in flake.lock (not nixpkgs/nix-darwin)
+brew-taps-update: ## Bump pinned brew and Homebrew taps in flake.lock (not nixpkgs/nix-darwin)
 ifeq ($(UNAME_S), Darwin)
 	@$(NIX_BIN) $(NIX_FLAGS) flake update $(BREW_TAP_INPUTS) --flake "$(DOTFILES_DIR)"
 	@echo "Homebrew taps bumped; commit flake.lock."
