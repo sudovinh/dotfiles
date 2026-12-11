@@ -7,6 +7,8 @@
 
 NIX_FLAGS     := --extra-experimental-features 'nix-command flakes'
 NIX_BIN       := /nix/var/nix/profiles/default/bin/nix
+# sudo clears the environment; root's nix needs a CA bundle for HTTPS.
+SUDO_NIX      := sudo -H env NIX_SSL_CERT_FILE=/etc/ssl/cert.pem
 DARWIN_FLAKE  := $(DOTFILES_DIR)\#$(PROFILE)
 # /run/current-system is linked last during activation; the system profile
 # exists as soon as a switch has built, so check both.
@@ -32,14 +34,14 @@ ifeq ($(UNAME_S), Darwin)
 	done; \
 	if [ -n "$$DR" ]; then \
 		echo "Switching nix-darwin ($(DARWIN_FLAKE))..."; \
-		sudo -H "$$DR" switch --flake "$(DARWIN_FLAKE)"; \
+		$(SUDO_NIX) "$$DR" switch --flake "$(DARWIN_FLAKE)"; \
 	else \
 		if [ -d "$(BREW_TAPS_DIR)" ] && [ ! -L "$(BREW_TAPS_DIR)" ]; then \
 			echo "Moving $(BREW_TAPS_DIR) to $(BREW_TAPS_DIR).before-nix-homebrew"; \
 			sudo mv -n "$(BREW_TAPS_DIR)" "$(BREW_TAPS_DIR).before-nix-homebrew" || exit 1; \
 		fi; \
 		echo "Installing nix-darwin ($(DARWIN_FLAKE))..."; \
-		sudo -H $(NIX_BIN) $(NIX_FLAGS) run --inputs-from "$(DOTFILES_DIR)" \
+		$(SUDO_NIX) $(NIX_BIN) $(NIX_FLAGS) run --inputs-from "$(DOTFILES_DIR)" \
 			nix-darwin#darwin-rebuild -- switch --flake "$(DARWIN_FLAKE)"; \
 	fi
 else
