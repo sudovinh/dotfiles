@@ -3,7 +3,8 @@
 # non-interactive launchers alike (Rex run, rex-teams spawns, cron, scripts).
 #
 # - Runs only a flox-managed CLI: the first */.flox/run/*/bin/claude on PATH,
-#   else the work env's. Refuses any other install (native installer, brew).
+#   else the env for PROFILE in the dotfiles .env (default: main).
+#   Refuses any other install (native installer, brew).
 # - Runs `make setup-claude-config` unless already inside Claude Code.
 # - Adds the statline plugin dir.
 #
@@ -11,7 +12,10 @@
 set -euo pipefail
 
 shim_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-work_bin="$HOME/.local/share/chezmoi/flox/work/.flox/run/aarch64-darwin.work-run/bin/claude"
+dotfiles="$HOME/.local/share/chezmoi"
+profile=$(sed -n 's/^PROFILE=["'\'']\{0,1\}\([a-z]*\).*/\1/p' "$dotfiles/.env" 2>/dev/null | tail -1)
+profile=${profile:-main}
+profile_bin="$dotfiles/flox/$profile/.flox/run/aarch64-darwin.$profile-run/bin/claude"
 
 bin=""
 IFS=: read -ra dirs <<<"$PATH"
@@ -22,10 +26,10 @@ for d in "${dirs[@]}"; do
     break
   fi
 done
-[[ -z $bin && -x $work_bin ]] && bin="$work_bin"
+[[ -z $bin && -x $profile_bin ]] && bin="$profile_bin"
 
 if [[ -z $bin ]]; then
-  echo "claude: no flox-managed claude found on PATH or at $work_bin" >&2
+  echo "claude: no flox-managed claude found on PATH or at $profile_bin" >&2
   echo "claude: activate the flox env — check 'flox list'." >&2
   exit 1
 fi

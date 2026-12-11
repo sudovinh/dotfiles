@@ -6,3 +6,9 @@
 # Shims that must win over flox and project envs (see ~/.local/shims/claude).
 path=("$HOME/.local/shims" ${path:#$HOME/.local/shims})
 export PATH
+
+# Non-interactive shells skip the flox/nix setup that sets this; nix's fallback
+# path doesn't exist on macOS, so fetches fail TLS without it.
+if [[ -z ${NIX_SSL_CERT_FILE:-} && -r /etc/ssl/cert.pem ]]; then
+  export NIX_SSL_CERT_FILE=/etc/ssl/cert.pem
+fi
