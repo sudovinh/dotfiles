@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: tm-backup [-w] [-f]
+
+Start a Time Machine backup and show a progress bar until it finishes.
+
+  -w  watch only; don't start a backup
+  -f  fast: turn off macOS I/O throttling (sudo) until the backup ends
+USAGE
+}
+
+watch_only=0 fast=0
+while getopts "wfh" opt; do
+  case $opt in
+    w) watch_only=1 ;;
+    f) fast=1 ;;
+    *) usage; exit 0 ;;
+  esac
+done
+
+field() { tmutil status -X | plutil -extract "$1" raw - 2>/dev/null || true; }
+running() { [[ $(field Running) =~ ^(true|1)$ ]]; }
+
+if (( fast )); then
+  sudo sysctl -q debug.lowpri_throttle_enabled=0
+  trap 'sudo sysctl -q debug.lowpri_throttle_enabled=1; echo; echo "throttling restored"' EXIT
+fi
+
+if (( ! watch_only )) && ! running; then
+  tmutil startbackup
+  sleep 3
+fi
+
+width=30
+while running; do
+  phase=$(field BackupPhase)
+  pct=$(field Progress.Percent)
+  bytes=$(field Progress.bytes)
+  total=$(field Progress.totalBytes)
+  left=$(field Progress.TimeRemaining)
+  if [[ $pct =~ ^[0-9.]+$ ]]; then
+    n=$(awk -v p="$pct" -v w=$width 'BEGIN{n=int(p*w); if(n>w)n=w; print n}')
+    bar=$(printf '%*s' "$n" '' | tr ' ' '#')$(printf '%*s' $((width - n)) '' | tr ' ' '-')
+    info=$(awk -v p="$pct" -v b="${bytes:-0}" -v t="${total:-0}" -v s="${left:-0}" 'BEGIN{
+      printf "%5.1f%%  %.1f/%.1f GB", p*100, b/1e9, t/1e9
+      if (s > 0) printf "  ~%dh%02dm left", s/3600, (s%3600)/60 }')
+    printf '\r\033[K%-10s [%s] %s' "$phase" "$bar" "$info"
+  else
+    printf '\r\033[K%s...' "${phase:-Starting}"
+  fi
+  sleep 5
+done
+
+echo
+echo "done. latest: $(tmutil latestbackup 2>/dev/null || echo unknown)"
