@@ -66,11 +66,17 @@ The profile controls which nix-darwin host (Homebrew packages), Flox environment
 
 Add a package by editing the module, then `make darwin-switch`. Nix comes from the Flox installer, so
 flakes are enabled per command (`--extra-experimental-features 'nix-command flakes'`).
-Apple's `/etc/zsh*` files are left alone; `~/.zprofile` adds `/run/current-system/sw/bin`.
+Apple's `/etc/zsh*` files are left alone; `~/.zshenv` adds `/run/current-system/sw/bin`.
 On first run, `make install-nix-darwin` moves `/opt/homebrew/Library/Taps` to
 `Taps.before-nix-homebrew` (nix-homebrew replaces it with pinned taps).
-- `make update` bumps the pinned taps (`make brew-taps-update`) and upgrades brews/casks; commit `flake.lock`.
+- `make update` bumps brew and the pinned taps (`make brew-taps-update` commits `flake.lock`; push it)
+  and upgrades brews/casks.
 - Cleanup is `uninstall`: brews/casks not in the modules are removed on every switch.
+  `make brew-cleanup-preview` lists what would go; run it before a Mac's first switch.
+- Rollback: `sudo darwin-rebuild --rollback`. It restores the previous config, not older cask versions.
+- Flakes only see files git tracks: `git add` a new `.nix` file before building.
+- `pkgs/` (rexpad, mj) are pinned to a commit; to bump, change `rev`, set the hashes to `""`,
+  and copy the correct ones from the `make darwin-build` error.
 - Apple Silicon only (`aarch64-darwin`). Set the work username in `flake.nix` before switching a work Mac.
 
 ### Chezmoi (Dotfiles)

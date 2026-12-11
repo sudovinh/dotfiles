@@ -61,7 +61,13 @@
   # share/zsh/site-functions/_brew points into.
   system.activationScripts.postActivation.text = ''
     brew_lib=$(readlink /opt/homebrew/Library/Homebrew || true)
-    if [ -n "$brew_lib" ]; then
+    if [ -z "$brew_lib" ]; then
+      echo "warning: /opt/homebrew/Library/Homebrew isn't a link; skipping brew completions" >&2
+    else
+      # ln -sfn would nest the link inside a real directory.
+      if [ -d /opt/homebrew/completions ] && [ ! -L /opt/homebrew/completions ]; then
+        mv /opt/homebrew/completions /opt/homebrew/completions.before-nix-homebrew
+      fi
       ln -sfn "''${brew_lib%/Library/Homebrew}/completions" /opt/homebrew/completions
     fi
   '';
