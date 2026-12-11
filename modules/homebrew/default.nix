@@ -5,11 +5,14 @@
     enable = true;
 
     onActivation = {
-      # TODO: switch to "zap" once the generated Brewfile is checked against `brew list`.
-      cleanup = "none";
+      # Removes formulae and casks not declared here (CLIs belong in Flox).
+      cleanup = "uninstall";
       autoUpdate = false;
       # Casks upgrade when `make update` bumps the pinned taps.
       upgrade = true;
+      # OpenZFS upgrades reload its kext and restart the Mac; upgrade it by hand:
+      # `brew upgrade --cask openzfs`. Skipped entries are also not installed.
+      extraEnv.HOMEBREW_BUNDLE_CASK_SKIP = "openzfs";
     };
 
     global = {
