@@ -57,6 +57,15 @@
   # Keep `brew bundle` from trying to tap or untap what nix-homebrew manages.
   homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
 
+  # nix-homebrew links Library/Homebrew but not completions/, which
+  # share/zsh/site-functions/_brew points into.
+  system.activationScripts.postActivation.text = ''
+    brew_lib=$(readlink /opt/homebrew/Library/Homebrew || true)
+    if [ -n "$brew_lib" ]; then
+      ln -sfn "''${brew_lib%/Library/Homebrew}/completions" /opt/homebrew/completions
+    fi
+  '';
+
   system.configurationRevision = self.rev or self.dirtyRev or null;
   # New install: use the current nix-darwin state version.
   system.stateVersion = 7;
