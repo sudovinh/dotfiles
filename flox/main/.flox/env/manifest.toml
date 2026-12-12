@@ -56,6 +56,12 @@ nsnake.pkg-path = "nsnake"
 tuicr.pkg-path = "tuicr"
 ffmpeg.pkg-path = "ffmpeg"
 stylua.pkg-path = "stylua"
+android-tools.pkg-path = "android-tools"
+git-filter-repo.pkg-path = "git-filter-repo"
+f3.pkg-path = "f3"
+cocoapods.pkg-path = "cocoapods"
+cocoapods.systems = ["aarch64-darwin"]
+yamllint.pkg-path = "yamllint"
 
 
 ## Environment Variables ---------------------------------------------
