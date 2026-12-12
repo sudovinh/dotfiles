@@ -38,7 +38,7 @@ jobs:
         run: make test
 
   darwin-eval:
-    # Build the main nix-darwin config and pkgs/ (no activation).
+    # Build both nix-darwin configs and pkgs/ (no activation).
     runs-on: macos-latest
     timeout-minutes: 45
 
@@ -51,10 +51,11 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      # work needs its username set in flake.nix, so only main is built here.
-      - name: Build main config and custom packages
+      # --impure: flake.nix reads the username from $USER (the runner's here).
+      - name: Build both configs and custom packages
         run: |
-          nix --extra-experimental-features 'nix-command flakes' build --no-link \
+          nix --extra-experimental-features 'nix-command flakes' build --impure --no-link \
             .#darwinConfigurations.main.system \
+            .#darwinConfigurations.work.system \
             .#darwinConfigurations.main.pkgs.rexpad \
-            .#darwinConfigurations.main.pkgs.mj
+            .#darwinConfigurations.work.pkgs.mj
