@@ -20,8 +20,8 @@ DARWIN_REBUILD_PATHS := /run/current-system/sw/bin/darwin-rebuild \
 	/nix/var/nix/profiles/system/sw/bin/darwin-rebuild
 BREW_TAPS_DIR := /opt/homebrew/Library/Taps
 # Flake inputs that pin brew and its taps (bumped together by `make brew-taps-update`).
-BREW_TAP_INPUTS := nix-homebrew homebrew-core homebrew-cask nikitabobko-tap peonping-tap \
-	vanducng-tap yoshimoriryu-tap kreuzwerker-taps oktadeveloper-tap xtool-org-tap
+BREW_TAP_INPUTS := nix-homebrew homebrew-core homebrew-cask nikitabobko-tap \
+	vanducng-tap yoshimoriryu-tap oktadeveloper-tap xtool-org-tap
 
 # Builds first as the user, so a bad config changes nothing on the system.
 # On first run, moves the old Taps dir aside: nix-homebrew with mutableTaps =

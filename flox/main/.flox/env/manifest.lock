@@ -9,6 +9,9 @@
       "_7zz": {
         "pkg-path": "_7zz"
       },
+      "android-tools": {
+        "pkg-path": "android-tools"
+      },
       "atuin": {
         "pkg-path": "atuin"
       },
@@ -32,6 +35,12 @@
         "pkg-path": "cloudquery",
         "pkg-group": "cloudquery"
       },
+      "cocoapods": {
+        "pkg-path": "cocoapods",
+        "systems": [
+          "aarch64-darwin"
+        ]
+      },
       "curl": {
         "pkg-path": "curl"
       },
@@ -44,6 +53,9 @@
       "doctl": {
         "pkg-path": "doctl"
       },
+      "f3": {
+        "pkg-path": "f3"
+      },
       "ffmpeg": {
         "pkg-path": "ffmpeg"
       },
@@ -55,6 +67,9 @@
       },
       "git": {
         "pkg-path": "git"
+      },
+      "git-filter-repo": {
+        "pkg-path": "git-filter-repo"
       },
       "gitleaks": {
         "pkg-path": "gitleaks"
@@ -132,6 +147,9 @@
       },
       "wget": {
         "pkg-path": "wget"
+      },
+      "yamllint": {
+        "pkg-path": "yamllint"
       },
       "yq": {
         "pkg-path": "yq"
@@ -427,7 +445,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.488472Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": true,
       "version": "2.42.0",
@@ -456,7 +475,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.911720Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": true,
       "version": "2.42.0",
@@ -485,7 +505,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.453523Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": true,
       "version": "2.42.0",
@@ -514,7 +535,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.488561Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "26.06",
@@ -545,7 +567,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.911813Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "26.06",
@@ -576,7 +599,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.453630Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "26.06",
@@ -587,6 +611,96 @@
         "doc": "/nix/store/xx5nn9bs7mhbgm8amsdy4a80r8jvj1lp-7zz-26.06-doc",
         "lib": "/nix/store/y79hvi3569y9s1cwbidcnkcc3s4a7xgq-7zz-26.06-lib",
         "out": "/nix/store/c51y4h5rpp14chcp5a5vzqxmi66bxplr-7zz-26.06"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "android-tools",
+      "broken": false,
+      "derivation": "/nix/store/3wkgrwwm41qnm7dnbisnpjic6brf6wr6-android-tools-37.0.0p1.drv",
+      "description": "Android SDK platform tools",
+      "install_id": "android-tools",
+      "license": "[ Apache-2.0, Unicode-DFS-2015, MIT ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "android-tools-37.0.0p1",
+      "pname": "android-tools",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:23.491398Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "37.0.0p1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/4vbhvixr16dlvk3mpk0r11ilsvi6wp9l-android-tools-37.0.0p1"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "android-tools",
+      "broken": false,
+      "derivation": "/nix/store/5fk1d9sp252wl0ahvcz8g87hkjrd4vx2-android-tools-37.0.0p1.drv",
+      "description": "Android SDK platform tools",
+      "install_id": "android-tools",
+      "license": "[ Apache-2.0, Unicode-DFS-2015, MIT ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "android-tools-37.0.0p1",
+      "pname": "android-tools",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:13:54.914857Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "37.0.0p1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/dicxhzn12xy1sd6drbrs6lcjylyy5wbd-android-tools-37.0.0p1"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "android-tools",
+      "broken": false,
+      "derivation": "/nix/store/dcww6chm5xd5swqpalv5h13y5nhcpl59-android-tools-37.0.0p1.drv",
+      "description": "Android SDK platform tools",
+      "install_id": "android-tools",
+      "license": "[ Apache-2.0, Unicode-DFS-2015, MIT ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "android-tools-37.0.0p1",
+      "pname": "android-tools",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:42:10.456926Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "37.0.0p1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/4nyjjyb96jdn7yzp2prr8085icb2mha7-android-tools-37.0.0p1"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -607,7 +721,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.498525Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "18.26.0",
@@ -636,7 +751,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.921948Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "18.26.0",
@@ -665,7 +781,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.464449Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "18.26.0",
@@ -694,7 +811,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.499004Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.18.0",
@@ -723,7 +841,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.930762Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.18.0",
@@ -752,7 +871,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.465482Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.18.0",
@@ -781,7 +901,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.499028Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.36.31",
@@ -812,7 +933,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.930773Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.36.31",
@@ -843,7 +965,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.465496Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.36.31",
@@ -874,7 +997,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.517814Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.4.4",
@@ -904,7 +1028,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.935975Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.4.4",
@@ -934,7 +1059,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.470266Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.4.4",
@@ -964,7 +1090,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.525515Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.3.2",
@@ -993,7 +1120,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.938335Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.3.2",
@@ -1022,7 +1150,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.472645Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.3.2",
@@ -1033,6 +1162,36 @@
         "out": "/nix/store/1r2xhr7fvcsy6z7hm3qi9ff7z3c4wjkl-checkmake-0.3.2"
       },
       "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "cocoapods",
+      "broken": false,
+      "derivation": "/nix/store/klch3hs10grdv6m8adxfgxz6kxgx4fr4-cocoapods-1.17.0.drv",
+      "description": "Manages dependencies for your Xcode projects",
+      "install_id": "cocoapods",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "cocoapods-1.17.0",
+      "pname": "cocoapods",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:23.541226Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "1.17.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/6swcaw12rjr5g7plssbwz2mk6qgrawsy-cocoapods-1.17.0"
+      },
+      "system": "aarch64-darwin",
       "group": "toplevel",
       "priority": 5
     },
@@ -1051,7 +1210,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.543068Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "8.23.0",
@@ -1091,7 +1251,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.949656Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "8.23.0",
@@ -1132,7 +1293,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.482117Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "8.23.0",
@@ -1173,7 +1335,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.549007Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.38.1",
@@ -1202,7 +1365,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.952624Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.38.1",
@@ -1231,7 +1395,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.485186Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.38.1",
@@ -1260,7 +1425,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.549055Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "5.8.0",
@@ -1289,7 +1455,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.952633Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "5.8.0",
@@ -1318,7 +1485,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.485196Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "5.8.0",
@@ -1347,7 +1515,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.549163Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.169.0",
@@ -1376,7 +1545,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.952738Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.169.0",
@@ -1405,7 +1575,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.485312Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.169.0",
@@ -1414,6 +1585,96 @@
       ],
       "outputs": {
         "out": "/nix/store/k562krvkjalrnnfsnj52bs7hqbikq1ys-doctl-1.169.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "f3",
+      "broken": false,
+      "derivation": "/nix/store/iycdpnwikpayvgzxn9xv38hc7xcxfs8v-f3-10.0.drv",
+      "description": "Fight Flash Fraud",
+      "install_id": "f3",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "f3-10.0",
+      "pname": "f3",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:23.552820Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "10.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/24z5c3j8814gk4al372ziy3gblhx0wga-f3-10.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "f3",
+      "broken": false,
+      "derivation": "/nix/store/f665vzxyb8qw4f3psmfwa9k58318pdsx-f3-10.0.drv",
+      "description": "Fight Flash Fraud",
+      "install_id": "f3",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "f3-10.0",
+      "pname": "f3",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:13:54.957290Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "10.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/hx2nf6lyg08rnmxdzcm833vyq4hdbfpv-f3-10.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "f3",
+      "broken": false,
+      "derivation": "/nix/store/j97j2yird8jkcc98aas7cy340swvyp3i-f3-10.0.drv",
+      "description": "Fight Flash Fraud",
+      "install_id": "f3",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "f3-10.0",
+      "pname": "f3",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:42:10.489985Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "10.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/59a94zgw0gyb69aqsn8h52z6wxn46kjs-f3-10.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -1434,7 +1695,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.553631Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "9.0.2",
@@ -1471,7 +1733,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.964192Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "9.0.2",
@@ -1508,7 +1771,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.491171Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "9.0.2",
@@ -1545,7 +1809,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.555978Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.75.0",
@@ -1577,7 +1842,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.972084Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.75.0",
@@ -1609,7 +1875,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.494478Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.75.0",
@@ -1641,7 +1908,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.561594Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.106.1",
@@ -1671,7 +1939,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.973625Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.106.1",
@@ -1702,7 +1971,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.496413Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.106.1",
@@ -1733,7 +2003,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.562047Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.56.1",
@@ -1765,7 +2036,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.974168Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.56.1",
@@ -1797,7 +2069,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.496908Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.56.1",
@@ -1809,6 +2082,99 @@
         "debug": "/nix/store/9xzfp7xzzy9s7c9vg69svbwxkfg2pdl6-git-2.56.1-debug",
         "doc": "/nix/store/1r7c6zfazg49zsr9ydc1ci00y02ajam8-git-2.56.1-doc",
         "out": "/nix/store/j0vn7d8954pp81bykljvav4vnd4mlwfd-git-2.56.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "git-filter-repo",
+      "broken": false,
+      "derivation": "/nix/store/j6spxp4bjyf8fjpxmfs4bqcjwkq5v20r-python3.14-git-filter-repo-2.47.0.drv",
+      "description": "Quickly rewrite git repository history",
+      "install_id": "git-filter-repo",
+      "license": "[ MIT, GPL-2.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "git-filter-repo-2.47.0",
+      "pname": "git-filter-repo",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:23.562205Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2.47.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/yb43dvvrsqjf9bb8wnhnybgxg7hp6adx-python3.14-git-filter-repo-2.47.0-dist",
+        "out": "/nix/store/5j1iggcwnxz83j9zmm3lrphhlnlrwpgl-python3.14-git-filter-repo-2.47.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "git-filter-repo",
+      "broken": false,
+      "derivation": "/nix/store/nkbizvrzvmbibd995pk9c08bclri69dd-python3.14-git-filter-repo-2.47.0.drv",
+      "description": "Quickly rewrite git repository history",
+      "install_id": "git-filter-repo",
+      "license": "[ MIT, GPL-2.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "git-filter-repo-2.47.0",
+      "pname": "git-filter-repo",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:13:54.974478Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2.47.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/zax5g4qvas1fiqplv7rad3jy2y0fx1kh-python3.14-git-filter-repo-2.47.0-dist",
+        "out": "/nix/store/p75zsr95x4jz3xjkiy6czi1fn806604f-python3.14-git-filter-repo-2.47.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "git-filter-repo",
+      "broken": false,
+      "derivation": "/nix/store/kzawvkiaz0agjxf1lhl2m3il00y06xld-python3.14-git-filter-repo-2.47.0.drv",
+      "description": "Quickly rewrite git repository history",
+      "install_id": "git-filter-repo",
+      "license": "[ MIT, GPL-2.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "git-filter-repo-2.47.0",
+      "pname": "git-filter-repo",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:42:10.497096Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2.47.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/xdhpq41n4flgmfw3j1gr7mdffxcwd398-python3.14-git-filter-repo-2.47.0-dist",
+        "out": "/nix/store/qb48qhyflfvmw338qfv6inq0l8zm08vv-python3.14-git-filter-repo-2.47.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -1829,7 +2195,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.562728Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "8.30.1",
@@ -1858,7 +2225,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.975040Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "8.30.1",
@@ -1887,7 +2255,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.497659Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "8.30.1",
@@ -1916,7 +2285,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.567099Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.27.4",
@@ -1945,7 +2315,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:54.982070Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.27.4",
@@ -1974,7 +2345,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.504825Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.27.4",
@@ -2003,7 +2375,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.660256Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.5.3",
@@ -2034,7 +2407,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.067830Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.5.3",
@@ -2065,7 +2439,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.716843Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.5.3",
@@ -2096,7 +2471,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.667489Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.8.2",
@@ -2134,7 +2510,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.077757Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.8.2",
@@ -2171,7 +2548,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.756404Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.8.2",
@@ -2208,7 +2586,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.667989Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.51.0",
@@ -2237,7 +2616,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.078361Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.51.0",
@@ -2266,7 +2646,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.756988Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.51.0",
@@ -2295,7 +2676,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.669086Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.33.0",
@@ -2324,7 +2706,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.084901Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.33.0",
@@ -2353,7 +2736,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.760291Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.33.0",
@@ -2382,7 +2766,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.669858Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.37.2",
@@ -2415,7 +2800,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.086106Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.37.2",
@@ -2448,7 +2834,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.761562Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.37.2",
@@ -2481,7 +2868,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.669999Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "4.3.2",
@@ -2510,7 +2898,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.086249Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "4.3.2",
@@ -2539,7 +2928,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.761744Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "4.3.2",
@@ -2568,7 +2958,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.670172Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "5.8.3",
@@ -2597,7 +2988,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.086426Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "5.8.3",
@@ -2626,7 +3018,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.761930Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "5.8.3",
@@ -2655,7 +3048,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.701569Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.993",
@@ -2684,7 +3078,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.130658Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.993",
@@ -2713,7 +3108,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.799370Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.993",
@@ -2742,7 +3138,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.701699Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "24.22.3",
@@ -2772,7 +3169,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.130830Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "24.22.3",
@@ -2802,7 +3200,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.799546Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "24.22.3",
@@ -2832,7 +3231,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.705479Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.0.1",
@@ -2861,7 +3261,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.131444Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.0.1",
@@ -2890,7 +3291,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.800210Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.0.1",
@@ -2919,7 +3321,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.745672Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.13.11",
@@ -2948,7 +3351,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.145712Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.13.11",
@@ -2977,7 +3381,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.814861Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.13.11",
@@ -3006,7 +3411,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.846250Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "4.7.0",
@@ -3036,7 +3442,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.169067Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "4.7.0",
@@ -3066,7 +3473,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.839556Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "4.7.0",
@@ -3096,7 +3504,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:23.848027Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.14.10",
@@ -3128,7 +3537,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.171064Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.14.10",
@@ -3161,7 +3571,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.841711Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.14.10",
@@ -3196,7 +3607,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.051452Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.5.2",
@@ -3225,7 +3637,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.268921Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.5.2",
@@ -3254,7 +3667,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.937466Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.5.2",
@@ -3283,7 +3697,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.079168Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.16.2",
@@ -3313,7 +3728,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.295245Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.16.2",
@@ -3343,7 +3759,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.963624Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.16.2",
@@ -3373,7 +3790,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.080109Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.5",
@@ -3405,7 +3823,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.296429Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.5",
@@ -3437,7 +3856,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.964874Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "7.5",
@@ -3469,7 +3889,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.082527Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.6.0",
@@ -3498,7 +3919,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.299482Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.6.0",
@@ -3527,7 +3949,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.968034Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.6.0",
@@ -3556,7 +3979,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.084630Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": true,
       "version": "1.17.3",
@@ -3586,7 +4010,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.302449Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": true,
       "version": "1.17.3",
@@ -3615,11 +4040,13 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.971032Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": true,
       "version": "1.17.3",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -3644,7 +4071,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.121053Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.8",
@@ -3676,7 +4104,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.330112Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.8",
@@ -3708,7 +4137,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.998835Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.8",
@@ -3740,7 +4170,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.121931Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.3.2",
@@ -3773,7 +4204,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.331248Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.3.2",
@@ -3806,7 +4238,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:10.999950Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "2.3.2",
@@ -3839,7 +4272,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.123575Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.30.0",
@@ -3868,7 +4302,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.333061Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.30.0",
@@ -3897,7 +4332,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:11.001746Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.30.0",
@@ -3926,7 +4362,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.166744Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.25.0",
@@ -3960,7 +4397,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.376679Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.25.0",
@@ -3995,7 +4433,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:11.042733Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "1.25.0",
@@ -4016,6 +4455,99 @@
       "priority": 5
     },
     {
+      "attr_path": "yamllint",
+      "broken": false,
+      "derivation": "/nix/store/j5rliv9128r4rqr3z98piai4qp17k5bn-python3.14-yamllint-1.38.0.drv",
+      "description": "Linter for YAML files",
+      "install_id": "yamllint",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "yamllint-1.38.0",
+      "pname": "yamllint",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:24.168889Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "1.38.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/ddqnvsyybqj6l2cvsh58x67bfyvkcfsh-python3.14-yamllint-1.38.0-dist",
+        "out": "/nix/store/29x2p15mgqh634vadicjfkzvsvzha5dx-python3.14-yamllint-1.38.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "yamllint",
+      "broken": false,
+      "derivation": "/nix/store/cd3gjgpgayc1pyh84skmyxdp6ha5wajc-python3.14-yamllint-1.38.0.drv",
+      "description": "Linter for YAML files",
+      "install_id": "yamllint",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "yamllint-1.38.0",
+      "pname": "yamllint",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:13:55.380611Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "1.38.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/lnvr7hci1rd2iij2yh4p2n3dv3lswz0w-python3.14-yamllint-1.38.0-dist",
+        "out": "/nix/store/fnj68wdrmxrbigmbgnbrk3a6kvmxb3v9-python3.14-yamllint-1.38.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "yamllint",
+      "broken": false,
+      "derivation": "/nix/store/pqrzd2lgbl6z7pz4718mczhwbhsyvchf-python3.14-yamllint-1.38.0.drv",
+      "description": "Linter for YAML files",
+      "install_id": "yamllint",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "yamllint-1.38.0",
+      "pname": "yamllint",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:42:11.047218Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "1.38.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/c2qs4zgzxyvk5039sp28n044f0kn635m-python3.14-yamllint-1.38.0-dist",
+        "out": "/nix/store/562nj8b0d3mdd9y8n8davfgf4glsqaa4-python3.14-yamllint-1.38.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "yq",
       "broken": false,
       "derivation": "/nix/store/h4sa7wsvhn2f7wyrdmrafqz0l8jhlsdn-python3.14-yq-3.4.3.drv",
@@ -4030,7 +4562,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.173704Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.4.3",
@@ -4060,7 +4593,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.381240Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.4.3",
@@ -4090,7 +4624,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:11.047859Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "3.4.3",
@@ -4120,7 +4655,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T05:48:24.174096Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.46.0",
@@ -4149,7 +4685,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:13:55.381735Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.46.0",
@@ -4178,7 +4715,8 @@
       "rev_date": "2026-12-06T07:15:29Z",
       "scrape_date": "2026-12-10T06:42:11.048408Z",
       "stabilities": [
-        "unstable"
+        "unstable",
+        "staging"
       ],
       "unfree": false,
       "version": "0.46.0",
