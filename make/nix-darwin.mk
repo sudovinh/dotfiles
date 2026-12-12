@@ -7,6 +7,8 @@
 
 NIX_FLAGS     := --extra-experimental-features 'nix-command flakes'
 NIX_BIN       := /nix/var/nix/profiles/default/bin/nix
+# --impure lets flake.nix read the Mac's username from $SUDO_USER / $USER.
+DARWIN_FLAGS  := --impure
 # sudo clears the environment; root's nix needs a CA bundle for HTTPS.
 # Override in .env (e.g. a work proxy's CA bundle).
 NIX_CA_BUNDLE ?= /etc/ssl/cert.pem
@@ -29,14 +31,14 @@ BREW_TAP_INPUTS := nix-homebrew homebrew-core homebrew-cask nikitabobko-tap peon
 install-nix-darwin: ## Build and activate the flake (first run installs nix-darwin and nix-homebrew)
 ifeq ($(UNAME_S), Darwin)
 	@echo "Building nix-darwin ($(DARWIN_FLAKE))..."
-	@$(NIX_BIN) $(NIX_FLAGS) build --no-link \
+	@$(NIX_BIN) $(NIX_FLAGS) build $(DARWIN_FLAGS) --no-link \
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system" || exit 1
 	@DR=""; for p in $(DARWIN_REBUILD_PATHS); do \
 		if [ -x "$$p" ]; then DR="$$p"; break; fi; \
 	done; \
 	if [ -n "$$DR" ]; then \
 		echo "Switching nix-darwin ($(DARWIN_FLAKE))..."; \
-		$(SUDO_NIX) "$$DR" switch --flake "$(DARWIN_FLAKE)"; \
+		$(SUDO_NIX) "$$DR" switch $(DARWIN_FLAGS) --flake "$(DARWIN_FLAKE)"; \
 	else \
 		if [ -d "$(BREW_TAPS_DIR)" ] && [ ! -L "$(BREW_TAPS_DIR)" ]; then \
 			echo "Moving $(BREW_TAPS_DIR) to $(BREW_TAPS_DIR).before-nix-homebrew"; \
@@ -44,7 +46,7 @@ ifeq ($(UNAME_S), Darwin)
 		fi; \
 		echo "Installing nix-darwin ($(DARWIN_FLAKE))..."; \
 		$(SUDO_NIX) $(NIX_BIN) $(NIX_FLAGS) run --inputs-from "$(DOTFILES_DIR)" \
-			nix-darwin#darwin-rebuild -- switch --flake "$(DARWIN_FLAKE)"; \
+			nix-darwin#darwin-rebuild -- switch $(DARWIN_FLAGS) --flake "$(DARWIN_FLAKE)"; \
 	fi
 else
 	@echo "Skipping nix-darwin (not macOS)."
@@ -62,7 +64,7 @@ darwin-switch: install-nix-darwin ## Build and activate the flake for $(PROFILE)
 
 .PHONY: darwin-build
 darwin-build: ## Build the flake for $(PROFILE) without activating (no sudo)
-	@$(NIX_BIN) $(NIX_FLAGS) build --no-link \
+	@$(NIX_BIN) $(NIX_FLAGS) build $(DARWIN_FLAGS) --no-link \
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system"
 	@echo "darwin-build OK ($(PROFILE))."
 
@@ -88,7 +90,7 @@ endif
 brew-cleanup-preview: ## List brews/casks the next switch would uninstall (dry run, no sudo)
 ifeq ($(UNAME_S), Darwin)
 	@bf=$$(mktemp) && \
-	$(NIX_BIN) $(NIX_FLAGS) eval --raw \
+	$(NIX_BIN) $(NIX_FLAGS) eval $(DARWIN_FLAGS) --raw \
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).config.homebrew.brewfile" > "$$bf" && \
 	brew bundle cleanup --file="$$bf"; rc=$$?; rm -f "$$bf"; exit $$rc
 else
