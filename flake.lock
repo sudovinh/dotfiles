@@ -49,22 +49,6 @@
         "type": "github"
       }
     },
-    "kreuzwerker-taps": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787761266,
-        "narHash": "sha256-YbriTbHXiQg1UXKXQTtTeh/pRoP7dFrHqSOC2wmzLwY=",
-        "owner": "kreuzwerker",
-        "repo": "homebrew-taps",
-        "rev": "c93e6dd17752f4b51b9c8b8e1dd379d4e08fbdf4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kreuzwerker",
-        "repo": "homebrew-taps",
-        "type": "github"
-      }
-    },
     "nikitabobko-tap": {
       "flake": false,
       "locked": {
@@ -152,33 +136,15 @@
         "type": "github"
       }
     },
-    "peonping-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787784603,
-        "narHash": "sha256-diU5NEoajqlCdlaYmak/GBlRncgAvfUz7Fwb+CME+/s=",
-        "owner": "peonping",
-        "repo": "homebrew-tap",
-        "rev": "9e6a23f9a5904243853bc459e0afc282a28830ea",
-        "type": "github"
-      },
-      "original": {
-        "owner": "peonping",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
-        "kreuzwerker-taps": "kreuzwerker-taps",
         "nikitabobko-tap": "nikitabobko-tap",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
         "oktadeveloper-tap": "oktadeveloper-tap",
-        "peonping-tap": "peonping-tap",
         "vanducng-tap": "vanducng-tap",
         "xtool-org-tap": "xtool-org-tap",
         "yoshimoriryu-tap": "yoshimoriryu-tap"

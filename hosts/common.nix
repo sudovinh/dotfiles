@@ -41,10 +41,8 @@
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       "nikitabobko/homebrew-tap" = inputs.nikitabobko-tap;
-      "peonping/homebrew-tap" = inputs.peonping-tap;
       "vanducng/homebrew-tap" = inputs.vanducng-tap;
       "yoshimoriryu/homebrew-tap" = inputs.yoshimoriryu-tap;
-      "kreuzwerker/homebrew-taps" = inputs.kreuzwerker-taps;
       "oktadeveloper/homebrew-tap" = inputs.oktadeveloper-tap;
       "xtool-org/homebrew-tap" = inputs.xtool-org-tap;
     };

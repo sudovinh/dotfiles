@@ -82,6 +82,9 @@
       "gitleaks": {
         "pkg-path": "gitleaks"
       },
+      "gnused": {
+        "pkg-path": "gnused"
+      },
       "gnutls": {
         "pkg-path": "gnutls"
       },
@@ -135,6 +138,9 @@
       "kustomize": {
         "pkg-path": "kustomize"
       },
+      "lima": {
+        "pkg-path": "lima"
+      },
       "nix": {
         "pkg-path": "nix"
       },
@@ -158,6 +164,9 @@
       },
       "python3": {
         "pkg-path": "python3"
+      },
+      "qemu": {
+        "pkg-path": "qemu"
       },
       "ripgrep": {
         "pkg-path": "ripgrep"
@@ -1050,6 +1059,7 @@
       "version": "5.3p20",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -1085,6 +1095,7 @@
       "version": "5.3p20",
       "outputs_to_install": [
         "man",
+        "out",
         "out",
         "out"
       ],
@@ -1122,6 +1133,7 @@
       "version": "5.3p20",
       "outputs_to_install": [
         "man",
+        "out",
         "out",
         "out"
       ],
@@ -1248,6 +1260,7 @@
       "unfree": false,
       "version": "1.4.4",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -1278,6 +1291,7 @@
       "unfree": false,
       "version": "1.4.4",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -1308,6 +1322,7 @@
       "unfree": false,
       "version": "1.4.4",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -1610,6 +1625,7 @@
       "outputs_to_install": [
         "out",
         "out",
+        "out",
         "out"
       ],
       "outputs": {
@@ -1641,6 +1657,7 @@
       "unfree": false,
       "version": "9.12",
       "outputs_to_install": [
+        "out",
         "out",
         "out",
         "out"
@@ -1675,6 +1692,8 @@
       "unfree": false,
       "version": "9.12",
       "outputs_to_install": [
+        "out",
+        "out",
         "out",
         "out",
         "out"
@@ -1712,6 +1731,8 @@
         "bin",
         "bin",
         "bin",
+        "bin",
+        "man",
         "man",
         "man",
         "man"
@@ -1751,6 +1772,8 @@
         "bin",
         "bin",
         "bin",
+        "bin",
+        "man",
         "man",
         "man",
         "man"
@@ -1791,6 +1814,8 @@
         "bin",
         "bin",
         "bin",
+        "bin",
+        "man",
         "man",
         "man",
         "man"
@@ -2195,6 +2220,7 @@
       "version": "9.0.2",
       "outputs_to_install": [
         "bin",
+        "bin",
         "man"
       ],
       "outputs": {
@@ -2231,6 +2257,7 @@
       "unfree": false,
       "version": "9.0.2",
       "outputs_to_install": [
+        "bin",
         "bin",
         "man"
       ],
@@ -2269,6 +2296,7 @@
       "version": "9.0.2",
       "outputs_to_install": [
         "bin",
+        "bin",
         "man"
       ],
       "outputs": {
@@ -2306,6 +2334,7 @@
       "version": "0.75.0",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -2338,6 +2367,7 @@
       "version": "0.75.0",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -2370,6 +2400,7 @@
       "version": "0.75.0",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -2401,6 +2432,7 @@
       "unfree": false,
       "version": "2.106.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -2431,6 +2463,7 @@
       "unfree": false,
       "version": "2.106.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -2462,6 +2495,7 @@
       "unfree": false,
       "version": "2.106.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -2494,6 +2528,7 @@
       "version": "2.56.1",
       "outputs_to_install": [
         "out",
+        "out",
         "out"
       ],
       "outputs": {
@@ -2525,6 +2560,7 @@
       "unfree": false,
       "version": "2.56.1",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -2557,6 +2593,7 @@
       "unfree": false,
       "version": "2.56.1",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -2746,6 +2783,105 @@
       ],
       "outputs": {
         "out": "/nix/store/qdkciywaiffrb7k3na3j4zzkb20dg35s-gitleaks-8.30.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "gnused",
+      "broken": false,
+      "derivation": "/nix/store/c1pppzl902rvvvgv35s8piq8shsxxyiq-gnused-4.10.drv",
+      "description": "GNU sed, a batch stream editor",
+      "install_id": "gnused",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "gnused-4.10",
+      "pname": "gnused",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:49.953662Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.10",
+      "outputs_to_install": [
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "info": "/nix/store/yrr5hfpl6m0c8qh20dbgl18vfrc93b1p-gnused-4.10-info",
+        "out": "/nix/store/ihn8rwff03cw4pcaq0dfm46l3s5akf7w-gnused-4.10"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "gnused",
+      "broken": false,
+      "derivation": "/nix/store/7kj8snirc8sixnxsa4jpxnmr88slpixx-gnused-4.10.drv",
+      "description": "GNU sed, a batch stream editor",
+      "install_id": "gnused",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "gnused-4.10",
+      "pname": "gnused",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.206174Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.10",
+      "outputs_to_install": [
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "info": "/nix/store/8al3vq3awldasbvafp1n44q87v9fkkgp-gnused-4.10-info",
+        "out": "/nix/store/bx145wfrm0pw4rl3j5blc3l9v7nha2lj-gnused-4.10"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "gnused",
+      "broken": false,
+      "derivation": "/nix/store/3jkamdbnnfih7sa3622mhjlzsdz9a77l-gnused-4.10.drv",
+      "description": "GNU sed, a batch stream editor",
+      "install_id": "gnused",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "gnused-4.10",
+      "pname": "gnused",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.144173Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.10",
+      "outputs_to_install": [
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "info": "/nix/store/00jqvj93fa6w098kcwjwzyqay3qm3ajy-gnused-4.10-info",
+        "out": "/nix/store/xk4m40bir79r77dpd4fhn07mqglby6mx-gnused-4.10"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -3237,6 +3373,7 @@
       "unfree": false,
       "version": "0.24.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -3267,6 +3404,7 @@
       "unfree": false,
       "version": "0.24.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -3297,6 +3435,7 @@
       "unfree": false,
       "version": "0.24.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -3695,6 +3834,8 @@
       "outputs_to_install": [
         "bin",
         "bin",
+        "bin",
+        "man",
         "man",
         "man"
       ],
@@ -3732,6 +3873,8 @@
       "outputs_to_install": [
         "bin",
         "bin",
+        "bin",
+        "man",
         "man"
       ],
       "outputs": {
@@ -3768,6 +3911,8 @@
       "outputs_to_install": [
         "bin",
         "bin",
+        "bin",
+        "man",
         "man"
       ],
       "outputs": {
@@ -3983,6 +4128,7 @@
       "version": "1.37.2",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4016,6 +4162,7 @@
       "version": "1.37.2",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4049,6 +4196,7 @@
       "version": "1.37.2",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4241,6 +4389,96 @@
       "priority": 5
     },
     {
+      "attr_path": "lima",
+      "broken": false,
+      "derivation": "/nix/store/pzfyp81wjhbpa1y80rxf39m8ndm0pw7d-lima-2.3.0.drv",
+      "description": "Linux virtual machines with automatic file sharing and port forwarding",
+      "install_id": "lima",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "lima-2.3.0",
+      "pname": "lima",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:50.098104Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.3.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/hj57ri8bp875s6pn2jwzlmpmrivx81r6-lima-2.3.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "lima",
+      "broken": false,
+      "derivation": "/nix/store/n6a4vrzj10k407zkwdmvs9fsf8cjcpbl-lima-2.3.0.drv",
+      "description": "Linux virtual machines with automatic file sharing and port forwarding",
+      "install_id": "lima",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "lima-2.3.0",
+      "pname": "lima",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.344005Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.3.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/fl8hl2rcbmk3yn2zx8pcmk2k5lp4apzi-lima-2.3.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "lima",
+      "broken": false,
+      "derivation": "/nix/store/i4dq8nn4bh23nwhcgx7iy0bbvm1crn7r-lima-2.3.0.drv",
+      "description": "Linux virtual machines with automatic file sharing and port forwarding",
+      "install_id": "lima",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "lima-2.3.0",
+      "pname": "lima",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.236701Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.3.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/zm54kn7s7v00ni0d0wxm85gz7iwlmhsq-lima-2.3.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "nix",
       "broken": false,
       "derivation": "/nix/store/7fx68frf9nf5m8d5s2sbbmjxhr0a86d1-nix-2.35.6.drv",
@@ -4262,6 +4500,8 @@
       "version": "2.35.6",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4296,6 +4536,8 @@
       "version": "2.35.6",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4330,6 +4572,8 @@
       "version": "2.35.6",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4453,6 +4697,7 @@
       "unfree": false,
       "version": "24.22.3",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -4483,6 +4728,7 @@
       "unfree": false,
       "version": "24.22.3",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -4513,6 +4759,7 @@
       "unfree": false,
       "version": "24.22.3",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -4914,6 +5161,7 @@
       "outputs_to_install": [
         "out",
         "out",
+        "out",
         "out"
       ],
       "outputs": {
@@ -4944,6 +5192,7 @@
       "unfree": false,
       "version": "3.14.10",
       "outputs_to_install": [
+        "out",
         "out",
         "out",
         "out"
@@ -4979,11 +5228,111 @@
       "outputs_to_install": [
         "out",
         "out",
+        "out",
+        "out",
+        "out",
         "out"
       ],
       "outputs": {
         "debug": "/nix/store/gn96xfgilc999agb2j35d3infkisa7xb-python3-3.14.10-debug",
         "out": "/nix/store/b27pfnr0b9d0xqjfasrh6nr0lwpfp4zl-python3-3.14.10"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "qemu",
+      "broken": false,
+      "derivation": "/nix/store/17r4c6lfd4x5b96nlp9ckigxgn10spsp-qemu-11.1.2.drv",
+      "description": "Generic and open source machine emulator and virtualizer",
+      "install_id": "qemu",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "qemu-11.1.2",
+      "pname": "qemu",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T05:47:50.268171Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "11.1.2",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/xmxlj027d124y7l5qldzqr9wv6248ymq-qemu-11.1.2-doc",
+        "out": "/nix/store/bijq2frz71qpjrblgn3as74sfmff8ccb-qemu-11.1.2"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "qemu",
+      "broken": false,
+      "derivation": "/nix/store/gylz260zz0hv3l02lv73g5d4km260f7r-qemu-11.1.2.drv",
+      "description": "Generic and open source machine emulator and virtualizer",
+      "install_id": "qemu",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "qemu-11.1.2",
+      "pname": "qemu",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:15:07.626810Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "11.1.2",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/s2gnzx5p2j7hh6qqvxqn7w6xxqhxcshw-qemu-11.1.2-debug",
+        "doc": "/nix/store/gwzgxxv3v3zz0l2vbh2ncd5ab5cnrv8s-qemu-11.1.2-doc",
+        "ga": "/nix/store/d3srryi832p7876ayzyi3q0sqcjhbpw0-qemu-11.1.2-ga",
+        "out": "/nix/store/c9d2nmad7w7r5kl2r8vpg94klqg9gz71-qemu-11.1.2"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "qemu",
+      "broken": false,
+      "derivation": "/nix/store/sv796z96il1yi9nbvdqfy3x3mwskfhk2-qemu-11.1.2.drv",
+      "description": "Generic and open source machine emulator and virtualizer",
+      "install_id": "qemu",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "name": "qemu-11.1.2",
+      "pname": "qemu",
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "rev_count": 1133805,
+      "rev_date": "2026-12-01T01:18:00Z",
+      "scrape_date": "2026-12-03T06:43:40.393073Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "11.1.2",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/g7hfjcyjrcpm0mjl3v9vyp79rsdrd98s-qemu-11.1.2-debug",
+        "doc": "/nix/store/kbg5lgqpgxhqp9fv20i31pyidg5vhpr0-qemu-11.1.2-doc",
+        "ga": "/nix/store/36hl0q324rbwmyz2d11hi2nf4357ga00-qemu-11.1.2-ga",
+        "out": "/nix/store/c1qqfhwjfxrg1cr7cngz02f5a5bz1f7z-qemu-11.1.2"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -5010,6 +5359,7 @@
       "unfree": false,
       "version": "16.0.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -5040,6 +5390,7 @@
       "unfree": false,
       "version": "16.0.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -5070,6 +5421,7 @@
       "unfree": false,
       "version": "16.0.0",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -5479,6 +5831,7 @@
       "version": "3.8",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5511,6 +5864,7 @@
       "version": "3.8",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5543,6 +5897,7 @@
       "version": "3.8",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5575,6 +5930,8 @@
       "version": "2.3.2",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5607,6 +5964,8 @@
       "version": "2.3.2",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5639,6 +5998,8 @@
       "version": "2.3.2",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5950,6 +6311,8 @@
       "version": "1.25.0",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -5983,6 +6346,8 @@
       "version": "1.25.0",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out",
         "out"
       ],
@@ -6017,6 +6382,8 @@
       "version": "1.25.0",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out",
         "out"
       ],
