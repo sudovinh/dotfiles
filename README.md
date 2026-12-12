@@ -77,7 +77,8 @@ On first run, `make install-nix-darwin` moves `/opt/homebrew/Library/Taps` to
 - Flakes only see files git tracks: `git add` a new `.nix` file before building.
 - `pkgs/` (rexpad, mj) are pinned to a commit; to bump, change `rev`, set the hashes to `""`,
   and copy the correct ones from the `make darwin-build` error.
-- Apple Silicon only (`aarch64-darwin`). The username comes from `$USER` (make passes `--impure`).
+- Apple Silicon only (`aarch64-darwin`). The username comes from `$SUDO_USER`, then `$USER` (never root);
+  make passes `--impure`. Running `darwin-rebuild` yourself? Add `--impure`, and don't use a root shell.
 
 ### Chezmoi (Dotfiles)
 Manages your dotfiles via templates rendered per-machine:
