@@ -21,6 +21,13 @@
 
   outputs = inputs@{ self, nixpkgs, nix-darwin, nix-homebrew, ... }:
     let
+      # The Mac's user, read from the environment; needs --impure (make passes it).
+      # Under sudo, $USER is root, so prefer $SUDO_USER.
+      envUser =
+        let sudoUser = builtins.getEnv "SUDO_USER"; user = builtins.getEnv "USER";
+        in if sudoUser != "" then sudoUser else if user != "root" then user else "";
+      userOr = fallback: if envUser != "" then envUser else fallback;
+
       mkHost = { profile, username }:
         nix-darwin.lib.darwinSystem {
           system = "aarch64-darwin";
@@ -33,9 +40,11 @@
         };
     in {
       darwinConfigurations = {
-        main = mkHost { profile = "main"; username = "vinny"; };
-        # Set the work Mac's username (`whoami`) before switching it.
-        work = mkHost { profile = "work"; username = throw "flake.nix: set the work username"; };
+        main = mkHost { profile = "main"; username = userOr "vinny"; };
+        work = mkHost {
+          profile = "work";
+          username = userOr (throw "flake.nix: build with --impure (make does) to read $USER");
+        };
       };
     };
 }
