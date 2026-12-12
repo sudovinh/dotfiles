@@ -24,6 +24,7 @@
       # The Mac's user, read from the environment; needs --impure (make passes it).
       # Under sudo, $USER is root, so prefer $SUDO_USER. Never root (a root
       # shell's inner sudo sets SUDO_USER=root), and no fallback: fail instead.
+      # SUDO_USER wins: `sudo -u bob make ...` configures the caller, not bob.
       realUser = u: if u != "" && u != "root" then u else null;
       username =
         let found = realUser (builtins.getEnv "SUDO_USER");
