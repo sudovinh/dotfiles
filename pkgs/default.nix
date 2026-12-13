@@ -3,4 +3,5 @@
 {
   rexpad = pkgs.callPackage ./rexpad.nix { };
   mj = pkgs.callPackage ./mj.nix { };
+  pi-coding-agent = pkgs.callPackage ./pi.nix { };
 }
