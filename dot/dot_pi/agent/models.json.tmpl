@@ -1,0 +1,29 @@
+{{- /* URL lives in private dev_setup; .chezmoiignore skips this file if it is missing. */ -}}
+{{- $url := joinPath .chezmoi.homeDir "dev_setup/pi/ollama_url" | include | trim -}}
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "ollama": {
+      "name": "Ollama (LAN)",
+      "baseUrl": {{ $url | quote }},
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "models": [
+        {
+          "id": "gemma4:e4b",
+          "name": "Gemma 4 E4B (Ollama)",
+          "input": ["text", "image"],
+          "contextWindow": 32768,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemma4:12b",
+          "name": "Gemma 4 12B (Ollama)",
+          "input": ["text", "image"],
+          "contextWindow": 32768,
+          "maxTokens": 8192
+        }
+      ]
+    }
+  }
+}
