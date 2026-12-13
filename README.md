@@ -52,7 +52,9 @@ PROFILE=main                          # main | work
 | `main`  | Personal machine |
 | `work`  | Work machine (extra devops tools, work-specific configs) |
 
-The profile controls which nix-darwin host (Homebrew packages), Flox environment, Claude settings, and chezmoi data (git email) are applied. Dotfiles under `dot/` are the same for both profiles.
+The profile controls which nix-darwin host (Homebrew packages), Flox environment, Claude settings, and chezmoi data (`email`, `profile`) are applied. Dotfiles under `dot/` are the same for both profiles, except those `dot/.chezmoiignore` skips by `.profile`.
+
+Pi: both profiles get the `pi` binary from nix (`pkgs/pi.nix`); only `main` gets `~/.pi/agent/models.json` with the Ollama provider (URL from `~/dev_setup/pi/ollama_url`).
 
 ---
 
