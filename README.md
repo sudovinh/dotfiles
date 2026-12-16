@@ -9,6 +9,21 @@ Managed with [Chezmoi](https://chezmoi.io) (dotfiles), [Flox](https://flox.dev) 
 
 ## Quick Start
 
+Before you run `make` on a new Mac:
+
+- Install Xcode Command Line Tools: `xcode-select --install`. `make` won't wait for it, and git needs it.
+- Add an SSH key to GitHub (authorize it for org SSO on work) and check `ssh -T git@github.com`.
+  Every repo here clones over SSH, and 1Password's agent isn't installed until `make` runs.
+- Behind a TLS-inspecting proxy, set `NIX_CA_BUNDLE` in `.env`, or nix-darwin fails and chezmoi
+  (installed by it) goes missing.
+- If IT installed anything with Homebrew, run `make install-flox brew-cleanup-preview`; the first
+  switch removes anything not in the modules.
+- Apps you installed by hand that are now casks (Zed, Kap, Wireshark, ProtonVPN…) make the switch
+  fail. Adopt them first (`brew install --cask --adopt zed kap wireshark-app`) or delete them.
+  The Burp cask installs `Burp Suite.app`; delete an old `Burp Suite Community Edition.app`.
+- The switch may ask for your password mid-run: `wireshark-app` and `tailscale-app` install `.pkg`
+  files. Wireshark's pkg also adds ChmodBPF, a launch daemon that lets you capture packets without root.
+
 ```bash
 # 1. Clone
 git clone git@github.com:sudovinh/dotfiles.git ~/.local/share/chezmoi
