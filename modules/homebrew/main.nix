@@ -4,6 +4,8 @@
   homebrew = {
     casks = [
       "openzfs"
+      "protonvpn"
+      "tailscale-app"
       "whatsapp"
       "xtool-org/tap/xtool"
     ];
