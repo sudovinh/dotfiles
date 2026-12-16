@@ -12,7 +12,6 @@ include make/shell.mk
 include make/zellij.mk
 include make/flox.mk
 include make/claude.mk
-include make/herdr.mk
 include make/rex.mk
 include make/repos.mk
 include make/system.mk
@@ -50,7 +49,6 @@ mac-setup: request-sudo \
 	setup-flox-config \
 	setup-notes \
 	setup-claude-config \
-	setup-herdr \
 	setup-zr-worktrees
 	@echo ""
 	@echo "macOS setup complete."
@@ -69,8 +67,7 @@ linux-setup: \
 	setup-zellij \
 	setup-flox-config \
 	setup-notes \
-	setup-claude-config \
-	setup-herdr
+	setup-claude-config
 	@echo ""
 	@echo "Linux setup complete."
 
@@ -97,7 +94,6 @@ mac-update: \
 	update-repos \
 	update-oh-my-zsh-plugins \
 	setup-claude-config \
-	setup-herdr \
 	refresh-flox-config \
 	brew-taps-update \
 	darwin-switch
@@ -109,7 +105,6 @@ linux-update: \
 	update-repos \
 	update-oh-my-zsh-plugins \
 	setup-claude-config \
-	setup-herdr \
 	refresh-flox-config
 	@echo "Linux update complete."
 
@@ -139,7 +134,6 @@ help:
 	@echo "  setup-chezmoi          Init/update chezmoi dotfiles"
 	@echo "  setup-zellij           Verify Zellij installation"
 	@echo "  setup-claude-config    Link Claude settings + agents/commands"
-	@echo "  setup-herdr            Install Herdr agent integrations"
 	@echo "  rex-check              Report Rex settings drift vs dotfiles"
 	@echo "  rex-pull               Copy Rex settings back into dotfiles"
 	@echo "  rex-apply              Write dotfiles settings to Rex"
