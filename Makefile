@@ -50,7 +50,8 @@ mac-setup: request-sudo \
 	setup-flox-config \
 	setup-notes \
 	setup-claude-config \
-	setup-herdr
+	setup-herdr \
+	setup-zr-worktrees
 	@echo ""
 	@echo "macOS setup complete."
 
@@ -153,6 +154,7 @@ help:
 	@echo "  setup-shell            Install/configure Zsh + Oh My Zsh"
 	@echo "  setup-notes            Clone Obsidian notes repo"
 	@echo "  clone-dev-setup        Clone private dev_setup repo"
+	@echo "  setup-zr-worktrees     Clone ZR bare repo into ~/zr (work only)"
 	@echo "  select-ide             Choose default IDE"
 	@echo "  print-variables        Show resolved config values"
 	@echo "  check-env              Validate .env is configured correctly"

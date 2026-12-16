@@ -115,7 +115,7 @@ source $CHEZMOI_DIR/zsh-helper/.zsh_prompts
 source $CHEZMOI_DIR/zsh-helper/.zsh_worktrees
 echo "Done sourcing zsh-helper config files."
 # additional source files
-{{ if eq .chezmoi.hostname "vinh-zip" }}
+{{ if eq .profile "work" }}
 source $DEV_DIR/zsh_work
 {{ else }}
 source $DEV_DIR/zsh_main
