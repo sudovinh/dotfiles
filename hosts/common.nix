@@ -20,6 +20,10 @@
 
   # make setup-shell sets brew's zsh as the login shell; list it in /etc/shells.
   environment.shells = [ "/opt/homebrew/bin/zsh" ];
+  # Also take over an /etc/shells that already had that line appended by hand.
+  environment.etc."shells".knownSha256Hashes = [
+    "a9889cae78606f48462c877d9784f6123d6d34becd247b98c198c2fce6feb9fb"
+  ];
 
   nixpkgs.config.allowUnfree = true;
   # `final` so custom packages can depend on each other via callPackage.

@@ -16,8 +16,10 @@ Before you run `make` on a new Mac:
   Every repo here clones over SSH, and 1Password's agent isn't installed until `make` runs.
 - Behind a TLS-inspecting proxy, set `NIX_CA_BUNDLE` in `.env`, or nix-darwin fails and chezmoi
   (installed by it) goes missing.
-- If IT installed anything with Homebrew, run `make brew-cleanup-preview`; the first switch removes
-  anything not in the modules.
+- If IT installed anything with Homebrew, run `make install-flox brew-cleanup-preview`; the first
+  switch removes anything not in the modules.
+- Apps you installed by hand that are now casks (Zed, Kap, Wireshark, ProtonVPN…) make the switch
+  fail. Adopt them first (`brew install --cask --adopt zed kap wireshark-app`) or delete them.
 
 ```bash
 # 1. Clone
