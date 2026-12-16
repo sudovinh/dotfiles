@@ -24,8 +24,6 @@
       # make setup runs chezmoi before Flox is active.
       "chezmoi"
       "docker"
-      # Ghostty starts /opt/homebrew/bin/herdr; keep it independent of Flox.
-      "herdr"
       "zsh"
       "vanducng/tap/rexboard"
     ];
