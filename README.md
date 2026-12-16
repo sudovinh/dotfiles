@@ -90,9 +90,7 @@ Manages your dotfiles via templates rendered per-machine:
 - `~/.atuin/config.toml` — Atuin history
 - `~/.config/zed/settings.json` — Zed settings
 - `~/.config/ghostty/config`, `~/.config/zellij/config.kdl` — terminal configs
-- `~/.config/herdr/`, `~/.config/herdr-app/` — Herdr CLI and app config, theme, mods
 - `~/.config/rex/init.lua` — Rex keybindings (see [Rex](#rex))
-- `~/.claude/agents/herdr/` — Herdr skill for Claude Code
 - `~/.local/bin/` — `git-clone-bare-for-worktrees`, `wt-add`, `chezmoi-session-sync`, `tm-backup`
 
 ### Flox (Package Manager)
@@ -149,9 +147,6 @@ when that clone exists, else from the latest `0.x` release.
 ### Claude Code
 Links settings and MCP server configs from `dev_setup` (if configured). Safe no-op if `DEV_SETUP_REPO` is not set.
 
-### Herdr
-Installs the Claude integration.
-
 ### macOS Defaults
 Set in `modules/macos-defaults.nix` and applied on every `make darwin-switch`. Only settings this Mac
 already had are enforced; add new ones there.
@@ -184,7 +179,6 @@ make darwin-build          Build flake without applying
 make brew-taps-update      Bump pinned Homebrew taps in flake.lock
 make nix-flake-update      Update every flake input (nixpkgs, nix-darwin, taps)
 make setup-claude-config   Link Claude settings + agents/commands
-make setup-herdr           Install Herdr agent integrations
 make rex-check             Report Rex settings drift vs dotfiles
 make rex-pull              Copy Rex settings back into dotfiles
 make rex-apply             Write dotfiles settings to Rex
@@ -215,7 +209,7 @@ dotfiles/
 │   ├── dot_zshrc.tmpl        # → ~/.zshrc
 │   ├── dot_gitconfig.tmpl    # → ~/.gitconfig
 │   ├── dot_local/bin/        # → ~/.local/bin/ (scripts)
-│   ├── private_dot_config/   # → ~/.config/ (ghostty, herdr, rex, zed, zellij)
+│   ├── private_dot_config/   # → ~/.config/ (ghostty, rex, zed, zellij)
 │   ├── run_onchange_after_rex-defaults.sh.tmpl  # Rex appearance settings
 │   └── run_onchange_after_rex-reload.sh.tmpl  # checks + reloads Rex
 ├── docs/                     # Design notes and plans

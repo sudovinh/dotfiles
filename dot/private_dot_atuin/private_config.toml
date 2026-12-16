@@ -21,7 +21,7 @@ history_filter = [
 ]
 
 # Threads: capture Claude Code (and other agent) sessions so `atuin threads search`
-# and the herdr-app Threads mod can find and resume them. Needs the daemon.
+# can find and resume them. Needs the daemon.
 [daemon]
 enabled = true
 autostart = true

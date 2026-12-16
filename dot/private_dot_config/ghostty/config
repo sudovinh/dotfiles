@@ -1,6 +1,3 @@
-# Start herdr on launch (attaches to existing session or creates new one)
-command = /opt/homebrew/bin/herdr
-
 # Theme
 theme = TokyoNight Moon
 
@@ -24,7 +21,7 @@ cursor-style-blink = false
 # Scrollback
 scrollback-limit = 10000
 
-# Multiplexer (herdr/tmux) — avoid Ghostty's resize popup when dragging herdr pane borders
+# Multiplexer (tmux) — avoid Ghostty's resize popup when dragging pane borders
 resize-overlay = never
 
 # Copy on select
