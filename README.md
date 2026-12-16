@@ -20,6 +20,9 @@ Before you run `make` on a new Mac:
   switch removes anything not in the modules.
 - Apps you installed by hand that are now casks (Zed, Kap, Wireshark, ProtonVPN…) make the switch
   fail. Adopt them first (`brew install --cask --adopt zed kap wireshark-app`) or delete them.
+  The Burp cask installs `Burp Suite.app`; delete an old `Burp Suite Community Edition.app`.
+- The switch may ask for your password mid-run: `wireshark-app` and `tailscale-app` install `.pkg`
+  files. Wireshark's pkg also adds ChmodBPF, a launch daemon that lets you capture packets without root.
 
 ```bash
 # 1. Clone
