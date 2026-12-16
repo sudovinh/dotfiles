@@ -38,7 +38,6 @@
         "/Applications/Spotify.app"
         "/Applications/Zed.app"
         "/Applications/Rex.app"
-        "/Applications/Ghostty.app"
         "/Applications/iTerm.app"
         "/System/Applications/System Settings.app"
         "/Applications/1Password.app"
