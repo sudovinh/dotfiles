@@ -84,7 +84,7 @@ On first run, `make install-nix-darwin` moves `/opt/homebrew/Library/Taps` to
 
 ### Chezmoi (Dotfiles)
 Manages your dotfiles via templates rendered per-machine:
-- `~/.zshrc` — Oh My Zsh, zsh-helper files, flox, atuin, direnv; sources `dev_setup/zsh_work` or `zsh_main` by hostname
+- `~/.zshrc` — Oh My Zsh, zsh-helper files, flox, atuin, direnv; sources `dev_setup/zsh_work` or `zsh_main` by profile
 - `~/.zprofile`, `~/.gitignore_global`
 - `~/.gitconfig` — email comes from the profile's chezmoi toml
 - `~/.atuin/config.toml` — Atuin history
@@ -249,6 +249,7 @@ git-clone-bare-for-worktrees git@github.com:org/repo.git ~/projects/repo
 This creates a `.bare/` + `.git` file structure; worktrees are added as siblings.
 
 Work-specific worktree tooling (wt-create, wt-rm, envrc hooks) lives in `dev_setup` if configured.
+On `PROFILE=work`, `make setup` runs `setup-zr-worktrees`, which calls `zr-worktree-init` to build `~/zr` (skipped if it exists).
 
 ---
 
