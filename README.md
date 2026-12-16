@@ -9,6 +9,16 @@ Managed with [Chezmoi](https://chezmoi.io) (dotfiles), [Flox](https://flox.dev) 
 
 ## Quick Start
 
+Before you run `make` on a new Mac:
+
+- Install Xcode Command Line Tools: `xcode-select --install`. `make` won't wait for it, and git needs it.
+- Add an SSH key to GitHub (authorize it for org SSO on work) and check `ssh -T git@github.com`.
+  Every repo here clones over SSH, and 1Password's agent isn't installed until `make` runs.
+- Behind a TLS-inspecting proxy, set `NIX_CA_BUNDLE` in `.env`, or nix-darwin fails and chezmoi
+  (installed by it) goes missing.
+- If IT installed anything with Homebrew, run `make brew-cleanup-preview`; the first switch removes
+  anything not in the modules.
+
 ```bash
 # 1. Clone
 git clone git@github.com:sudovinh/dotfiles.git ~/.local/share/chezmoi

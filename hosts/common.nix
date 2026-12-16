@@ -18,6 +18,9 @@
   programs.zsh.enable = false;
   programs.bash.enable = false;
 
+  # make setup-shell sets brew's zsh as the login shell; list it in /etc/shells.
+  environment.shells = [ "/opt/homebrew/bin/zsh" ];
+
   nixpkgs.config.allowUnfree = true;
   # `final` so custom packages can depend on each other via callPackage.
   nixpkgs.overlays = [ (final: prev: import ../pkgs { pkgs = final; }) ];
