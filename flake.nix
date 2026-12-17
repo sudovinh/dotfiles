@@ -7,6 +7,10 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
+    # Rex Roar's menu bar app (packages.app). `nix flake update rex-roar` gets the latest.
+    rex-roar.url = "github:sudovinh/rex-roar";
+    rex-roar.inputs.nixpkgs.follows = "nixpkgs";
+
     # Homebrew taps, pinned so nix-homebrew can run with mutableTaps = false.
     homebrew-core = { url = "github:homebrew/homebrew-core"; flake = false; };
     homebrew-cask = { url = "github:homebrew/homebrew-cask"; flake = false; };

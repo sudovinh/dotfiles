@@ -136,6 +136,26 @@
         "type": "github"
       }
     },
+    "rex-roar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797490719,
+        "narHash": "sha256-XCe2S6q5edWvBK4sWj0dYwqC/ErKxhCESr5d0gjw8oE=",
+        "owner": "sudovinh",
+        "repo": "rex-roar",
+        "rev": "baf99cf361418d48e9d36ad30e9a0db6ef62806f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sudovinh",
+        "repo": "rex-roar",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "homebrew-cask": "homebrew-cask",
@@ -145,6 +165,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
         "oktadeveloper-tap": "oktadeveloper-tap",
+        "rex-roar": "rex-roar",
         "vanducng-tap": "vanducng-tap",
         "xtool-org-tap": "xtool-org-tap"
       }
