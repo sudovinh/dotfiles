@@ -3,6 +3,11 @@
 # ============================================
 
 REX_DEFAULTS := $(DOTFILE_SCRIPTS)/rex-defaults.sh
+REX_INSTALL := $(DOTFILE_SCRIPTS)/rex-install.sh
+
+.PHONY: rex-install
+rex-install: ## Install Rex.app if missing (macOS)
+	@$(REX_INSTALL)
 
 .PHONY: rex-check
 rex-check: ## Report drift between Rex's settings and configs/rex/defaults
