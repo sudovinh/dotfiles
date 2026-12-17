@@ -162,8 +162,8 @@ Update with `amber update` and `amber self-update`.
 [rex-roar](https://github.com/sudovinh/rex-roar) load from their clones in `~/code/sudovinh`
 when those exist, else from the latest `0.x` release.
 
-The Rex Roar menu bar app comes from nix-darwin (`pkgs/rex-roar-app.nix`), as the zip each
-rex-roar release attaches. To update, set `version` and `hash` there, then
+The Rex Roar menu bar app comes from nix-darwin, through the `rex-roar` flake input. To
+update it, run `nix flake update rex-roar` (or `make nix-flake-update`), then
 `make darwin-switch`.
 
 - Prefix: `Ctrl-a` (`Ctrl-a Ctrl-a` sends `Ctrl-a` to the program)
