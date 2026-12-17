@@ -9,8 +9,8 @@
 
   # Nix was installed by the Flox .pkg (nix-installer), which owns the daemon,
   # /etc/nix/nix.conf and upgrades. Leave them alone; nix.* options are unused.
-  # Flakes are not enabled in nix.conf: darwin-rebuild adds the flag itself,
-  # other nix commands need `--extra-experimental-features 'nix-command flakes'`.
+  # Flakes are enabled per user in ~/.config/nix/nix.conf (chezmoi:
+  # dot/private_dot_config/nix/nix.conf), not in /etc/nix/nix.conf.
   nix.enable = false;
 
   # Keep Apple's /etc/zshrc, /etc/zprofile (path_helper), /etc/zshenv and /etc/bashrc.
