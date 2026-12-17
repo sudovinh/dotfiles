@@ -38,6 +38,7 @@ endif
 mac-setup: request-sudo \
 	install-xcode \
 	install-flox \
+	_pull-dotfiles \
 	_install-nix-darwin-soft \
 	install-powerline-fonts \
 	setup-iterm2-shell-integration \

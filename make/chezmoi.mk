@@ -44,3 +44,13 @@ update-chezmoi:
 	@chezmoi update --apply
 	@$(MAKE) _link-chezmoi-toml
 	@echo "Chezmoi update complete."
+
+# Pull the dotfiles before nix-darwin switches, so an existing Mac builds the current
+# flake.lock. A no-op on a fresh clone; on a failed pull, setup goes on with what's here.
+.PHONY: _pull-dotfiles
+_pull-dotfiles:
+	@if [ -d "$(CHEZMOI_DIR)/.git" ]; then \
+		echo "Pulling dotfiles..."; \
+		git -C "$(CHEZMOI_DIR)" pull --ff-only --quiet || \
+			echo "Warning: dotfiles pull failed; using the local checkout."; \
+	fi
