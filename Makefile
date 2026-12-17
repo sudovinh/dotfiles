@@ -134,6 +134,7 @@ help:
 	@echo "  setup-chezmoi          Init/update chezmoi dotfiles"
 	@echo "  setup-zellij           Verify Zellij installation"
 	@echo "  setup-claude-config    Link Claude settings + agents/commands"
+	@echo "  rex-install            Install Rex.app if missing"
 	@echo "  rex-check              Report Rex settings drift vs dotfiles"
 	@echo "  rex-pull               Copy Rex settings back into dotfiles"
 	@echo "  rex-apply              Write dotfiles settings to Rex"

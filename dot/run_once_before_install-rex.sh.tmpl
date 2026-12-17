@@ -1,0 +1,5 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Install Rex once per machine, before rex-defaults writes its settings.
+exec "{{ .chezmoi.workingTree }}/scripts/rex-install.sh"
+{{ end -}}
