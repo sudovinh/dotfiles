@@ -56,5 +56,11 @@
       "zenmap"
       "yoshimoriryu/tap/nudge-lamp"
     ];
+
+    # Mac App Store apps (needs App Store sign-in). Removing one here doesn't uninstall it.
+    masApps = {
+      Amphetamine = 937984704;
+      Magnet = 441258766;
+    };
   };
 }
