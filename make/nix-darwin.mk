@@ -33,6 +33,10 @@ ifeq ($(UNAME_S), Darwin)
 	@echo "Building nix-darwin ($(DARWIN_FLAKE))..."
 	@$(NIX_BIN) $(NIX_FLAGS) build $(DARWIN_FLAGS) --no-link \
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system" || exit 1
+	@bf=$$(mktemp) && \
+	$(NIX_BIN) $(NIX_FLAGS) eval $(DARWIN_FLAGS) --raw \
+		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).config.homebrew.brewfile" > "$$bf" && \
+	$(DOTFILE_SCRIPTS)/brew-preflight.sh "$$bf"; rc=$$?; rm -f "$$bf"; exit $$rc
 	@DR=""; for p in $(DARWIN_REBUILD_PATHS); do \
 		if [ -x "$$p" ]; then DR="$$p"; break; fi; \
 	done; \
