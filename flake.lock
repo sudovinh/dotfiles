@@ -146,8 +146,7 @@
         "nixpkgs": "nixpkgs",
         "oktadeveloper-tap": "oktadeveloper-tap",
         "vanducng-tap": "vanducng-tap",
-        "xtool-org-tap": "xtool-org-tap",
-        "yoshimoriryu-tap": "yoshimoriryu-tap"
+        "xtool-org-tap": "xtool-org-tap"
       }
     },
     "vanducng-tap": {
@@ -178,22 +177,6 @@
       },
       "original": {
         "owner": "xtool-org",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
-    "yoshimoriryu-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795962626,
-        "narHash": "sha256-Y/MbuCA5Mm7piyJFDx7ayPide9sGno6vL6f1w1CfepM=",
-        "owner": "yoshimoriryu",
-        "repo": "homebrew-tap",
-        "rev": "f72ac17936729584eed70521a095343de33479ac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "yoshimoriryu",
         "repo": "homebrew-tap",
         "type": "github"
       }
