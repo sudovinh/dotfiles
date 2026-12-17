@@ -54,7 +54,6 @@
       "yubico-authenticator"
       "zed"
       "zenmap"
-      "yoshimoriryu/tap/nudge-lamp"
     ];
 
     # Mac App Store apps (needs App Store sign-in). Removing one here doesn't uninstall it.

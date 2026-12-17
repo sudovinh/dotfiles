@@ -49,7 +49,6 @@
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       "nikitabobko/homebrew-tap" = inputs.nikitabobko-tap;
       "vanducng/homebrew-tap" = inputs.vanducng-tap;
-      "yoshimoriryu/homebrew-tap" = inputs.yoshimoriryu-tap;
       "oktadeveloper/homebrew-tap" = inputs.oktadeveloper-tap;
       "xtool-org/homebrew-tap" = inputs.xtool-org-tap;
     };

@@ -12,7 +12,6 @@
     homebrew-cask = { url = "github:homebrew/homebrew-cask"; flake = false; };
     nikitabobko-tap = { url = "github:nikitabobko/homebrew-tap"; flake = false; };
     vanducng-tap = { url = "github:vanducng/homebrew-tap"; flake = false; };
-    yoshimoriryu-tap = { url = "github:yoshimoriryu/homebrew-tap"; flake = false; };
     oktadeveloper-tap = { url = "github:oktadeveloper/homebrew-tap"; flake = false; };
     xtool-org-tap = { url = "github:xtool-org/homebrew-tap"; flake = false; };
   };
