@@ -41,9 +41,16 @@ if exists(obsidian_dev .. "/init.lua") then
   obsidian = { "sudovinh/rex-obsidian", path = obsidian_dev, opts = {} }
 end
 
+-- rex-roar: palette actions for the menu bar app (the app comes from nix-darwin).
+local roar = { "sudovinh/rex-roar", version = "^0.2.0", opts = {} }
+local roar_dev = home .. "/code/sudovinh/rex-roar"
+if exists(roar_dev .. "/init.lua") then
+  roar = { "sudovinh/rex-roar", path = roar_dev, opts = {} }
+end
+
 local ok, amber = pcall(dofile, home .. "/.local/share/rex/amber/amber.lua")
 if ok then
-  amber.setup({ plugins = { obsidian } })
+  amber.setup({ plugins = { obsidian, roar } })
 else
   rex.log("error", "amber: " .. tostring(amber))
 end
