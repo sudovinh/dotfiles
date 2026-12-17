@@ -24,6 +24,16 @@ Before you run `make` on a new Mac:
 - The switch may ask for your password mid-run: `wireshark-app` and `tailscale-app` install `.pkg`
   files. Wireshark's pkg also adds ChmodBPF, a launch daemon that lets you capture packets without root.
 
+One command (macOS or Linux). It installs git/make, clones the repo, writes `.env`, then runs setup:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sudovinh/dotfiles/main/install.sh | bash
+# or skip the prompts:
+curl -fsSL https://raw.githubusercontent.com/sudovinh/dotfiles/main/install.sh | PROFILE=work GIT_USER=sudovinh bash
+```
+
+Or by hand:
+
 ```bash
 # 1. Clone
 git clone git@github.com:sudovinh/dotfiles.git ~/.local/share/chezmoi
