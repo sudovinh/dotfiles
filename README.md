@@ -121,12 +121,13 @@ Activated automatically in your shell via `flox activate --dir`. Add packages by
 - Flox environment activated on shell start
 
 ### Rex
-Rex (by Superlogical) is in beta, so you install it by hand; it isn't in the Homebrew modules.
+Rex (by Superlogical) has no Homebrew cask. On macOS, chezmoi installs it once from Superlogical's
+stable DMG (`scripts/rex-install.sh`; run it again with `make rex-install`). Rex updates itself.
 Chezmoi still writes `~/.config/rex/init.lua` on every machine. When that file changes,
 `run_onchange_after_rex-reload.sh` checks it with `rex config check` and reloads Rex,
 on macOS and Linux. If Rex isn't installed or running, the script says so and skips.
 
-- macOS: download the app from Superlogical.
+- macOS: installed by chezmoi or `make rex-install`.
 - Linux (server only): run Superlogical's `install.sh` (shown after Discord login), then `rex server install`.
 
 Appearance settings (theme, tab style, sidebar) live in `~/Library/Preferences/com.superlogical.rex.plist`.
