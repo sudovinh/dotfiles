@@ -158,8 +158,13 @@ with its `curl` installer to `~/.local/share/rex/amber` and puts `amber` on your
 Declare plugins in `init.lua`; the reload script runs `amber install` after each change.
 Update with `amber update` and `amber self-update`.
 
-[rex-obsidian](https://github.com/sudovinh/rex-obsidian) loads from `~/code/sudovinh/rex-obsidian`
-when that clone exists, else from the latest `0.x` release.
+[rex-obsidian](https://github.com/sudovinh/rex-obsidian) and
+[rex-roar](https://github.com/sudovinh/rex-roar) load from their clones in `~/code/sudovinh`
+when those exist, else from the latest `0.x` release.
+
+The Rex Roar menu bar app comes from nix-darwin (`pkgs/rex-roar-app.nix`), as the zip each
+rex-roar release attaches. To update, set `version` and `hash` there, then
+`make darwin-switch`.
 
 - Prefix: `Ctrl-a` (`Ctrl-a Ctrl-a` sends `Ctrl-a` to the program)
 - Splits: `prefix + |` (right) / `prefix + -` (down)
