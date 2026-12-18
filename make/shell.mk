@@ -2,8 +2,10 @@
 # SHELL (Oh My Zsh)
 # ============================================
 
+# Oh My Zsh first: cloning plugins creates ~/.oh-my-zsh, which would make the
+# installer step think it is already installed.
 .PHONY: _install-omz-plugins
-_install-omz-plugins:
+_install-omz-plugins: _setup-omz
 	@echo "Installing Oh My Zsh plugins..."
 	@for url in $(ZSH_PLUGIN_URLS); do \
 		plugin_name=$$(basename $$url .git); \
@@ -16,7 +18,7 @@ _install-omz-plugins:
 	done
 
 .PHONY: _setup-omz
-_setup-omz: _install-omz-plugins
+_setup-omz:
 	@if [ ! -d $(HOME)/.oh-my-zsh ]; then \
 		echo "Installing Oh My Zsh..." && \
 		RUNZSH=no CHSH=no sh -c "$$(curl -fsSL $(OH_MY_ZSH_INSTALL_SCRIPT))" "" --unattended; \
@@ -25,7 +27,7 @@ _setup-omz: _install-omz-plugins
 	fi
 
 .PHONY: setup-shell
-setup-shell: _setup-omz
+setup-shell: _install-omz-plugins
 ifeq ($(UNAME_S), Darwin)
 	@command -v zsh > /dev/null 2>&1 || (echo "Installing zsh..." && brew install zsh)
 	@if [ "$$(dscl . -read /Users/$(USER) UserShell 2>/dev/null | awk '{print $$2}')" != "$$(command -v zsh)" ]; then \

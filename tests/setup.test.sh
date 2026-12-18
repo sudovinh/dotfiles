@@ -206,6 +206,25 @@ test_setup_shell_leaves_zsh_login_shell_alone() {
 	assert_not_called "git clone"
 }
 
+test_setup_shell_installs_omz_before_its_plugins() {
+	stub zsh
+	stub dscl 'echo "UserShell: $STUBS/zsh"'
+	stub git '[ "$1" = clone ] && mkdir -p "${!#}"; exit 0'
+	run mk setup-shell
+	assert_ok
+	assert_before "ohmyzsh/master/tools/install.sh" "git clone https://github.com/zsh-users/zsh-autosuggestions.git"
+}
+
+test_setup_shell_skips_omz_install_when_present() {
+	omz_installed
+	stub zsh
+	stub dscl 'echo "UserShell: $STUBS/zsh"'
+	run mk setup-shell
+	assert_ok
+	assert_out "Oh My Zsh already installed."
+	assert_not_called "ohmyzsh/master/tools/install.sh"
+}
+
 test_setup_shell_installs_missing_omz_plugins() {
 	stub zsh
 	stub dscl 'echo "UserShell: $STUBS/zsh"'
