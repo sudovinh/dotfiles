@@ -1,0 +1,12 @@
+# Personal GitHub on the work Mac. The work SSH agent offers a ZR-Private
+# certificate, which GitHub refuses for any other repo, so this host skips the
+# agent and uses only the personal key. ~/.gitconfig routes sudovinh/* here.
+Host github-personal
+    HostName github.com
+    User git
+    IdentityFile {{ .personal_ssh_key }}
+    IdentitiesOnly yes
+    IdentityAgent none
+    # Apple's ssh keeps the key's passphrase in the keychain; other builds skip it.
+    IgnoreUnknown UseKeychain
+    UseKeychain yes

@@ -53,7 +53,6 @@
       "wireshark-app"
       "yubico-authenticator"
       "zed"
-      "zenmap"
     ];
 
     # Mac App Store apps (needs App Store sign-in). Removing one here doesn't uninstall it.

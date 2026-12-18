@@ -1,0 +1,8 @@
+#!/bin/bash
+# Put "Include ~/.ssh/config.d/*" at the top of ~/.ssh/config (ssh uses the
+# first match, so these hosts must come first). chezmoi passes the current file
+# on stdin and writes what this prints; the rest of the file is kept as is.
+line='Include ~/.ssh/config.d/*'
+current=$(cat)
+grep -qxF "$line" <<<"$current" || echo "$line"
+[ -z "$current" ] || printf '%s\n' "$current"

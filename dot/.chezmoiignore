@@ -2,3 +2,7 @@
 # Pi's ollama provider: main only, and needs its URL from ~/dev_setup/pi/ollama_url.
 .pi/agent/models.json
 {{ end }}
+{{ if ne .profile "work" }}
+# Personal-GitHub SSH routing (see .ssh/config.d/github-personal): work Mac only.
+.ssh
+{{ end }}

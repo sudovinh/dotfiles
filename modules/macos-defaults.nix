@@ -29,7 +29,8 @@
       autohide = true;
       # Keep Spaces in a fixed order (AeroSpace relies on it).
       mru-spaces = false;
-      # Replaces the Dock's apps on every switch.
+      # Replaces the Dock's apps on every switch. Profile-only apps are
+      # appended in hosts/<profile>.nix.
       persistent-apps = [
         "/System/Applications/Apps.app"
         "/Applications/Google Chrome.app"
@@ -41,7 +42,6 @@
         "/Applications/iTerm.app"
         "/System/Applications/System Settings.app"
         "/Applications/1Password.app"
-        "/Applications/zoom.us.app"
       ];
     };
 
