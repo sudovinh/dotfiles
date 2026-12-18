@@ -5,9 +5,7 @@
 
 # Start from a clean environment so the host's settings can't leak in.
 if [ -z "${DOTFILES_TEST_CLEAN:-}" ]; then
-	# chezmoi renders the dotfile templates in some tests; skipped if not installed.
 	exec env -i DOTFILES_TEST_CLEAN=1 DOTFILES_TEST_KEEP="${DOTFILES_TEST_KEEP:-}" \
-		CHEZMOI_BIN="$(command -v chezmoi)" \
 		PATH=/usr/bin:/bin:/usr/sbin:/sbin TMPDIR="${TMPDIR:-/tmp}" LC_ALL=C \
 		/bin/bash "$0" "$@"
 fi

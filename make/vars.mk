@@ -8,6 +8,7 @@ PROFILE         ?=   # main | work
 # Optional - leave empty to skip
 DEV_SETUP_REPO        ?=
 OBSIDIAN_NOTES_REPO   ?=
+GIT_SSH_KEY           ?=
 
 # ============================================
 # FIXED VARIABLES

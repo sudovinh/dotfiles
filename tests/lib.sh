@@ -33,7 +33,8 @@ setup_sandbox() {
 	export FAKE_OS=Darwin FAKE_ARCH=arm64
 	stub uname 'case "$1" in -m) echo "$FAKE_ARCH" ;; *) echo "$FAKE_OS" ;; esac' quiet
 	local c
-	for c in sudo git curl ssh xcode-select dscl installer npx hdiutil codesign; do stub "$c"; done
+	for c in sudo git curl xcode-select dscl installer npx hdiutil codesign; do stub "$c"; done
+	github_ssh_as tester
 }
 
 # stub_at DIR NAME [BODY] [quiet]: a fake command that logs its call, then runs BODY.
@@ -45,6 +46,11 @@ stub_at() {
 	chmod +x "$1/$2"
 }
 stub() { stub_at "$STUBS" "$@"; }
+
+# github_ssh_as USER: `ssh -T git@github...` greets USER, like GitHub (exit 1).
+github_ssh_as() {
+	stub ssh "echo \"Hi $1! You've successfully authenticated, but GitHub does not provide shell access.\"; exit 1"
+}
 
 # write_env PROFILE [LINE...]: the repo's .env.
 write_env() {

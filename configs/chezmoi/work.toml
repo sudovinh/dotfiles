@@ -10,5 +10,3 @@
 [data]
     email = "sudovinh@users.noreply.github.com"
     profile = "work"
-    # Key registered on the personal GitHub account (used by ~/.ssh/config.d/github-personal).
-    personal_ssh_key = "~/.ssh/id_rsa"

@@ -13,6 +13,7 @@ include make/zellij.mk
 include make/flox.mk
 include make/claude.mk
 include make/rex.mk
+include make/ssh.mk
 include make/repos.mk
 include make/system.mk
 include make/macos.mk
@@ -37,6 +38,7 @@ endif
 .PHONY: mac-setup
 mac-setup: request-sudo \
 	install-xcode \
+	check-github-ssh \
 	install-flox \
 	_pull-dotfiles \
 	_install-nix-darwin-soft \
@@ -57,6 +59,7 @@ mac-setup: request-sudo \
 
 .PHONY: linux-setup
 linux-setup: \
+	check-github-ssh \
 	install-powerline-fonts \
 	install-chezmoi \
 	install-zellij \
@@ -151,6 +154,8 @@ help:
 	@echo "  setup-shell            Install/configure Zsh + Oh My Zsh"
 	@echo "  setup-notes            Clone Obsidian notes repo"
 	@echo "  clone-dev-setup        Clone private dev_setup repo"
+	@echo "  check-github-ssh       Check SSH reaches GitHub as GIT_USER"
+	@echo "  setup-git-ssh          Route GIT_USER's repos through GIT_SSH_KEY"
 	@echo "  setup-zr-worktrees     Clone ZR bare repo into ~/zr (work only)"
 	@echo "  select-ide             Choose default IDE"
 	@echo "  print-variables        Show resolved config values"

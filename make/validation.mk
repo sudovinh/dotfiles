@@ -27,6 +27,7 @@ print-variables:
 	@echo "  GIT_USER:             $(GIT_USER)"
 	@echo "  DEV_SETUP_REPO:       $(if $(DEV_SETUP_REPO),$(DEV_SETUP_REPO),(not set - skipped))"
 	@echo "  OBSIDIAN_NOTES_REPO:  $(if $(OBSIDIAN_NOTES_REPO),$(OBSIDIAN_NOTES_REPO),(not set - skipped))"
+	@echo "  GIT_SSH_KEY:          $(if $(GIT_SSH_KEY),$(GIT_SSH_KEY),(not set - default SSH identity))"
 	@echo "=== System ==="
 	@echo "  OS:     $(UNAME_S)"
 	@echo "  SHELL:  $(SHELL)"

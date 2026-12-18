@@ -76,7 +76,7 @@ test_public_targets_exist() {
 		install-zellij install-orion setup-claude-config clone-dev-setup setup-notes update-repos \
 		setup-zr-worktrees install-xcode install-powerline-fonts setup-iterm2-shell-integration \
 		select-ide setup-zed-config rex-install rex-check rex-pull rex-apply \
-		check-env print-variables lint test help clean; do
+		setup-git-ssh check-github-ssh check-env print-variables lint test help clean; do
 		is_target "$t" || fail "missing target: $t"
 	done
 }
@@ -94,6 +94,9 @@ test_mac_setup_order() {
 	local deps
 	deps=$(deps_of mac-setup)
 	assert_order "$deps" request-sudo install-flox
+	# A missing GitHub key should stop setup before the long nix-darwin switch.
+	assert_order "$deps" check-github-ssh _install-nix-darwin-soft
+	assert_order "$deps" check-github-ssh clone-dev-setup
 	assert_order "$deps" install-flox _install-nix-darwin-soft
 	# An existing Mac must build the current flake.lock.
 	assert_order "$deps" _pull-dotfiles _install-nix-darwin-soft
@@ -110,6 +113,7 @@ test_linux_setup_order() {
 	deps=$(deps_of linux-setup)
 	assert_order "$deps" install-chezmoi setup-chezmoi
 	assert_order "$deps" install-flox setup-flox-config
+	assert_order "$deps" check-github-ssh clone-dev-setup
 }
 
 test_mac_update_switches_last() {

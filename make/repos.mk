@@ -3,7 +3,7 @@
 # ============================================
 
 .PHONY: clone-dev-setup
-clone-dev-setup:
+clone-dev-setup: check-github-ssh
 ifeq ($(DEV_SETUP_REPO),)
 	@echo "DEV_SETUP_REPO not set, skipping."
 else
@@ -16,7 +16,7 @@ else
 endif
 
 .PHONY: setup-notes
-setup-notes:
+setup-notes: check-github-ssh
 ifeq ($(OBSIDIAN_NOTES_REPO),)
 	@echo "OBSIDIAN_NOTES_REPO not set, skipping."
 else
@@ -29,7 +29,7 @@ else
 endif
 
 .PHONY: update-repos
-update-repos:
+update-repos: check-github-ssh
 	@echo "Updating repositories..."
 ifneq ($(DEV_SETUP_REPO),)
 	@REPO_NAME=$$(basename $(DEV_SETUP_REPO) .git); \

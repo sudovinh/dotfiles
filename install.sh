@@ -44,16 +44,6 @@ write_env() {
 	say "Wrote .env (profile=$PROFILE). Edit it for optional repos, then re-run if needed."
 }
 
-check_github_ssh() {
-	local out
-	# </dev/null keeps ssh from reading stdin. GitHub's ssh -T exits 1 even on success.
-	out=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com </dev/null 2>&1 || true)
-	case "$out" in
-	*"successfully authenticated"*) ;;
-	*) echo "Warning: SSH to GitHub failed. Add a key (authorize it for SSO on work) or private repos won't clone." >&2 ;;
-	esac
-}
-
 # Everything runs inside main, so bash reads the whole script before running any of it.
 main() {
 	# 1. Prerequisites: git and make.
@@ -85,10 +75,7 @@ main() {
 	# 3. .env
 	[ -f .env ] || write_env
 
-	# 4. SSH to GitHub: private repos (dev_setup, notes) clone over SSH.
-	check_github_ssh
-
-	# 5. Hand off to make, with the terminal as stdin so its prompts work.
+	# 4. Hand off to make, with the terminal as stdin so its prompts work.
 	say "Running setup..."
 	local cmd=(make "$@")
 	[ "$(uname -s)" = Linux ] && cmd=(./bootstrap.sh "$@")

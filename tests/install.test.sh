@@ -93,18 +93,3 @@ test_install_stops_when_xcode_tools_cannot_install() {
 	assert_not_called "make"
 }
 
-test_install_warns_when_github_ssh_fails() {
-	stub make
-	stub ssh 'echo "git@github.com: Permission denied (publickey)."'
-	install
-	assert_ok
-	assert_out "SSH to GitHub failed"
-}
-
-test_install_quiet_when_github_ssh_works() {
-	stub make
-	stub ssh 'echo "Hi octo! You'"'"'ve successfully authenticated, but GitHub does not provide shell access."; exit 1'
-	install
-	assert_ok
-	assert_not_out "SSH to GitHub failed"
-}

@@ -8,8 +8,6 @@
 	excludesfile = {{ .chezmoi.homeDir }}/.gitignore_global
 [push]
     autoSetupRemote = true
-{{- if eq .profile "work" }}
-# Personal repos use the github-personal SSH host (~/.ssh/config.d/github-personal).
-[url "git@github-personal:sudovinh/"]
-	insteadOf = git@github.com:sudovinh/
-{{- end }}
+# Per-machine settings written by `make setup` (e.g. GIT_SSH_KEY); skipped if absent.
+[include]
+	path = ~/.config/dotfiles/gitconfig
