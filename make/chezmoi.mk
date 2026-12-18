@@ -15,7 +15,7 @@ _link-chezmoi-toml:
 	fi
 
 .PHONY: setup-chezmoi
-setup-chezmoi:
+setup-chezmoi: ## Pull and apply the dotfiles with chezmoi
 ifeq ($(GIT_USER),)
 	@echo "Error: GIT_USER not set." && exit 1
 else
@@ -36,16 +36,6 @@ endif
 	@# with its starting PATH, so it misses chezmoi in ~/.local/bin or nix-darwin's bin.
 	@command chezmoi apply
 	@echo "Chezmoi setup complete."
-
-.PHONY: update-chezmoi
-update-chezmoi:
-	@echo "Updating chezmoi..."
-	@if [ ! -d "$(CHEZMOI_DIR)" ]; then \
-		echo "Chezmoi not initialized. Run 'make setup' first." && exit 1; \
-	fi
-	@command chezmoi update --apply
-	@$(MAKE) _link-chezmoi-toml
-	@echo "Chezmoi update complete."
 
 # Pull the dotfiles before nix-darwin switches, so an existing Mac builds the current
 # flake.lock. A no-op on a fresh clone; on a failed pull, setup goes on with what's here.

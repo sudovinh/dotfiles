@@ -1,4 +1,4 @@
-name: Makefile Lint & Test
+name: Test
 
 on:
   push:
@@ -10,29 +10,13 @@ permissions:
   contents: read
 
 jobs:
-  lint-and-test:
+  test-linux:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
-      - name: Install checkmake
-        run: |
-          CHECKMAKE_VERSION="v0.3.2"
-          curl -sSfL \
-            "https://github.com/mrtazz/checkmake/releases/download/${CHECKMAKE_VERSION}/checkmake-${CHECKMAKE_VERSION}.linux.amd64" \
-            -o /tmp/checkmake \
-          && chmod +x /tmp/checkmake \
-          && sudo mv /tmp/checkmake /usr/local/bin/checkmake \
-          && checkmake --version \
-          || echo "::warning::checkmake install failed — lint step will be skipped"
-
-      - name: Lint
-        run: make lint || true
-        # 'true' makes lint non-blocking if checkmake isn't installed;
-        # the step still reports warnings via checkmake output
 
       - name: Test
         run: make test

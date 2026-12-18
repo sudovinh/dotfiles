@@ -1,6 +1,6 @@
 # Dotfiles
 
-Idempotent macOS/Linux environment setup. Run `make` once to set up a new machine, run it again anytime to re-apply — it's always safe.
+Idempotent macOS/Linux setup. Run `make` to set up a new machine, and again anytime: it installs what's missing, pulls dotfiles, dev_setup and notes, and applies everything.
 
 Managed with [Chezmoi](https://chezmoi.io) (dotfiles), [Flox](https://flox.dev) (CLI packages), and
 [nix-darwin](https://github.com/nix-darwin/nix-darwin) (macOS system config + declarative [Homebrew](https://brew.sh) for apps).
@@ -98,8 +98,8 @@ flakes are enabled per command (`--extra-experimental-features 'nix-command flak
 Apple's `/etc/zsh*` files are left alone; `~/.zshenv` adds `/run/current-system/sw/bin`.
 On first run, `make install-nix-darwin` moves `/opt/homebrew/Library/Taps` to
 `Taps.before-nix-homebrew` (nix-homebrew replaces it with pinned taps).
-- `make update` bumps brew and the pinned taps (`make brew-taps-update` commits `flake.lock`; push it)
-  and upgrades brews/casks.
+- `make update` bumps brew and the pinned taps (`make brew-taps-update` commits `flake.lock`; push it),
+  then runs setup, which upgrades brews/casks.
 - Cleanup is `uninstall`: brews/casks not in the modules are removed on every switch.
   `make brew-cleanup-preview` lists what would go; run it before a Mac's first switch.
 - Rollback: `sudo darwin-rebuild --rollback`. It restores the previous config, not older cask versions.
@@ -151,7 +151,7 @@ Window frames, sidebar width, sessions and other per-machine state aren't synced
 - `make rex-pull` — changed a setting in Rex? Copy it into `configs/rex/defaults`, then commit
 - `make rex-apply` — put Rex back to the dotfiles' values
 
-`make update` runs `rex-check` first, so you see local changes before chezmoi applies.
+`make` runs `rex-check` before chezmoi applies, so you see local changes first.
 
 On a new machine: run `make`, install Rex, then choose **Reload Config** in Rex and run `amber install`.
 
@@ -174,11 +174,10 @@ update it, run `nix flake update rex-roar` (or `make nix-flake-update`), then
 - Reload config: `prefix + r`
 - `Shift-Enter` sends a newline
 
-### Zellij
-`make setup-zellij` checks that it's installed. On Linux, `make install-zellij` installs it.
-
 ### Claude Code
-Links settings and MCP server configs from `dev_setup` (if configured). Safe no-op if `DEV_SETUP_REPO` is not set.
+`make claude` (`scripts/claude-setup.sh`) syncs settings, MCP servers and `CLAUDE.md` from `dev_setup`,
+links its agents, commands and skills, and installs skill packages. `make` runs it too.
+Settings sync is skipped if `DEV_SETUP_REPO` is not set.
 
 ### macOS Defaults
 Set in `modules/macos-defaults.nix` and applied on every `make darwin-switch`. Only settings this Mac
@@ -189,42 +188,10 @@ already had are enforced; add new ones there.
 ## Make Targets
 
 ```
-make                       Full idempotent setup (default)
-make update                Pull latest + re-apply everything
-
-make setup-chezmoi         Init/update chezmoi dotfiles
-make update-chezmoi        Pull and apply dotfiles
-make setup-shell           Install Zsh + Oh My Zsh
-make setup-zellij          Verify Zellij installation
-make install-flox          Install the flox CLI
-make install-direnv        Install direnv
-make setup-flox-config     Verify flox environment for active profile
-make refresh-flox-config   Update flox packages
-make upgrade-flox          Upgrade the flox CLI itself
-make install-chezmoi       Install chezmoi (Linux)
-make install-zellij        Install zellij (Linux)
-make install-orion         Install Orion browser (Linux)
-make install-powerline-fonts  Install Powerline fonts
-make setup-iterm2-shell-integration  Install iTerm2 shell integration (macOS)
-make install-nix-darwin    First nix-darwin install (macOS, sudo)
-make darwin-switch         Apply flake: system + Homebrew (macOS, sudo)
-make darwin-build          Build flake without applying
-make brew-taps-update      Bump pinned Homebrew taps in flake.lock
-make nix-flake-update      Update every flake input (nixpkgs, nix-darwin, taps)
-make setup-claude-config   Link Claude settings + agents/commands
-make rex-check             Report Rex settings drift vs dotfiles
-make rex-pull              Copy Rex settings back into dotfiles
-make rex-apply             Write dotfiles settings to Rex
-make setup-notes           Clone Obsidian notes repo
-make clone-dev-setup       Clone private dev_setup repo
-make update-repos          Pull dev_setup and notes repos
-make select-ide            Choose default IDE
-
-make print-variables       Show resolved config values
-make check-env             Validate .env
-make lint                  Lint Makefile modules
-make test                  Run the test suite (tests/, T=<filter> for some)
-make help                  Show this message
+make                 Install, pull and apply everything (default)
+make update          Bump pinned versions (Homebrew taps, flox, zsh plugins), then make
+make claude          Claude Code config only
+make help            Every other target, from the ## comments in make/*.mk
 ```
 
 ---
@@ -233,11 +200,9 @@ make help                  Show this message
 
 ```
 dotfiles/
-├── claude/                   # Shared Claude agents, commands, skills
 ├── configs/
 │   ├── chezmoi/              # Profile chezmoi .toml configs + chezmoiroot
-│   ├── rex/defaults          # Rex appearance settings (see Rex)
-│   └── iterm2/               # iTerm2 profile export (not applied by make)
+│   └── rex/defaults          # Rex appearance settings (see Rex)
 ├── dot/                      # Chezmoi source — rendered and deployed to ~
 │   ├── dot_zshrc.tmpl        # → ~/.zshrc
 │   ├── dot_gitconfig.tmpl    # → ~/.gitconfig
@@ -245,7 +210,6 @@ dotfiles/
 │   ├── private_dot_config/   # → ~/.config/ (rex, zed, zellij)
 │   ├── run_onchange_after_rex-defaults.sh.tmpl  # Rex appearance settings
 │   └── run_onchange_after_rex-reload.sh.tmpl  # checks + reloads Rex
-├── docs/                     # Design notes and plans
 ├── flox/
 │   ├── main/                 # Flox environment for personal profile
 │   └── work/                 # Flox environment for work profile
@@ -253,7 +217,8 @@ dotfiles/
 ├── make/                     # Makefile modules
 ├── modules/                  # nix-darwin modules (homebrew/, macos-defaults, custom-pkgs)
 ├── pkgs/                     # Custom Nix packages (overlay)
-├── scripts/                  # rex-defaults.sh
+├── scripts/                  # claude-setup, github-ssh, rex, brew-preflight
+├── tests/                    # make test (tests/run.sh)
 ├── zsh-helper/               # Aliases, env, functions, prompts sourced by ~/.zshrc
 ├── flake.nix, flake.lock     # nix-darwin flake (macOS)
 ├── bootstrap.sh              # Linux first-run prerequisites
@@ -276,21 +241,16 @@ git-clone-bare-for-worktrees git@github.com:org/repo.git ~/projects/repo
 This creates a `.bare/` + `.git` file structure; worktrees are added as siblings.
 
 Work-specific worktree tooling (wt-create, wt-rm, envrc hooks) lives in `dev_setup` if configured.
-On `PROFILE=work`, `make setup` runs `setup-zr-worktrees`, which calls `zr-worktree-init` to build `~/zr` (skipped if it exists).
+On `PROFILE=work`, `make` runs `setup-zr-worktrees`, which calls `zr-worktree-init` to build `~/zr` (skipped if it exists).
 
 ---
 
 ## Updating
 
 ```bash
-# Pull and re-apply everything
-make update
-
-# Or individual pieces
-make update-chezmoi            # Dotfiles only
-make darwin-switch             # macOS system + Homebrew
-make update-oh-my-zsh-plugins  # Zsh plugins
-make refresh-flox-config       # Flox packages
+make                 # pull and re-apply everything
+make update          # also bump Homebrew taps, flox packages and zsh plugins
+make darwin-switch   # macOS system + Homebrew only
 ```
 
 ---
@@ -307,7 +267,6 @@ cp .env.example .env
 The `flox/main/` and `flox/work/` directories are in this repo. If chezmoi hasn't pulled them yet:
 ```bash
 make setup-chezmoi
-make setup-flox-config PROFILE=main
 ```
 
 **Chezmoi source location**

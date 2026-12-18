@@ -21,7 +21,7 @@ rex-pull: ## Copy Rex's current settings into configs/rex/defaults
 rex-apply: ## Write configs/rex/defaults to Rex
 	@$(REX_DEFAULTS) apply
 
-# Advisory: runs before update-chezmoi so you see local changes before an apply.
+# Advisory: runs before setup-chezmoi so you see local changes before an apply.
 .PHONY: _rex-check-advisory
 _rex-check-advisory:
 	@$(REX_DEFAULTS) check || true

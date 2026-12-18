@@ -96,7 +96,6 @@ test_linux_setup_order() {
 	local deps
 	deps=$(mk_var SETUP_STEPS)
 	assert_order "$deps" install-chezmoi setup-chezmoi
-	assert_order "$deps" install-flox setup-flox-config
 	assert_order "$deps" sync-repos claude
 	assert_eq _report-missing-repos "${deps##* }"
 }
@@ -110,12 +109,23 @@ test_update_bumps_versions_then_runs_setup() {
 	assert_order "$deps" refresh-flox-config setup
 }
 
-test_setup_flox_config_needs_profile_env() {
-	run mk setup-flox-config
+test_public_targets_exist() {
+	load_db
+	local t
+	for t in setup update setup-chezmoi install-chezmoi \
+		install-nix-darwin darwin-switch darwin-build nix-flake-update brew-taps-update brew-cleanup-preview \
+		setup-shell update-oh-my-zsh-plugins refresh-flox-config install-flox upgrade-flox install-direnv \
+		install-zellij install-orion claude setup-claude-config sync-repos setup-zr-worktrees \
+		install-powerline-fonts rex-install rex-check rex-pull rex-apply \
+		setup-git-ssh check-github-ssh check-env print-variables test help; do
+		is_target "$t" || fail "missing target: $t"
+	done
+}
+
+test_help_lists_documented_targets() {
+	run mk help
 	assert_ok
-	assert_out "Flox environment found for profile 'work'"
-	rmdir "$REPO/flox/work/.flox"
-	run mk setup-flox-config
-	assert_failed
-	assert_out "No flox environment"
+	assert_out "setup "
+	assert_out "claude "
+	assert_not_out "_report-missing-repos"
 }

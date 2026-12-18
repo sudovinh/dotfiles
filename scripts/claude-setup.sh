@@ -6,7 +6,6 @@ set -u
 
 PROFILE=${PROFILE:-main}
 DEV_SETUP_REPO=${DEV_SETUP_REPO:-}
-CHEZMOI_DIR=${CHEZMOI_DIR:-$HOME/.local/share/chezmoi}
 CLAUDE_DIR=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 DEV=${DEV_SETUP_CLAUDE_DIR:-$HOME/dev_setup/claude}
 
@@ -71,7 +70,7 @@ write_memory() {
 	cat "$base" "$overlay" >"$CLAUDE_DIR/CLAUDE.md"
 }
 
-# Link every <kind>/*.md (or skill dir) from this repo and dev_setup into ~/.claude/<kind>.
+# Link every <kind>/*.md (or skill dir) from dev_setup into ~/.claude/<kind>.
 link_files() {
 	local kind=$1 dir f
 	mkdir -p "$CLAUDE_DIR/$kind"
@@ -80,7 +79,7 @@ link_files() {
 	else
 		rm -f "$CLAUDE_DIR/$kind/"*.md
 	fi
-	for dir in "$CHEZMOI_DIR/claude/$kind" "$DEV/$kind" "$DEV/${kind}_$PROFILE"; do
+	for dir in "$DEV/$kind" "$DEV/${kind}_$PROFILE"; do
 		[ -d "$dir" ] || continue
 		if [ "$kind" = skills ]; then
 			for f in "$dir"/*/; do

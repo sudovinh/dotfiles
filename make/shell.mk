@@ -27,7 +27,7 @@ _setup-omz:
 	fi
 
 .PHONY: setup-shell
-setup-shell: _install-omz-plugins
+setup-shell: _install-omz-plugins ## Oh My Zsh, its plugins, zsh as login shell
 ifeq ($(UNAME_S), Darwin)
 	@command -v zsh > /dev/null 2>&1 || (echo "Installing zsh..." && brew install zsh)
 	@if [ "$$(dscl . -read /Users/$(USER) UserShell 2>/dev/null | awk '{print $$2}')" != "$$(command -v zsh)" ]; then \

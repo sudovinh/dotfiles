@@ -1,4 +1,4 @@
-# setup-claude-config (make/claude.mk): settings, MCP servers, memory, links, skills.
+# make claude (scripts/claude-setup.sh): settings, MCP servers, memory, links, skills.
 
 # dev_setup with a claude dir; stubs for the tools the target calls.
 claude_setup() {
@@ -73,17 +73,17 @@ test_claude_md_joins_base_and_profile_overlay() {
 
 test_claude_links_agents_commands_and_skills_for_profile() {
 	claude_setup
-	mkdir -p "$REPO/claude/agents" "$REPO/claude/skills/tidy" "$DEV/agents_work" "$DEV/agents_main" \
+	mkdir -p "$DEV/skills/tidy" "$DEV/agents" "$DEV/agents_work" "$DEV/agents_main" \
 		"$DEV/commands" "$HOME/.claude/agents" "$HOME/.claude/skills"
-	touch "$REPO/claude/agents/a.md" "$DEV/agents_work/b.md" "$DEV/agents_main/c.md" "$DEV/commands/go.md" \
+	touch "$DEV/agents/a.md" "$DEV/agents_work/b.md" "$DEV/agents_main/c.md" "$DEV/commands/go.md" \
 		"$HOME/.claude/agents/stale.md"
 	ln -s "$SANDBOX/gone" "$HOME/.claude/skills/old"
 	run mk setup-claude-config
 	assert_ok
-	assert_link "$HOME/.claude/agents/a.md" "$REPO/claude/agents/a.md"
+	assert_link "$HOME/.claude/agents/a.md" "$DEV/agents/a.md"
 	assert_link "$HOME/.claude/agents/b.md" "$DEV/agents_work/b.md"
 	assert_link "$HOME/.claude/commands/go.md" "$DEV/commands/go.md"
-	assert_link "$HOME/.claude/skills/tidy" "$REPO/claude/skills/tidy"
+	assert_link "$HOME/.claude/skills/tidy" "$DEV/skills/tidy"
 	assert_no_file "$HOME/.claude/agents/c.md"
 	assert_no_file "$HOME/.claude/agents/stale.md"
 	assert_no_file "$HOME/.claude/skills/old"

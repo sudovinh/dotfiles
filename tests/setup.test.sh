@@ -75,14 +75,6 @@ test_setup_chezmoi_links_profile_config() {
 	assert_link "$HOME/.config/chezmoi/chezmoi.toml" "$REPO/configs/chezmoi/main.toml"
 }
 
-test_update_chezmoi_updates_and_relinks() {
-	stub chezmoi
-	run mk update-chezmoi
-	assert_ok
-	assert_called "chezmoi update --apply"
-	assert_link "$HOME/.config/chezmoi/chezmoi.toml" "$REPO/configs/chezmoi/work.toml"
-}
-
 test_pull_dotfiles_failure_is_not_fatal() {
 	stub git 'exit 1'
 	run mk _pull-dotfiles
@@ -222,4 +214,12 @@ test_setup_shell_installs_missing_omz_plugins() {
 	assert_ok
 	assert_called "git clone https://github.com/zsh-users/zsh-autosuggestions.git $HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
 	assert_called "git clone https://github.com/zsh-users/zsh-syntax-highlighting.git"
+}
+
+test_upgrade_flox_reinstalls_when_present() {
+	flox_pkg_installs
+	stub_at "$SANDBOX/flox/bin" flox
+	run mk upgrade-flox
+	assert_ok
+	assert_called "sudo installer -pkg"
 }
