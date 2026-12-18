@@ -129,40 +129,30 @@ test_install_flox_fails_if_pkg_did_not_install_it() {
 	assert_out "flox not on PATH after pkg install"
 }
 
-test_clone_dev_setup_skips_when_unset() {
-	run mk clone-dev-setup
+test_sync_repos_skips_when_unset() {
+	run mk sync-repos
 	assert_ok
-	assert_out "DEV_SETUP_REPO not set"
-	assert_not_called "git"
-}
-
-test_clone_dev_setup_clones_once() {
-	write_env work "DEV_SETUP_REPO=git@github.com:me/dev_setup.git"
-	run mk clone-dev-setup
-	assert_ok
-	assert_called "git clone git@github.com:me/dev_setup.git $HOME/dev_setup"
-	mkdir "$HOME/dev_setup"
-	: >"$CALLS"
-	run mk clone-dev-setup
-	assert_out "already cloned"
+	assert_out "No private repos set"
 	assert_not_called "git clone"
 }
 
-test_setup_notes_clones_into_home() {
-	write_env work "OBSIDIAN_NOTES_REPO=git@github.com:me/brain.git"
-	run mk setup-notes
-	assert_ok
-	assert_called "git clone git@github.com:me/brain.git $HOME/brain"
-}
-
-test_update_repos_pulls_only_cloned_repos() {
+test_sync_repos_clones_missing_and_pulls_cloned() {
 	write_env work "DEV_SETUP_REPO=git@github.com:me/dev_setup.git" "OBSIDIAN_NOTES_REPO=git@github.com:me/brain.git"
 	mkdir "$HOME/dev_setup"
-	run mk update-repos
+	run mk sync-repos
 	assert_ok
-	assert_called "git -C $HOME/dev_setup pull --rebase"
-	assert_out "brain not cloned, skipping."
-	assert_eq 1 "$(grep -c "pull --rebase" "$CALLS")"
+	assert_called "git -C $HOME/dev_setup pull --rebase --autostash"
+	assert_called "git clone git@github.com:me/brain.git $HOME/brain"
+	assert_not_called "git clone git@github.com:me/dev_setup.git"
+}
+
+test_sync_repos_failed_pull_only_warns() {
+	write_env work "DEV_SETUP_REPO=git@github.com:me/dev_setup.git"
+	mkdir "$HOME/dev_setup"
+	stub git 'exit 1'
+	run mk sync-repos
+	assert_ok
+	assert_out "Warning: pull failed in $HOME/dev_setup"
 }
 
 test_zr_worktrees_only_on_work() {

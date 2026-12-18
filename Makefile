@@ -6,7 +6,7 @@ export
 
 # First run: the setup/update goals create a missing .env by asking for it
 # (make then restarts and reads it). Other goals just report it in check-env.
-ENV_GOALS ?= setup update all mac-setup linux-setup mac-update linux-update
+ENV_GOALS ?= setup update
 ifneq ($(filter $(or $(MAKECMDGOALS),$(.DEFAULT_GOAL)),$(ENV_GOALS)),)
 .env:
 	@scripts/setup-env.sh
@@ -29,101 +29,33 @@ include make/linux.mk
 include make/lint.mk
 
 # ============================================
-# DEFAULT: SETUP (idempotent full setup)
+# make: install what's missing, pull, apply. Safe to re-run.
+# make update: bump pinned versions (Homebrew taps, flox, zsh plugins) first.
 # ============================================
+
+ifeq ($(UNAME_S), Darwin)
+SETUP_STEPS := request-sudo install-xcode install-flox _pull-dotfiles _install-nix-darwin-soft \
+	install-powerline-fonts setup-iterm2-shell-integration install-chezmoi _rex-check-advisory \
+	setup-chezmoi install-direnv sync-repos setup-shell setup-zellij setup-flox-config \
+	claude setup-zr-worktrees _report-missing-repos
+UPDATE_STEPS := request-sudo brew-taps-update refresh-flox-config update-oh-my-zsh-plugins
+else ifeq ($(UNAME_S), Linux)
+SETUP_STEPS := install-powerline-fonts install-chezmoi install-zellij install-orion install-flox \
+	install-direnv sync-repos setup-chezmoi setup-shell setup-zellij setup-flox-config \
+	claude _report-missing-repos
+UPDATE_STEPS := refresh-flox-config update-oh-my-zsh-plugins
+else
+$(error Unsupported OS: $(UNAME_S))
+endif
 
 .PHONY: setup
-setup: check-env print-variables
-ifeq ($(UNAME_S), Darwin)
-	$(MAKE) mac-setup
-else ifeq ($(UNAME_S), Linux)
-	$(MAKE) linux-setup
-else
-	@echo "Unsupported OS: $(UNAME_S)"
-	@exit 1
-endif
-
-.PHONY: mac-setup
-mac-setup: request-sudo \
-	install-xcode \
-	install-flox \
-	_pull-dotfiles \
-	_install-nix-darwin-soft \
-	install-powerline-fonts \
-	setup-iterm2-shell-integration \
-	install-chezmoi \
-	setup-chezmoi \
-	install-direnv \
-	clone-dev-setup \
-	setup-shell \
-	setup-zellij \
-	setup-flox-config \
-	setup-notes \
-	setup-claude-config \
-	setup-zr-worktrees \
-	_report-missing-repos
+setup: check-env print-variables $(SETUP_STEPS) ## Install, pull and apply everything (default)
 	@echo ""
-	@echo "macOS setup complete."
+	@echo "Setup complete ($(UNAME_S), $(PROFILE))."
 
-.PHONY: linux-setup
-linux-setup: \
-	install-powerline-fonts \
-	install-chezmoi \
-	install-zellij \
-	install-orion \
-	install-flox \
-	install-direnv \
-	clone-dev-setup \
-	setup-chezmoi \
-	setup-shell \
-	setup-zellij \
-	setup-flox-config \
-	setup-notes \
-	setup-claude-config \
-	_report-missing-repos
-	@echo ""
-	@echo "Linux setup complete."
-
-# ============================================
-# UPDATE (pull latest + re-apply)
-# ============================================
-
+# Prerequisites run left to right, so setup applies the bumps.
 .PHONY: update
-update: check-env print-variables
-ifeq ($(UNAME_S), Darwin)
-	$(MAKE) mac-update
-else ifeq ($(UNAME_S), Linux)
-	$(MAKE) linux-update
-else
-	@echo "Unsupported OS"
-endif
-
-.PHONY: mac-update
-# darwin-switch runs last: a failing cask stops make, and the rest should run first.
-mac-update: \
-	request-sudo \
-	_rex-check-advisory \
-	update-chezmoi \
-	update-repos \
-	update-oh-my-zsh-plugins \
-	setup-claude-config \
-	refresh-flox-config \
-	brew-taps-update \
-	darwin-switch
-	@echo "macOS update complete."
-
-.PHONY: linux-update
-linux-update: \
-	update-chezmoi \
-	update-repos \
-	update-oh-my-zsh-plugins \
-	setup-claude-config \
-	refresh-flox-config
-	@echo "Linux update complete."
-
-# ============================================
-# UTILITIES
-# ============================================
+update: check-env $(UPDATE_STEPS) setup ## Bump pinned versions, then run setup
 
 .PHONY: all
 all: setup

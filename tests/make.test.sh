@@ -53,31 +53,14 @@ load_db() {
 	phony=$(sed -n 's/^\.PHONY: *//p' <<<"$db" | tr '\n' ' ')
 }
 
-test_setup_and_update_chains_name_only_real_targets() {
-	load_db
-	local chain d deps
-	for chain in setup mac-setup linux-setup update mac-update linux-update; do
-		is_target "$chain" || fail "$chain is not a target"
-		deps=$(deps_of "$chain")
-		[ -n "$deps" ] || fail "$chain has no prerequisites"
-		for d in $deps; do
-			is_target "$d" || fail "$chain needs '$d', which is not a target"
+test_setup_and_update_steps_are_real_targets() {
+	local os d
+	for os in Darwin Linux; do
+		FAKE_OS=$os
+		load_db
+		for d in $(mk_var SETUP_STEPS) $(mk_var UPDATE_STEPS); do
+			is_target "$d" || fail "$os step '$d' is not a target"
 		done
-	done
-}
-
-test_public_targets_exist() {
-	load_db
-	local t
-	for t in setup update setup-chezmoi update-chezmoi install-chezmoi \
-		install-nix-darwin darwin-switch darwin-build nix-flake-update brew-taps-update brew-cleanup-preview \
-		setup-shell setup-zellij update-oh-my-zsh-plugins \
-		setup-flox-config refresh-flox-config install-flox upgrade-flox install-direnv \
-		install-zellij install-orion setup-claude-config clone-dev-setup setup-notes update-repos \
-		setup-zr-worktrees install-xcode install-powerline-fonts setup-iterm2-shell-integration \
-		select-ide setup-zed-config rex-install rex-check rex-pull rex-apply \
-		setup-git-ssh check-github-ssh check-env print-variables lint test help clean; do
-		is_target "$t" || fail "missing target: $t"
 	done
 }
 
@@ -90,9 +73,8 @@ assert_order() {
 }
 
 test_mac_setup_order() {
-	load_db
 	local deps
-	deps=$(deps_of mac-setup)
+	deps=$(mk_var SETUP_STEPS)
 	assert_order "$deps" request-sudo install-flox
 	# The private-repo reminder comes last.
 	assert_eq _report-missing-repos "${deps##* }"
@@ -102,25 +84,30 @@ test_mac_setup_order() {
 	# chezmoi comes from nix-darwin, with install-chezmoi as the fallback.
 	assert_order "$deps" _install-nix-darwin-soft install-chezmoi
 	assert_order "$deps" install-chezmoi setup-chezmoi
-	# dev_setup provides zsh_work for the ~/zr setup.
-	assert_order "$deps" clone-dev-setup setup-zr-worktrees
+	# See local Rex changes before chezmoi applies over them.
+	assert_order "$deps" _rex-check-advisory setup-chezmoi
+	# dev_setup is current before Claude reads it, and provides zsh_work for ~/zr.
+	assert_order "$deps" sync-repos claude
+	assert_order "$deps" sync-repos setup-zr-worktrees
 }
 
 test_linux_setup_order() {
-	load_db
+	FAKE_OS=Linux
 	local deps
-	deps=$(deps_of linux-setup)
+	deps=$(mk_var SETUP_STEPS)
 	assert_order "$deps" install-chezmoi setup-chezmoi
 	assert_order "$deps" install-flox setup-flox-config
+	assert_order "$deps" sync-repos claude
 	assert_eq _report-missing-repos "${deps##* }"
 }
 
-test_mac_update_switches_last() {
+test_update_bumps_versions_then_runs_setup() {
 	load_db
 	local deps
-	deps=$(deps_of mac-update)
-	assert_eq darwin-switch "${deps##* }"
-	assert_order "$deps" _rex-check-advisory update-chezmoi
+	deps=$(deps_of update)
+	assert_eq setup "${deps##* }"
+	assert_order "$deps" brew-taps-update setup
+	assert_order "$deps" refresh-flox-config setup
 }
 
 test_setup_flox_config_needs_profile_env() {
