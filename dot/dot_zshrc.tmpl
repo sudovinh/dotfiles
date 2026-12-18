@@ -121,7 +121,7 @@ source $DEV_DIR/zsh_work
 source $DEV_DIR/zsh_main
 {{- end }}
 
-# Claude Code settings are materialized by `make setup-claude-config` (see make/claude.mk),
+# Claude Code settings are written by `make claude` (scripts/claude-setup.sh),
 # which ~/.local/shims/claude runs on every invocation. Do not symlink them here:
 # a symlinked settings.json lets in-session changes drift straight into the repo.
 

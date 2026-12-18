@@ -55,7 +55,9 @@ sync_settings() {
 sync_mcp() {
 	local src="$DEV/claude_mcp_$PROFILE.json" cfg="$HOME/.claude.json" servers
 	[ -f "$src" ] && [ -f "$cfg" ] && have jq || return 0
-	servers=$(sed 's|^[[:space:]]*//.*||' "$src" | jq -c '.mcpServers // {}' 2>/dev/null) || servers='{}'
+	# A file of only comments (or bad JSON) means no servers.
+	servers=$(sed 's|^[[:space:]]*//.*||' "$src" | jq -c '.mcpServers // {}' 2>/dev/null) || servers=
+	[ -n "$servers" ] || servers='{}'
 	echo "Setting MCP servers from $src..."
 	jq --argjson s "$servers" '.mcpServers = $s' "$cfg" >"$cfg.tmp" && mv "$cfg.tmp" "$cfg"
 }

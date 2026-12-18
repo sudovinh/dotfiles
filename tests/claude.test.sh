@@ -139,3 +139,12 @@ test_claude_failed_skill_update_retries_next_run() {
 	assert_out "Warning: skills update failed"
 	assert_no_file "$HOME/.claude/.skills-refreshed-work"
 }
+
+test_claude_mcp_file_of_only_comments_clears_servers() {
+	claude_setup
+	echo '{"mcpServers":{"old":{"command":"x"}}}' >"$HOME/.claude.json"
+	printf '// nothing here yet\n' >"$DEV/claude_mcp_work.json"
+	run mk claude
+	assert_ok
+	assert_eq '{"mcpServers":{}}' "$(jq -cS . "$HOME/.claude.json")"
+}
