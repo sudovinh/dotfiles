@@ -42,6 +42,7 @@ mac-setup: request-sudo \
 	_install-nix-darwin-soft \
 	install-powerline-fonts \
 	setup-iterm2-shell-integration \
+	install-chezmoi \
 	setup-chezmoi \
 	install-direnv \
 	clone-dev-setup \

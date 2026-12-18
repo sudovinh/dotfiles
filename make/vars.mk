@@ -59,3 +59,7 @@ FLOX_PROFILE_DIR := $(FLOX_CONFIG_DIR)/$(PROFILE)
 ifeq ($(UNAME_S), Darwin)
 export PATH := /run/current-system/sw/bin:/opt/homebrew/bin:$(PATH)
 endif
+# install-chezmoi's fallback lands here.
+ifeq ($(findstring $(LOCAL_BIN),$(PATH)),)
+export PATH := $(PATH):$(LOCAL_BIN)
+endif

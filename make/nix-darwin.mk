@@ -6,7 +6,12 @@
 # `darwin-rebuild switch` must run as root in current nix-darwin.
 
 NIX_FLAGS     := --extra-experimental-features 'nix-command flakes'
-NIX_BIN       := /nix/var/nix/profiles/default/bin/nix
+# Flox may put nix somewhere other than the default profile (e.g. a preinstalled
+# work Flox), so take the first nix found; last resort is the one in Flox's closure.
+NIX_BIN       := $(shell for p in "$$(command -v nix)" $(HOME)/.nix-profile/bin/nix \
+	/nix/var/nix/profiles/default/bin/nix /run/current-system/sw/bin/nix \
+	/etc/profiles/per-user/$(USER)/bin/nix; do [ -x "$$p" ] && echo "$$p" && exit; done; \
+	ls -d /nix/store/*-nix-2.*/bin/nix 2>/dev/null | sort -V | tail -1)
 # --impure lets flake.nix read the Mac's username from $SUDO_USER / $USER.
 DARWIN_FLAGS  := --impure
 # sudo clears the environment; root's nix needs a CA bundle for HTTPS.
@@ -30,7 +35,10 @@ BREW_TAP_INPUTS := nix-homebrew homebrew-core homebrew-cask nikitabobko-tap \
 .PHONY: install-nix-darwin
 install-nix-darwin: ## Build and activate the flake (first run installs nix-darwin and nix-homebrew)
 ifeq ($(UNAME_S), Darwin)
-	@echo "Building nix-darwin ($(DARWIN_FLAKE))..."
+	@if [ -z "$(NIX_BIN)" ]; then \
+		echo "ERROR: nix not found. Install Flox from $(FLOX_OSX_PKG_URL), then re-run." && exit 1; \
+	fi
+	@echo "Building nix-darwin ($(DARWIN_FLAKE)) with $(NIX_BIN)..."
 	@$(NIX_BIN) $(NIX_FLAGS) build $(DARWIN_FLAGS) --no-link \
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system" || exit 1
 	@bf=$$(mktemp) && \

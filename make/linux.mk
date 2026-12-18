@@ -6,8 +6,7 @@
 # which is already on PATH (see dot_zshrc.tmpl). All targets are idempotent.
 
 .PHONY: install-chezmoi
-install-chezmoi: ## Install chezmoi into $(LOCAL_BIN) on Linux (no-op if present)
-ifeq ($(UNAME_S), Linux)
+install-chezmoi: ## Install chezmoi into $(LOCAL_BIN) if missing (macOS: fallback when nix-darwin failed)
 	@if command -v chezmoi > /dev/null 2>&1; then \
 		echo "chezmoi ready."; \
 	else \
@@ -16,9 +15,6 @@ ifeq ($(UNAME_S), Linux)
 		sh -c "$$(curl -fsSL get.chezmoi.io)" -- -b "$(LOCAL_BIN)" && \
 		echo "chezmoi ready."; \
 	fi
-else
-	@echo "Skipping chezmoi install (handled by Homebrew on macOS)."
-endif
 
 .PHONY: install-zellij
 install-zellij: ## Install zellij into $(LOCAL_BIN) on Linux (no-op if present)

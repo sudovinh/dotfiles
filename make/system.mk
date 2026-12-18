@@ -18,6 +18,7 @@ endif
 
 define _CLONE_AND_INSTALL_POWERLINE_FONTS
 	echo "Installing Powerline fonts..." && \
+	mkdir -p ~/Library/Fonts ~/.local/share/fonts && \
 	git clone https://github.com/powerline/fonts.git --depth=1 /tmp/pl-fonts && \
 	/tmp/pl-fonts/install.sh && \
 	rm -rf /tmp/pl-fonts
