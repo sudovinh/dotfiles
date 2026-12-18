@@ -5,7 +5,7 @@
 # - Runs only a flox-managed CLI: the first */.flox/run/*/bin/claude on PATH,
 #   else the env for PROFILE in the dotfiles .env (default: main).
 #   Refuses any other install (native installer, brew).
-# - Runs `make setup-claude-config` unless already inside Claude Code.
+# - Runs `make claude` unless already inside Claude Code.
 # - Adds the statline plugin dir.
 #
 # ~/.zshenv puts this directory first on PATH.
@@ -41,7 +41,7 @@ export PATH="$shim_dir:$(dirname "$bin"):$PATH"
 # Skip for `claude agents`: status bars poll it and parse its stdout.
 # Send make's output to stderr so piped callers get only Claude's output.
 if [[ -z ${CLAUDE_CODE_EXECPATH:-} && ${1:-} != agents ]]; then
-  make -C "$HOME/.local/share/chezmoi" setup-claude-config >&2 2>/dev/null || true
+  make -s -C "$HOME/.local/share/chezmoi" claude >&2 2>/dev/null || true
 fi
 
 exec "$bin" --plugin-dir "$HOME/dev_setup/claude/plugins/statline" "$@"
