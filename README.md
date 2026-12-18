@@ -223,7 +223,7 @@ make select-ide            Choose default IDE
 make print-variables       Show resolved config values
 make check-env             Validate .env
 make lint                  Lint Makefile modules
-make test                  Dry-run all targets
+make test                  Run the test suite (tests/, T=<filter> for some)
 make help                  Show this message
 ```
 

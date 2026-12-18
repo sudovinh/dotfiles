@@ -32,7 +32,9 @@ else
 endif
 	@$(MAKE) _link-chezmoi-toml
 	@echo "Applying chezmoi..."
-	@chezmoi apply
+	@# `command` makes this run in a shell: macOS make 3.81 runs plain lines itself,
+	@# with its starting PATH, so it misses chezmoi in ~/.local/bin or nix-darwin's bin.
+	@command chezmoi apply
 	@echo "Chezmoi setup complete."
 
 .PHONY: update-chezmoi
@@ -41,7 +43,7 @@ update-chezmoi:
 	@if [ ! -d "$(CHEZMOI_DIR)" ]; then \
 		echo "Chezmoi not initialized. Run 'make setup' first." && exit 1; \
 	fi
-	@chezmoi update --apply
+	@command chezmoi update --apply
 	@$(MAKE) _link-chezmoi-toml
 	@echo "Chezmoi update complete."
 

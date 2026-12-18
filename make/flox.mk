@@ -4,7 +4,7 @@
 
 .PHONY: install-flox
 install-flox: ## Install flox CLI (official .pkg installer on macOS, apt repo on Linux); set FLOX_VERSION in .env to pin a version
-	@export PATH="/opt/homebrew/bin:$$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$$PATH"; \
+	@export PATH="$(FLOX_PATHS):$$PATH"; \
 	if command -v flox > /dev/null 2>&1; then \
 		echo "Flox ready."; \
 	elif [ "$(UNAME_S)" = "Darwin" ]; then \
@@ -14,7 +14,7 @@ install-flox: ## Install flox CLI (official .pkg installer on macOS, apt repo on
 		echo "Running pkg installer (requires sudo)..."; \
 		sudo installer -pkg "$$FLOX_PKG" -target / || exit 1; \
 		rm -f "$$FLOX_PKG"; \
-		export PATH="/opt/homebrew/bin:$$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$$PATH"; \
+		export PATH="$(FLOX_PATHS):$$PATH"; \
 		if command -v flox > /dev/null 2>&1; then \
 			echo "Flox ready."; \
 		else \
@@ -40,7 +40,7 @@ install-flox: ## Install flox CLI (official .pkg installer on macOS, apt repo on
 
 .PHONY: upgrade-flox
 upgrade-flox: ## Upgrade the flox CLI itself (official .pkg installer on macOS, apt on Linux); set FLOX_VERSION in .env to pin a version
-	@export PATH="/opt/homebrew/bin:$$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$$PATH"; \
+	@export PATH="$(FLOX_PATHS):$$PATH"; \
 	if [ "$(UNAME_S)" = "Darwin" ]; then \
 		echo "Upgrading Flox via official pkg installer ($(FLOX_OSX_PKG_URL))..."; \
 		FLOX_PKG=$$(mktemp "$${TMPDIR:-/tmp}/flox-upgrade-pkg.XXXXXXXX.pkg"); \
@@ -57,7 +57,7 @@ upgrade-flox: ## Upgrade the flox CLI itself (official .pkg installer on macOS, 
 			sudo apt-get install --only-upgrade -y flox || exit 1; \
 		fi; \
 	fi; \
-	export PATH="/opt/homebrew/bin:$$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$$PATH"; \
+	export PATH="$(FLOX_PATHS):$$PATH"; \
 	flox --version
 
 .PHONY: install-direnv

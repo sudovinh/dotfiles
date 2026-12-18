@@ -7,11 +7,11 @@
 
 NIX_FLAGS     := --extra-experimental-features 'nix-command flakes'
 # Flox may put nix somewhere other than the default profile (e.g. a preinstalled
-# work Flox), so take the first nix found; last resort is the one in Flox's closure.
-NIX_BIN       := $(shell for p in "$$(command -v nix)" $(HOME)/.nix-profile/bin/nix \
-	/nix/var/nix/profiles/default/bin/nix /run/current-system/sw/bin/nix \
-	/etc/profiles/per-user/$(USER)/bin/nix; do [ -x "$$p" ] && echo "$$p" && exit; done; \
-	ls -d /nix/store/*-nix-2.*/bin/nix 2>/dev/null | sort -V | tail -1)
+# work Flox), so find-nix.sh takes the first nix found; see the script for the order.
+NIX_SEARCH    ?= $(HOME)/.nix-profile/bin/nix /nix/var/nix/profiles/default/bin/nix \
+	/run/current-system/sw/bin/nix /etc/profiles/per-user/$(USER)/bin/nix
+NIX_STORE     ?= /nix/store
+NIX_BIN       := $(shell NIX_STORE='$(NIX_STORE)' '$(DOTFILE_SCRIPTS)/find-nix.sh' $(NIX_SEARCH))
 # --impure lets flake.nix read the Mac's username from $SUDO_USER / $USER.
 DARWIN_FLAGS  := --impure
 # sudo clears the environment; root's nix needs a CA bundle for HTTPS.
@@ -21,9 +21,9 @@ SUDO_NIX      := sudo -H env NIX_SSL_CERT_FILE=$(NIX_CA_BUNDLE)
 DARWIN_FLAKE  := $(DOTFILES_DIR)\#$(PROFILE)
 # /run/current-system is linked last during activation; the system profile
 # exists as soon as a switch has built, so check both.
-DARWIN_REBUILD_PATHS := /run/current-system/sw/bin/darwin-rebuild \
+DARWIN_REBUILD_PATHS ?= /run/current-system/sw/bin/darwin-rebuild \
 	/nix/var/nix/profiles/system/sw/bin/darwin-rebuild
-BREW_TAPS_DIR := /opt/homebrew/Library/Taps
+BREW_TAPS_DIR ?= /opt/homebrew/Library/Taps
 # Flake inputs that pin brew and its taps (bumped together by `make brew-taps-update`).
 BREW_TAP_INPUTS := nix-homebrew homebrew-core homebrew-cask nikitabobko-tap \
 	vanducng-tap oktadeveloper-tap xtool-org-tap

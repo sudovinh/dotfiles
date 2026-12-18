@@ -18,27 +18,20 @@ endif
 
 define _CLONE_AND_INSTALL_POWERLINE_FONTS
 	echo "Installing Powerline fonts..." && \
-	mkdir -p ~/Library/Fonts ~/.local/share/fonts && \
-	git clone https://github.com/powerline/fonts.git --depth=1 /tmp/pl-fonts && \
-	/tmp/pl-fonts/install.sh && \
-	rm -rf /tmp/pl-fonts
+	mkdir -p "$(FONTS_DIR)" && \
+	git clone https://github.com/powerline/fonts.git --depth=1 "$(PL_FONTS_TMP)" && \
+	"$(PL_FONTS_TMP)/install.sh" && \
+	rm -rf "$(PL_FONTS_TMP)"
 endef
 
+# A fresh Mac may have no ~/Library/Fonts; the upstream installer doesn't create it.
 .PHONY: install-powerline-fonts
 install-powerline-fonts:
-ifeq ($(UNAME_S), Darwin)
-	@if [ ! "$$(find ~/Library/Fonts -name '*Powerline*' 2>/dev/null | head -1)" ]; then \
+	@if [ ! "$$(find "$(FONTS_DIR)" -name '*Powerline*' 2>/dev/null | head -1)" ]; then \
 		$(call _CLONE_AND_INSTALL_POWERLINE_FONTS); \
 	else \
 		echo "Powerline fonts already installed."; \
 	fi
-else ifeq ($(UNAME_S), Linux)
-	@if [ ! "$$(find ~/.local/share/fonts -name '*Powerline*' 2>/dev/null | head -1)" ]; then \
-		$(call _CLONE_AND_INSTALL_POWERLINE_FONTS); \
-	else \
-		echo "Powerline fonts already installed."; \
-	fi
-endif
 
 .PHONY: setup-iterm2-shell-integration
 setup-iterm2-shell-integration:

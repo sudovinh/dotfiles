@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+# Stand-in for macOS `defaults`, enough for scripts/rex-defaults.sh. Stores one
+# domain in $REX_PREFS (JSON); data values are kept as {"data": "<hex>"}.
+import json, os, plistlib, sys
+
+args = sys.argv[1:]
+with open(os.environ["CALLS"], "a") as f:
+    f.write("defaults " + " ".join(args) + "\n")
+path = os.environ["REX_PREFS"]
+prefs = json.load(open(path)) if os.path.exists(path) else {}
+
+cmd = args[0]
+if cmd == "read" and len(args) == 3:
+    if args[2] not in prefs:
+        sys.exit(1)
+    v = prefs[args[2]]
+    print(int(v) if isinstance(v, bool) else v)
+elif cmd == "read":
+    print("{")
+    for k, v in prefs.items():
+        print('    "%s" = %s;' % (k, v))
+    print("}")
+elif cmd == "write":
+    key, typ, val = args[2:5]
+    prefs[key] = {"-string": val, "-bool": val in ("true", "YES", "1"), "-data": {"data": val}}[typ]
+    json.dump(prefs, open(path, "w"))
+elif cmd == "export":
+    out = {k: bytes.fromhex(v["data"]) if isinstance(v, dict) else v for k, v in prefs.items()}
+    sys.stdout.buffer.write(plistlib.dumps(out))
+else:
+    sys.exit("defaults stub: unsupported: " + " ".join(args))

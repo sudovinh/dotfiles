@@ -43,7 +43,7 @@ setup-claude-config:
 		MCP_SRC="$(DEV_SETUP_CLAUDE_DIR)/claude_mcp_$(PROFILE).json"; \
 		CLAUDE_USER_CFG="$(HOME)/.claude.json"; \
 		if [ -f "$$MCP_SRC" ] && [ -f "$$CLAUDE_USER_CFG" ] && command -v jq >/dev/null 2>&1; then \
-			STRIPPED=$$(sed 's|^\s*//.*||' "$$MCP_SRC"); \
+			STRIPPED=$$(sed 's|^[[:space:]]*//.*||' "$$MCP_SRC"); \
 			if ! echo "$$STRIPPED" | jq empty >/dev/null 2>&1; then \
 				STRIPPED='{"mcpServers": {}}'; \
 			fi; \

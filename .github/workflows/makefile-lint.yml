@@ -37,6 +37,18 @@ jobs:
       - name: Test
         run: make test
 
+  test-macos:
+    # The suite again with macOS's make 3.81, bash 3.2 and BSD tools.
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Test
+        run: tests/run.sh
+
   darwin-eval:
     # Build both nix-darwin configs and pkgs/ (no activation).
     runs-on: macos-latest

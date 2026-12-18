@@ -9,7 +9,7 @@ brewfile="${1:?usage: brew-preflight.sh <Brewfile>}"
 [ "$(uname -s)" = Darwin ] || exit 0
 
 # 1. Xcode. Homebrew's minimum tracks the macOS major from macOS 26 on (26 -> 26.0, 27 -> 27.0).
-xcode=/Applications/Xcode.app
+xcode="${XCODE_APP:-/Applications/Xcode.app}"
 if [ -d "$xcode" ]; then
 	os=$(sw_vers -productVersion | cut -d. -f1)
 	have=$(defaults read "$xcode/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null | cut -d. -f1)
@@ -22,7 +22,7 @@ if [ -d "$xcode" ]; then
 fi
 
 # 2. Adopt hand-installed apps. Skipped on a first run, before nix-homebrew installs brew.
-brew=/opt/homebrew/bin/brew
+brew="${BREW_BIN:-/opt/homebrew/bin/brew}"
 [ -x "$brew" ] || exit 0
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
 
@@ -42,8 +42,8 @@ for c in json.load(sys.stdin)["casks"]:
             if isinstance(app, str):
                 print(c["full_token"] + "\t" + app.rsplit("/", 1)[-1])
 ' | while IFS=$'\t' read -r cask app; do
-	[ -d "/Applications/$app" ] || continue
-	echo "Adopting hand-installed /Applications/$app into cask $cask..."
+	[ -d "${APPS_DIR:-/Applications}/$app" ] || continue
+	echo "Adopting hand-installed ${APPS_DIR:-/Applications}/$app into cask $cask..."
 	"$brew" install --cask --adopt "$cask" ||
 		echo "Warning: couldn't adopt $app; delete it or the switch will fail on $cask." >&2
 done

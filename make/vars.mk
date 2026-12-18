@@ -49,6 +49,16 @@ endif
 ORION_VERSION   ?= 0.3.0
 FLATHUB_REPO_URL := https://flathub.org/repo/flathub.flatpakrepo
 
+# System locations; tests point these into a sandbox.
+DARWIN_PATHS    ?= /run/current-system/sw/bin:/opt/homebrew/bin
+FLOX_PATHS      ?= /opt/homebrew/bin:$(HOME)/.nix-profile/bin:/nix/var/nix/profiles/default/bin
+PL_FONTS_TMP    ?= /tmp/pl-fonts
+ifeq ($(UNAME_S), Darwin)
+FONTS_DIR       := $(HOME)/Library/Fonts
+else
+FONTS_DIR       := $(HOME)/.local/share/fonts
+endif
+
 # Derived paths (depend on PROFILE)
 CHEZMOI_TOML    := $(CONFIGS_DIR)/chezmoi/$(PROFILE).toml
 FLOX_CONFIG_DIR  := $(DOTFILES_DIR)/flox
@@ -57,7 +67,7 @@ FLOX_PROFILE_DIR := $(FLOX_CONFIG_DIR)/$(PROFILE)
 # Let later targets see what nix-darwin and Homebrew just installed
 # (make keeps the PATH it started with).
 ifeq ($(UNAME_S), Darwin)
-export PATH := /run/current-system/sw/bin:/opt/homebrew/bin:$(PATH)
+export PATH := $(DARWIN_PATHS):$(PATH)
 endif
 # install-chezmoi's fallback lands here.
 ifeq ($(findstring $(LOCAL_BIN),$(PATH)),)
