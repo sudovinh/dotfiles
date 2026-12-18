@@ -27,7 +27,7 @@ include make/linux.mk
 
 # ============================================
 # make: install what's missing, pull, apply. Safe to re-run.
-# make update: bump pinned versions (Homebrew taps, flox, zsh plugins) first.
+# make update: bump pinned versions (Homebrew taps, flox) first.
 # ============================================
 
 ifeq ($(UNAME_S), Darwin)
@@ -35,12 +35,12 @@ SETUP_STEPS := request-sudo install-flox _pull-dotfiles _install-nix-darwin-soft
 	install-powerline-fonts install-chezmoi _rex-check-advisory \
 	setup-chezmoi install-direnv sync-repos setup-shell \
 	claude setup-zr-worktrees _report-missing-repos
-UPDATE_STEPS := request-sudo brew-taps-update refresh-flox-config update-oh-my-zsh-plugins
+UPDATE_STEPS := request-sudo brew-taps-update refresh-flox-config
 else ifeq ($(UNAME_S), Linux)
 SETUP_STEPS := install-powerline-fonts install-chezmoi install-zellij install-orion install-flox \
 	install-direnv sync-repos setup-chezmoi setup-shell \
 	claude _report-missing-repos
-UPDATE_STEPS := refresh-flox-config update-oh-my-zsh-plugins
+UPDATE_STEPS := refresh-flox-config
 else
 $(error Unsupported OS: $(UNAME_S))
 endif

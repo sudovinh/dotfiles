@@ -128,7 +128,8 @@ Nix-based reproducible package environments, version-controlled alongside your d
 Activated automatically in your shell via `flox activate --dir`. Add packages by editing the manifest and running `make refresh-flox-config`.
 
 ### Shell
-- Oh My Zsh + plugins (zsh-autosuggestions, zsh-syntax-highlighting)
+- Oh My Zsh + plugins (zsh-autosuggestions, zsh-syntax-highlighting), cloned by chezmoi
+  (`dot/.chezmoiexternal.toml`) and pulled weekly on apply
 - Direnv for per-directory environment variables
 - Flox environment activated on shell start
 
@@ -189,7 +190,7 @@ already had are enforced; add new ones there.
 
 ```
 make                 Install, pull and apply everything (default)
-make update          Bump pinned versions (Homebrew taps, flox, zsh plugins), then make
+make update          Bump pinned versions (Homebrew taps, flox), then make
 make claude          Claude Code config only
 make help            Every other target, from the ## comments in make/*.mk
 ```
@@ -249,7 +250,7 @@ On `PROFILE=work`, `make` runs `setup-zr-worktrees`, which calls `zr-worktree-in
 
 ```bash
 make                 # pull and re-apply everything
-make update          # also bump Homebrew taps, flox packages and zsh plugins
+make update          # also bump Homebrew taps and flox packages
 make darwin-switch   # macOS system + Homebrew only
 ```
 

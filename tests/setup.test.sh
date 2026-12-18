@@ -167,10 +167,7 @@ test_zr_worktrees_skip_when_set_up() {
 	assert_out "already set up"
 }
 
-omz_installed() { mkdir -p "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions" "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"; }
-
 test_setup_shell_makes_zsh_the_login_shell() {
-	omz_installed
 	stub zsh
 	stub dscl 'echo "UserShell: /bin/bash"'
 	run mk setup-shell
@@ -179,41 +176,11 @@ test_setup_shell_makes_zsh_the_login_shell() {
 }
 
 test_setup_shell_leaves_zsh_login_shell_alone() {
-	omz_installed
 	stub zsh
 	stub dscl 'echo "UserShell: $STUBS/zsh"'
 	run mk setup-shell
 	assert_ok
 	assert_not_called "sudo"
-	assert_not_called "git clone"
-}
-
-test_setup_shell_installs_omz_before_its_plugins() {
-	stub zsh
-	stub dscl 'echo "UserShell: $STUBS/zsh"'
-	stub git '[ "$1" = clone ] && mkdir -p "${!#}"; exit 0'
-	run mk setup-shell
-	assert_ok
-	assert_before "ohmyzsh/master/tools/install.sh" "git clone https://github.com/zsh-users/zsh-autosuggestions.git"
-}
-
-test_setup_shell_skips_omz_install_when_present() {
-	omz_installed
-	stub zsh
-	stub dscl 'echo "UserShell: $STUBS/zsh"'
-	run mk setup-shell
-	assert_ok
-	assert_out "Oh My Zsh already installed."
-	assert_not_called "ohmyzsh/master/tools/install.sh"
-}
-
-test_setup_shell_installs_missing_omz_plugins() {
-	stub zsh
-	stub dscl 'echo "UserShell: $STUBS/zsh"'
-	run mk setup-shell
-	assert_ok
-	assert_called "git clone https://github.com/zsh-users/zsh-autosuggestions.git $HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
-	assert_called "git clone https://github.com/zsh-users/zsh-syntax-highlighting.git"
 }
 
 test_upgrade_flox_reinstalls_when_present() {

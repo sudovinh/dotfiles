@@ -29,10 +29,6 @@ ZELLIJ_RELEASE_URL := https://github.com/zellij-org/zellij/releases/latest/downl
 CLAUDE_CONFIG_DIR := $(HOME)/.claude
 DEV_SETUP_DIR   := $(HOME)/dev_setup
 DEV_SETUP_CLAUDE_DIR := $(DEV_SETUP_DIR)/claude
-OH_MY_ZSH_INSTALL_SCRIPT := https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh
-ZSH_PLUGIN_URLS := \
-	"https://github.com/zsh-users/zsh-autosuggestions.git" \
-	"https://github.com/zsh-users/zsh-syntax-highlighting.git"
 UNAME_S         := $(shell uname -s)
 UNAME_M         := $(shell uname -m)
 # Flox's official macOS pkg names encode the Nix system triple, not `uname -m`.

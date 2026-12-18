@@ -114,7 +114,7 @@ test_public_targets_exist() {
 	local t
 	for t in setup update setup-chezmoi install-chezmoi \
 		install-nix-darwin darwin-switch darwin-build nix-flake-update brew-taps-update brew-cleanup-preview \
-		setup-shell update-oh-my-zsh-plugins refresh-flox-config install-flox upgrade-flox install-direnv \
+		setup-shell refresh-flox-config install-flox upgrade-flox install-direnv \
 		install-zellij install-orion claude setup-claude-config sync-repos setup-zr-worktrees \
 		install-powerline-fonts rex-install rex-check rex-pull rex-apply \
 		setup-git-ssh check-github-ssh check-env print-variables test help; do
