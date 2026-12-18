@@ -8,11 +8,11 @@
 GITHUB_SSH := $(DOTFILE_SCRIPTS)/github-ssh.sh
 
 .PHONY: setup-git-ssh
-setup-git-ssh: ## Route $(GIT_USER)'s GitHub repos through GIT_SSH_KEY (removes the routing if unset)
+setup-git-ssh: ## Route GIT_USER's GitHub repos through GIT_SSH_KEY (removes the routing if unset)
 	@$(GITHUB_SSH) setup
 
 .PHONY: check-github-ssh
-check-github-ssh: setup-git-ssh ## Check SSH logs in to GitHub as $(GIT_USER)
+check-github-ssh: setup-git-ssh ## Check SSH logs in to GitHub as GIT_USER
 	@$(GITHUB_SSH) check && echo "GitHub SSH OK as $(GIT_USER)."
 
 # Shell snippet for recipes: skip the rest of the recipe when SSH isn't ready.

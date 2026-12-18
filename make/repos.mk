@@ -2,48 +2,24 @@
 # REPOSITORIES
 # ============================================
 
-# Private repos clone over SSH; without it, setup skips them (see make/ssh.mk).
-.PHONY: clone-dev-setup
-clone-dev-setup: setup-git-ssh
-ifeq ($(DEV_SETUP_REPO),)
-	@echo "DEV_SETUP_REPO not set, skipping."
-else
-	@REPO_NAME=$$(basename $(DEV_SETUP_REPO) .git); \
-	if [ -d $(HOME)/$$REPO_NAME ]; then \
-		echo "dev_setup already cloned."; \
-	else \
-		$(call SKIP_WITHOUT_GITHUB_SSH,cloning dev_setup); \
-		echo "Cloning dev_setup..." && git clone $(DEV_SETUP_REPO) $(HOME)/$$REPO_NAME; \
-	fi
-endif
+# Private repos (dev_setup, notes): clone if missing, else pull. Both need GitHub
+# SSH; without it they're skipped (see make/ssh.mk). A failed pull only warns.
+PRIVATE_REPOS := $(DEV_SETUP_REPO) $(OBSIDIAN_NOTES_REPO)
 
-.PHONY: setup-notes
-setup-notes: setup-git-ssh
-ifeq ($(OBSIDIAN_NOTES_REPO),)
-	@echo "OBSIDIAN_NOTES_REPO not set, skipping."
-else
-	@REPO_NAME=$$(basename $(OBSIDIAN_NOTES_REPO) .git); \
-	if [ -d $(HOME)/$$REPO_NAME ]; then \
-		echo "Notes repo already cloned."; \
-	else \
-		$(call SKIP_WITHOUT_GITHUB_SSH,cloning notes); \
-		echo "Cloning notes..." && git clone $(OBSIDIAN_NOTES_REPO) $(HOME)/$$REPO_NAME; \
-	fi
-endif
-
-.PHONY: update-repos
-update-repos: setup-git-ssh
-	@echo "Updating repositories..."
-	@for repo in $(DEV_SETUP_REPO) $(OBSIDIAN_NOTES_REPO); do \
-		name=$$(basename $$repo .git); \
-		if [ ! -d "$(HOME)/$$name" ]; then echo "$$name not cloned, skipping."; continue; fi; \
-		if [ -z "$$ssh_ok" ]; then \
-			$(GITHUB_SSH) check || { echo "Skipping repo updates; run make update again once GitHub SSH works."; break; }; \
-			ssh_ok=1; \
+.PHONY: sync-repos
+sync-repos: setup-git-ssh ## Clone or pull dev_setup and the notes repo
+	@if [ -z "$(strip $(PRIVATE_REPOS))" ]; then echo "No private repos set in .env, skipping."; exit 0; fi; \
+	$(call SKIP_WITHOUT_GITHUB_SSH,private repos); \
+	for repo in $(PRIVATE_REPOS); do \
+		dir="$(HOME)/$$(basename $$repo .git)"; \
+		if [ -d "$$dir" ]; then \
+			echo "Pulling $$(basename $$dir)..."; \
+			git -C "$$dir" pull --rebase --autostash --quiet || \
+				echo "Warning: pull failed in $$dir; fix it by hand."; \
+		else \
+			echo "Cloning $$repo..." && git clone "$$repo" "$$dir" || exit 1; \
 		fi; \
-		echo "Pulling $$name..." && git -C "$(HOME)/$$name" pull --rebase || exit 1; \
 	done
-	@echo "Repositories update complete."
 
 # Work only: bare-clone the ZR monorepo into ~/zr and create ~/zr/main.
 # zr-worktree-init lives in dev_setup/zsh_work. Needs SSH access to GitHub.

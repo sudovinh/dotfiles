@@ -38,10 +38,9 @@ test_setup_skips_private_repos_without_ssh_and_reports_them() {
 	no_github_ssh
 	stub chezmoi
 	stub rexpad
-	run mk clone-dev-setup setup-notes setup-zr-worktrees setup-claude-config _report-missing-repos
+	run mk sync-repos setup-zr-worktrees claude _report-missing-repos
 	assert_ok
-	assert_out "Skipping cloning dev_setup; run make again once GitHub SSH works."
-	assert_out "Skipping cloning notes"
+	assert_out "Skipping private repos; run make again once GitHub SSH works."
 	assert_out "Skipping ~/zr setup"
 	assert_out "Not cloned yet: git@github.com:tester/dev_setup.git git@github.com:tester/brain.git"
 	assert_not_called "git clone"
@@ -49,40 +48,30 @@ test_setup_skips_private_repos_without_ssh_and_reports_them() {
 
 test_setup_clones_private_repos_once_ssh_works() {
 	repos
-	run mk clone-dev-setup setup-notes _report-missing-repos
+	run mk sync-repos _report-missing-repos
 	assert_ok
 	assert_called "git clone git@github.com:tester/dev_setup.git $HOME/dev_setup"
 	assert_called "git clone git@github.com:tester/brain.git $HOME/brain"
 }
 
-test_already_cloned_repos_need_no_ssh() {
+test_sync_repos_skips_pulls_without_ssh() {
 	repos
 	mkdir "$HOME/dev_setup" "$HOME/brain"
 	no_github_ssh
-	run mk clone-dev-setup setup-notes _report-missing-repos
+	run mk sync-repos _report-missing-repos
 	assert_ok
-	assert_not_out "Skipping"
+	assert_out "Skipping private repos"
 	assert_not_out "Not cloned yet"
-	assert_not_called "ssh"
-}
-
-test_update_repos_skips_pulls_without_ssh() {
-	repos
-	mkdir "$HOME/dev_setup" "$HOME/brain"
-	no_github_ssh
-	run mk update-repos
-	assert_ok
-	assert_out "Skipping repo updates"
 	assert_not_called "pull"
 }
 
-test_update_repos_checks_ssh_once() {
+test_sync_repos_checks_ssh_once() {
 	repos
 	mkdir "$HOME/dev_setup" "$HOME/brain"
-	run mk update-repos
+	run mk sync-repos
 	assert_ok
 	assert_eq 1 "$(grep -c "^ssh " "$CALLS")"
-	assert_eq 2 "$(grep -c "pull --rebase" "$CALLS")"
+	assert_eq 2 "$(grep -c "pull --rebase --autostash" "$CALLS")"
 }
 
 # ---- GIT_SSH_KEY routing ----
@@ -106,10 +95,10 @@ test_key_file_routes_user_repos_through_own_host() {
 test_missing_key_file_warns_and_setup_goes_on() {
 	repos "GIT_SSH_KEY=~/.ssh/keys/gh"
 	no_github_ssh
-	run mk clone-dev-setup
+	run mk sync-repos
 	assert_ok
 	assert_out "GIT_SSH_KEY file $HOME/.ssh/keys/gh not found"
-	assert_out "Skipping cloning dev_setup"
+	assert_out "Skipping private repos"
 }
 
 test_setup_is_idempotent() {
@@ -162,10 +151,10 @@ test_1password_agent_socket_on_linux() {
 test_1password_not_ready_skips_private_repos() {
 	repos "GIT_SSH_AGENT=1password" "GIT_SSH_KEY=op://Personal/GitHub SSH Key/public key"
 	no_github_ssh
-	run mk clone-dev-setup
+	run mk sync-repos
 	assert_ok
 	assert_out "couldn't read op://Personal/GitHub SSH Key/public key with the 1Password CLI"
-	assert_out "Skipping cloning dev_setup"
+	assert_out "Skipping private repos"
 	assert_no_file "$HOME/.ssh/github-tester.pub"
 	assert_not_called "git clone"
 }

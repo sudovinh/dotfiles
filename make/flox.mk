@@ -3,9 +3,10 @@
 # ============================================
 
 .PHONY: install-flox
-install-flox: ## Install flox CLI (official .pkg installer on macOS, apt repo on Linux); set FLOX_VERSION in .env to pin a version
+# FLOX_UPGRADE=1 reinstalls even when flox is present (make upgrade-flox).
+install-flox: ## Install flox (.pkg on macOS, apt on Linux); FLOX_VERSION in .env pins it
 	@export PATH="$(FLOX_PATHS):$$PATH"; \
-	if command -v flox > /dev/null 2>&1; then \
+	if [ -z "$(FLOX_UPGRADE)" ] && command -v flox > /dev/null 2>&1; then \
 		echo "Flox ready."; \
 	elif [ "$(UNAME_S)" = "Darwin" ]; then \
 		echo "Installing Flox via official pkg installer ($(FLOX_OSX_PKG_URL))..."; \
@@ -39,49 +40,16 @@ install-flox: ## Install flox CLI (official .pkg installer on macOS, apt repo on
 	fi
 
 .PHONY: upgrade-flox
-upgrade-flox: ## Upgrade the flox CLI itself (official .pkg installer on macOS, apt on Linux); set FLOX_VERSION in .env to pin a version
-	@export PATH="$(FLOX_PATHS):$$PATH"; \
-	if [ "$(UNAME_S)" = "Darwin" ]; then \
-		echo "Upgrading Flox via official pkg installer ($(FLOX_OSX_PKG_URL))..."; \
-		FLOX_PKG=$$(mktemp "$${TMPDIR:-/tmp}/flox-upgrade-pkg.XXXXXXXX.pkg"); \
-		curl -fsSL -o "$$FLOX_PKG" "$(FLOX_OSX_PKG_URL)" || exit 1; \
-		echo "Running pkg installer (requires sudo)..."; \
-		sudo installer -pkg "$$FLOX_PKG" -target / || exit 1; \
-		rm -f "$$FLOX_PKG"; \
-	else \
-		echo "Upgrading Flox via apt..."; \
-		sudo apt-get update || exit 1; \
-		if [ -n "$(FLOX_VERSION)" ]; then \
-			sudo apt-get install -y flox=$(FLOX_VERSION) || exit 1; \
-		else \
-			sudo apt-get install --only-upgrade -y flox || exit 1; \
-		fi; \
-	fi; \
-	export PATH="$(FLOX_PATHS):$$PATH"; \
-	flox --version
+upgrade-flox: ## Upgrade the flox CLI
+	@$(MAKE) --no-print-directory install-flox FLOX_UPGRADE=1
 
 .PHONY: install-direnv
-install-direnv: ## Install direnv if not present
+install-direnv:
 	@command -v direnv > /dev/null 2>&1 || (echo "Installing Direnv..." && curl -fsSL $(DIRENV_INSTALL_SCRIPT) | bash)
 	@echo "Direnv ready."
 
-.PHONY: remove-devbox-envrc
-remove-devbox-envrc:
-	@if [ -f "$(HOME)/.envrc" ] && grep -q "devbox" "$(HOME)/.envrc" 2>/dev/null; then \
-		echo "Removing devbox ~/.envrc..."; \
-		rm "$(HOME)/.envrc"; \
-	fi
-
-.PHONY: setup-flox-config
-setup-flox-config: remove-devbox-envrc ## Verify flox environment exists for active profile
-	@if [ -d "$(FLOX_PROFILE_DIR)/.flox" ]; then \
-		echo "Flox environment found for profile '$(PROFILE)'."; \
-	else \
-		echo "ERROR: No flox environment at $(FLOX_PROFILE_DIR)/.flox" && exit 1; \
-	fi
-
 .PHONY: refresh-flox-config
-refresh-flox-config: ## Update packages in the active flox profile
+refresh-flox-config: ## Update packages in the flox env for PROFILE (make update runs it)
 	@if [ -d "$(FLOX_PROFILE_DIR)/.flox" ]; then \
 		echo "Updating flox environment for profile '$(PROFILE)'..."; \
 		cd $(FLOX_PROFILE_DIR) && flox update; \

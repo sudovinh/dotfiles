@@ -39,7 +39,6 @@
       "firefox"
       "google-chrome"
       "google-drive"
-      "iterm2"
       "kap"
       "monitorcontrol"
       "notion"

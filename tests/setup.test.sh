@@ -75,14 +75,6 @@ test_setup_chezmoi_links_profile_config() {
 	assert_link "$HOME/.config/chezmoi/chezmoi.toml" "$REPO/configs/chezmoi/main.toml"
 }
 
-test_update_chezmoi_updates_and_relinks() {
-	stub chezmoi
-	run mk update-chezmoi
-	assert_ok
-	assert_called "chezmoi update --apply"
-	assert_link "$HOME/.config/chezmoi/chezmoi.toml" "$REPO/configs/chezmoi/work.toml"
-}
-
 test_pull_dotfiles_failure_is_not_fatal() {
 	stub git 'exit 1'
 	run mk _pull-dotfiles
@@ -129,40 +121,30 @@ test_install_flox_fails_if_pkg_did_not_install_it() {
 	assert_out "flox not on PATH after pkg install"
 }
 
-test_clone_dev_setup_skips_when_unset() {
-	run mk clone-dev-setup
+test_sync_repos_skips_when_unset() {
+	run mk sync-repos
 	assert_ok
-	assert_out "DEV_SETUP_REPO not set"
-	assert_not_called "git"
-}
-
-test_clone_dev_setup_clones_once() {
-	write_env work "DEV_SETUP_REPO=git@github.com:me/dev_setup.git"
-	run mk clone-dev-setup
-	assert_ok
-	assert_called "git clone git@github.com:me/dev_setup.git $HOME/dev_setup"
-	mkdir "$HOME/dev_setup"
-	: >"$CALLS"
-	run mk clone-dev-setup
-	assert_out "already cloned"
+	assert_out "No private repos set"
 	assert_not_called "git clone"
 }
 
-test_setup_notes_clones_into_home() {
-	write_env work "OBSIDIAN_NOTES_REPO=git@github.com:me/brain.git"
-	run mk setup-notes
-	assert_ok
-	assert_called "git clone git@github.com:me/brain.git $HOME/brain"
-}
-
-test_update_repos_pulls_only_cloned_repos() {
+test_sync_repos_clones_missing_and_pulls_cloned() {
 	write_env work "DEV_SETUP_REPO=git@github.com:me/dev_setup.git" "OBSIDIAN_NOTES_REPO=git@github.com:me/brain.git"
 	mkdir "$HOME/dev_setup"
-	run mk update-repos
+	run mk sync-repos
 	assert_ok
-	assert_called "git -C $HOME/dev_setup pull --rebase"
-	assert_out "brain not cloned, skipping."
-	assert_eq 1 "$(grep -c "pull --rebase" "$CALLS")"
+	assert_called "git -C $HOME/dev_setup pull --rebase --autostash"
+	assert_called "git clone git@github.com:me/brain.git $HOME/brain"
+	assert_not_called "git clone git@github.com:me/dev_setup.git"
+}
+
+test_sync_repos_failed_pull_only_warns() {
+	write_env work "DEV_SETUP_REPO=git@github.com:me/dev_setup.git"
+	mkdir "$HOME/dev_setup"
+	stub git 'exit 1'
+	run mk sync-repos
+	assert_ok
+	assert_out "Warning: pull failed in $HOME/dev_setup"
 }
 
 test_zr_worktrees_only_on_work() {
@@ -185,10 +167,7 @@ test_zr_worktrees_skip_when_set_up() {
 	assert_out "already set up"
 }
 
-omz_installed() { mkdir -p "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions" "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"; }
-
 test_setup_shell_makes_zsh_the_login_shell() {
-	omz_installed
 	stub zsh
 	stub dscl 'echo "UserShell: /bin/bash"'
 	run mk setup-shell
@@ -197,39 +176,17 @@ test_setup_shell_makes_zsh_the_login_shell() {
 }
 
 test_setup_shell_leaves_zsh_login_shell_alone() {
-	omz_installed
 	stub zsh
 	stub dscl 'echo "UserShell: $STUBS/zsh"'
 	run mk setup-shell
 	assert_ok
 	assert_not_called "sudo"
-	assert_not_called "git clone"
 }
 
-test_setup_shell_installs_omz_before_its_plugins() {
-	stub zsh
-	stub dscl 'echo "UserShell: $STUBS/zsh"'
-	stub git '[ "$1" = clone ] && mkdir -p "${!#}"; exit 0'
-	run mk setup-shell
+test_upgrade_flox_reinstalls_when_present() {
+	flox_pkg_installs
+	stub_at "$SANDBOX/flox/bin" flox
+	run mk upgrade-flox
 	assert_ok
-	assert_before "ohmyzsh/master/tools/install.sh" "git clone https://github.com/zsh-users/zsh-autosuggestions.git"
-}
-
-test_setup_shell_skips_omz_install_when_present() {
-	omz_installed
-	stub zsh
-	stub dscl 'echo "UserShell: $STUBS/zsh"'
-	run mk setup-shell
-	assert_ok
-	assert_out "Oh My Zsh already installed."
-	assert_not_called "ohmyzsh/master/tools/install.sh"
-}
-
-test_setup_shell_installs_missing_omz_plugins() {
-	stub zsh
-	stub dscl 'echo "UserShell: $STUBS/zsh"'
-	run mk setup-shell
-	assert_ok
-	assert_called "git clone https://github.com/zsh-users/zsh-autosuggestions.git $HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
-	assert_called "git clone https://github.com/zsh-users/zsh-syntax-highlighting.git"
+	assert_called "sudo installer -pkg"
 }

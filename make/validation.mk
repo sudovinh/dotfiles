@@ -3,7 +3,7 @@
 # ============================================
 
 .PHONY: check-env
-check-env:
+check-env: ## Check .env
 	@if [ ! -f .env ]; then \
 		echo ""; \
 		echo "ERROR: .env file not found."; \
@@ -21,7 +21,7 @@ check-env:
 	@echo "Config: profile=$(PROFILE) git_user=$(GIT_USER)"
 
 .PHONY: print-variables
-print-variables:
+print-variables: ## Show resolved .env values
 	@echo "=== .env ==="
 	@echo "  PROFILE:              $(PROFILE)"
 	@echo "  GIT_USER:             $(GIT_USER)"

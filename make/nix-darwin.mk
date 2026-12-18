@@ -72,10 +72,10 @@ _install-nix-darwin-soft:
 		echo "Warning: nix-darwin switch failed; fix it, then run 'make darwin-switch'."
 
 .PHONY: darwin-switch
-darwin-switch: install-nix-darwin ## Build and activate the flake for $(PROFILE)
+darwin-switch: install-nix-darwin ## Build and activate the flake for PROFILE
 
 .PHONY: darwin-build
-darwin-build: ## Build the flake for $(PROFILE) without activating (no sudo)
+darwin-build: ## Build the flake for PROFILE without activating (no sudo)
 	@$(NIX_BIN) $(NIX_FLAGS) build $(DARWIN_FLAGS) --no-link \
 		"$(DOTFILES_DIR)#darwinConfigurations.$(PROFILE).system"
 	@echo "darwin-build OK ($(PROFILE))."

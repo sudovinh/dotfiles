@@ -6,7 +6,7 @@
 # which is already on PATH (see dot_zshrc.tmpl). All targets are idempotent.
 
 .PHONY: install-chezmoi
-install-chezmoi: ## Install chezmoi into $(LOCAL_BIN) if missing (macOS: fallback when nix-darwin failed)
+install-chezmoi:
 	@if command -v chezmoi > /dev/null 2>&1; then \
 		echo "chezmoi ready."; \
 	else \
@@ -17,7 +17,7 @@ install-chezmoi: ## Install chezmoi into $(LOCAL_BIN) if missing (macOS: fallbac
 	fi
 
 .PHONY: install-zellij
-install-zellij: ## Install zellij into $(LOCAL_BIN) on Linux (no-op if present)
+install-zellij:
 ifeq ($(UNAME_S), Linux)
 	@if command -v zellij > /dev/null 2>&1; then \
 		echo "zellij ready."; \
@@ -34,7 +34,7 @@ else
 endif
 
 .PHONY: install-orion
-install-orion: ## Install Orion browser on Linux via Flatpak (macOS uses the brew cask)
+install-orion:
 ifeq ($(UNAME_S), Linux)
 	@if command -v flatpak > /dev/null 2>&1 && flatpak list --app 2>/dev/null | grep -qi orion; then \
 		echo "Orion ready."; \
