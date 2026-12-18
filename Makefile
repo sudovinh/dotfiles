@@ -4,6 +4,14 @@ SHELL := /bin/bash
 -include .env
 export
 
+# First run: the setup/update goals create a missing .env by asking for it
+# (make then restarts and reads it). Other goals just report it in check-env.
+ENV_GOALS ?= setup update all mac-setup linux-setup mac-update linux-update
+ifneq ($(filter $(or $(MAKECMDGOALS),$(.DEFAULT_GOAL)),$(ENV_GOALS)),)
+.env:
+	@scripts/setup-env.sh
+endif
+
 include make/vars.mk
 include make/validation.mk
 include make/nix-darwin.mk
@@ -38,7 +46,6 @@ endif
 .PHONY: mac-setup
 mac-setup: request-sudo \
 	install-xcode \
-	check-github-ssh \
 	install-flox \
 	_pull-dotfiles \
 	_install-nix-darwin-soft \
@@ -53,13 +60,13 @@ mac-setup: request-sudo \
 	setup-flox-config \
 	setup-notes \
 	setup-claude-config \
-	setup-zr-worktrees
+	setup-zr-worktrees \
+	_report-missing-repos
 	@echo ""
 	@echo "macOS setup complete."
 
 .PHONY: linux-setup
 linux-setup: \
-	check-github-ssh \
 	install-powerline-fonts \
 	install-chezmoi \
 	install-zellij \
@@ -72,7 +79,8 @@ linux-setup: \
 	setup-zellij \
 	setup-flox-config \
 	setup-notes \
-	setup-claude-config
+	setup-claude-config \
+	_report-missing-repos
 	@echo ""
 	@echo "Linux setup complete."
 
@@ -154,7 +162,7 @@ help:
 	@echo "  setup-shell            Install/configure Zsh + Oh My Zsh"
 	@echo "  setup-notes            Clone Obsidian notes repo"
 	@echo "  clone-dev-setup        Clone private dev_setup repo"
-	@echo "  check-github-ssh       Check SSH reaches GitHub as GIT_USER"
+	@echo "  check-github-ssh       Check SSH logs in to GitHub as GIT_USER"
 	@echo "  setup-git-ssh          Route GIT_USER's repos through GIT_SSH_KEY"
 	@echo "  setup-zr-worktrees     Clone ZR bare repo into ~/zr (work only)"
 	@echo "  select-ide             Choose default IDE"

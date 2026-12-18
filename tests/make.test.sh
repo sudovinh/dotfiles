@@ -94,9 +94,8 @@ test_mac_setup_order() {
 	local deps
 	deps=$(deps_of mac-setup)
 	assert_order "$deps" request-sudo install-flox
-	# A missing GitHub key should stop setup before the long nix-darwin switch.
-	assert_order "$deps" check-github-ssh _install-nix-darwin-soft
-	assert_order "$deps" check-github-ssh clone-dev-setup
+	# The private-repo reminder comes last.
+	assert_eq _report-missing-repos "${deps##* }"
 	assert_order "$deps" install-flox _install-nix-darwin-soft
 	# An existing Mac must build the current flake.lock.
 	assert_order "$deps" _pull-dotfiles _install-nix-darwin-soft
@@ -113,7 +112,7 @@ test_linux_setup_order() {
 	deps=$(deps_of linux-setup)
 	assert_order "$deps" install-chezmoi setup-chezmoi
 	assert_order "$deps" install-flox setup-flox-config
-	assert_order "$deps" check-github-ssh clone-dev-setup
+	assert_eq _report-missing-repos "${deps##* }"
 }
 
 test_mac_update_switches_last() {

@@ -9,6 +9,7 @@ PROFILE         ?=   # main | work
 DEV_SETUP_REPO        ?=
 OBSIDIAN_NOTES_REPO   ?=
 GIT_SSH_KEY           ?=
+GIT_SSH_AGENT         ?=
 
 # ============================================
 # FIXED VARIABLES

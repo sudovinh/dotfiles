@@ -14,8 +14,6 @@ DIR="$HOME/.local/share/chezmoi"
 say() { printf '\n==> %s\n' "$*"; }
 die() { echo "Error: $*" >&2; exit 1; }
 has_tty() { { : </dev/tty; } 2>/dev/null; }
-# Prompts read from the terminal, since stdin is the script under curl | bash.
-ask() { local v=""; read -r -p "$1 " v </dev/tty || true; printf '%s' "$v"; }
 
 wait_for_xcode() {
 	xcode-select -p >/dev/null 2>&1 && return
@@ -28,20 +26,6 @@ wait_for_xcode() {
 		sleep 10
 	done
 	die "Command Line Tools still not installed after 30 min. Finish the install, then re-run."
-}
-
-write_env() {
-	if [ -z "${PROFILE:-}" ] || [ -z "${GIT_USER:-}" ]; then
-		has_tty || die "No terminal to prompt on. Set PROFILE and GIT_USER, e.g. curl ... | PROFILE=main GIT_USER=you bash"
-	fi
-	PROFILE="${PROFILE:-$(ask 'Profile (main | work):')}"
-	GIT_USER="${GIT_USER:-$(ask 'GitHub username:')}"
-	case "$PROFILE" in main | work) ;; *) die "PROFILE must be main or work (got '$PROFILE')." ;; esac
-	case "$GIT_USER" in '' | -* | *[!A-Za-z0-9-]*) die "GIT_USER must be a GitHub username (got '$GIT_USER')." ;; esac
-	# Write to a temp file so a failure never leaves a half-written .env behind.
-	sed -e "s/^GIT_USER=.*/GIT_USER=$GIT_USER/" -e "s/^PROFILE=.*/PROFILE=$PROFILE/" .env.example >.env.tmp
-	mv .env.tmp .env
-	say "Wrote .env (profile=$PROFILE). Edit it for optional repos, then re-run if needed."
 }
 
 # Everything runs inside main, so bash reads the whole script before running any of it.
@@ -72,8 +56,15 @@ main() {
 	fi
 	cd "$DIR"
 
-	# 3. .env
-	[ -f .env ] || write_env
+	# 3. .env (scripts/setup-env.sh asks unless PROFILE and GIT_USER are set).
+	if [ ! -f .env ]; then
+		if [ -n "${PROFILE:-}" ] && [ -n "${GIT_USER:-}" ]; then
+			./scripts/setup-env.sh </dev/null
+		else
+			has_tty || die "No terminal to prompt on. Set PROFILE and GIT_USER, e.g. curl ... | PROFILE=main GIT_USER=you bash"
+			./scripts/setup-env.sh </dev/tty
+		fi
+	fi
 
 	# 4. Hand off to make, with the terminal as stdin so its prompts work.
 	say "Running setup..."

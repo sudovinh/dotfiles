@@ -160,9 +160,9 @@ test_update_repos_pulls_only_cloned_repos() {
 	mkdir "$HOME/dev_setup"
 	run mk update-repos
 	assert_ok
-	assert_called "git pull --rebase"
-	assert_out "Notes repo not found, skipping."
-	assert_eq 1 "$(grep -c "git pull" "$CALLS")"
+	assert_called "git -C $HOME/dev_setup pull --rebase"
+	assert_out "brain not cloned, skipping."
+	assert_eq 1 "$(grep -c "pull --rebase" "$CALLS")"
 }
 
 test_zr_worktrees_only_on_work() {
@@ -172,10 +172,10 @@ test_zr_worktrees_only_on_work() {
 	assert_out "PROFILE is not work"
 }
 
-test_zr_worktrees_need_dev_setup() {
+test_zr_worktrees_wait_for_dev_setup() {
 	run mk setup-zr-worktrees
-	assert_failed
-	assert_out "zsh_work not found"
+	assert_ok
+	assert_out "Skipping ~/zr setup"
 }
 
 test_zr_worktrees_skip_when_set_up() {

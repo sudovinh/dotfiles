@@ -2,51 +2,47 @@
 # REPOSITORIES
 # ============================================
 
+# Private repos clone over SSH; without it, setup skips them (see make/ssh.mk).
 .PHONY: clone-dev-setup
-clone-dev-setup: check-github-ssh
+clone-dev-setup: setup-git-ssh
 ifeq ($(DEV_SETUP_REPO),)
 	@echo "DEV_SETUP_REPO not set, skipping."
 else
 	@REPO_NAME=$$(basename $(DEV_SETUP_REPO) .git); \
-	if [ ! -d $(HOME)/$$REPO_NAME ]; then \
-		echo "Cloning dev_setup..." && git clone $(DEV_SETUP_REPO) $(HOME)/$$REPO_NAME; \
-	else \
+	if [ -d $(HOME)/$$REPO_NAME ]; then \
 		echo "dev_setup already cloned."; \
+	else \
+		$(call SKIP_WITHOUT_GITHUB_SSH,cloning dev_setup); \
+		echo "Cloning dev_setup..." && git clone $(DEV_SETUP_REPO) $(HOME)/$$REPO_NAME; \
 	fi
 endif
 
 .PHONY: setup-notes
-setup-notes: check-github-ssh
+setup-notes: setup-git-ssh
 ifeq ($(OBSIDIAN_NOTES_REPO),)
 	@echo "OBSIDIAN_NOTES_REPO not set, skipping."
 else
 	@REPO_NAME=$$(basename $(OBSIDIAN_NOTES_REPO) .git); \
-	if [ ! -d $(HOME)/$$REPO_NAME ]; then \
-		echo "Cloning notes..." && git clone $(OBSIDIAN_NOTES_REPO) $(HOME)/$$REPO_NAME; \
-	else \
+	if [ -d $(HOME)/$$REPO_NAME ]; then \
 		echo "Notes repo already cloned."; \
+	else \
+		$(call SKIP_WITHOUT_GITHUB_SSH,cloning notes); \
+		echo "Cloning notes..." && git clone $(OBSIDIAN_NOTES_REPO) $(HOME)/$$REPO_NAME; \
 	fi
 endif
 
 .PHONY: update-repos
-update-repos: check-github-ssh
+update-repos: setup-git-ssh
 	@echo "Updating repositories..."
-ifneq ($(DEV_SETUP_REPO),)
-	@REPO_NAME=$$(basename $(DEV_SETUP_REPO) .git); \
-	if [ -d $(HOME)/$$REPO_NAME ]; then \
-		echo "Pulling dev_setup..." && cd $(HOME)/$$REPO_NAME && git pull --rebase; \
-	else \
-		echo "dev_setup not found, skipping."; \
-	fi
-endif
-ifneq ($(OBSIDIAN_NOTES_REPO),)
-	@REPO_NAME=$$(basename $(OBSIDIAN_NOTES_REPO) .git); \
-	if [ -d $(HOME)/$$REPO_NAME ]; then \
-		echo "Pulling notes..." && cd $(HOME)/$$REPO_NAME && git pull --rebase; \
-	else \
-		echo "Notes repo not found, skipping."; \
-	fi
-endif
+	@for repo in $(DEV_SETUP_REPO) $(OBSIDIAN_NOTES_REPO); do \
+		name=$$(basename $$repo .git); \
+		if [ ! -d "$(HOME)/$$name" ]; then echo "$$name not cloned, skipping."; continue; fi; \
+		if [ -z "$$ssh_ok" ]; then \
+			$(GITHUB_SSH) check || { echo "Skipping repo updates; run make update again once GitHub SSH works."; break; }; \
+			ssh_ok=1; \
+		fi; \
+		echo "Pulling $$name..." && git -C "$(HOME)/$$name" pull --rebase || exit 1; \
+	done
 	@echo "Repositories update complete."
 
 # Work only: bare-clone the ZR monorepo into ~/zr and create ~/zr/main.
@@ -59,7 +55,7 @@ else
 	@if [ -d "$(HOME)/zr/.bare" ]; then \
 		echo "~/zr already set up."; \
 	elif [ ! -f "$(DEV_SETUP_DIR)/zsh_work" ]; then \
-		echo "Error: $(DEV_SETUP_DIR)/zsh_work not found. Run clone-dev-setup first." && exit 1; \
+		echo "Skipping ~/zr setup: $(DEV_SETUP_DIR)/zsh_work not found (dev_setup not cloned yet)."; \
 	else \
 		echo "Setting up ~/zr worktrees..." && \
 		PATH="$(LOCAL_BIN):$$PATH" zsh -c 'source "$(DEV_SETUP_DIR)/zsh_work" >/dev/null && zr-worktree-init'; \

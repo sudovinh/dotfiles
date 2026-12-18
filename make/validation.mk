@@ -7,7 +7,7 @@ check-env:
 	@if [ ! -f .env ]; then \
 		echo ""; \
 		echo "ERROR: .env file not found."; \
-		echo "  Copy the example and fill in your values:"; \
+		echo "  Run 'make' to create it, or copy the example and fill it in:"; \
 		echo "    cp .env.example .env"; \
 		echo ""; \
 		exit 1; \
@@ -28,6 +28,7 @@ print-variables:
 	@echo "  DEV_SETUP_REPO:       $(if $(DEV_SETUP_REPO),$(DEV_SETUP_REPO),(not set - skipped))"
 	@echo "  OBSIDIAN_NOTES_REPO:  $(if $(OBSIDIAN_NOTES_REPO),$(OBSIDIAN_NOTES_REPO),(not set - skipped))"
 	@echo "  GIT_SSH_KEY:          $(if $(GIT_SSH_KEY),$(GIT_SSH_KEY),(not set - default SSH identity))"
+	@echo "  GIT_SSH_AGENT:        $(if $(GIT_SSH_AGENT),$(GIT_SSH_AGENT),(not set))"
 	@echo "=== System ==="
 	@echo "  OS:     $(UNAME_S)"
 	@echo "  SHELL:  $(SHELL)"
