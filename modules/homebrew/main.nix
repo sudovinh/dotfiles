@@ -9,5 +9,10 @@
       "whatsapp"
       "xtool-org/tap/xtool"
     ];
+
+    # Must be listed: cleanup = "uninstall" also removes unlisted App Store apps.
+    masApps = {
+      Xcode = 497799835;
+    };
   };
 }
