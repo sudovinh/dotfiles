@@ -22,7 +22,10 @@ brews and casks. GUI apps live in Homebrew; CLIs live in Flox.
 
 ## Things to know
 
-- Cleanup is `uninstall`: brews and casks not in the modules are removed on every switch.
+- Cleanup is `uninstall`: brews, casks and App Store apps not in the modules are removed on
+  every switch.
+- `main` installs Xcode (`masApps`), then `scripts/xcode-setup.sh` selects it, accepts the
+  license, and downloads the matching iOS simulator. CocoaPods, watchman and xcbeautify are in Flox.
 - Flakes only see files git tracks: `git add` a new `.nix` file before building.
 - Nix comes from the Flox installer, which owns `/etc/nix/nix.conf`. Flakes are enabled per
   command, and `nix.enable = false` in nix-darwin.

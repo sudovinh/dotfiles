@@ -52,7 +52,7 @@
       "zed"
     ];
 
-    # Mac App Store apps (needs App Store sign-in). Removing one here doesn't uninstall it.
+    # Mac App Store apps (needs App Store sign-in). cleanup uninstalls any not listed (Homebrew 7+).
     masApps = {
       Amphetamine = 937984704;
       Magnet = 441258766;

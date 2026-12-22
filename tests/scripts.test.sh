@@ -1,4 +1,4 @@
-# scripts/brew-preflight.sh and scripts/rex-defaults.sh.
+# scripts/brew-preflight.sh, scripts/rex-defaults.sh and scripts/xcode-setup.sh.
 
 # ---- brew-preflight.sh ----
 
@@ -168,3 +168,51 @@ test_rex_rejects_unknown_command() {
 	assert_out "Usage:"
 }
 
+
+# ---- xcode-setup.sh ----
+
+xsetup() { run bash "$REPO/scripts/xcode-setup.sh" tester; }
+# fresh_xcode [RUNTIMES]: Xcode present, nothing set up; simctl lists RUNTIMES.
+fresh_xcode() {
+	mkdir -p "$XCODE_APP/Contents"
+	stub xcode-select 'case "$1" in -p) echo /Library/Developer/CommandLineTools ;; esac'
+	stub xcodebuild 'case "$1" in -license) [ "$2" = check ] && exit 1 ;; -checkFirstLaunchStatus) exit 1 ;; esac; exit 0'
+	stub xcrun "case \"\$1\" in --sdk) echo 27.2 ;; simctl) printf '%s\n' \"${1:-}\" ;; esac"
+}
+
+test_xcode_setup_skips_without_xcode() {
+	xsetup
+	assert_ok
+	assert_out "not found"
+	assert_not_called "xcodebuild"
+}
+
+test_xcode_setup_does_every_step_on_fresh_xcode() {
+	fresh_xcode
+	xsetup
+	assert_ok
+	assert_called "xcode-select -s $XCODE_APP/Contents/Developer"
+	assert_called "xcodebuild -license accept"
+	assert_called "xcodebuild -runFirstLaunch"
+	assert_called "xcodebuild -downloadPlatform iOS"
+}
+
+test_xcode_setup_skips_done_steps() {
+	fresh_xcode "iOS 27.2 (27.2 - 24C5) - com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+	stub xcode-select "echo $XCODE_APP/Contents/Developer"
+	stub xcodebuild 'exit 0'
+	xsetup
+	assert_ok
+	assert_not_called "xcode-select -s"
+	assert_not_called "-license accept"
+	assert_not_called "-runFirstLaunch"
+	assert_not_called "-downloadPlatform"
+}
+
+test_xcode_setup_download_failure_only_warns() {
+	fresh_xcode
+	stub xcodebuild 'case "$1" in -downloadPlatform) exit 1 ;; esac; exit 0'
+	xsetup
+	assert_ok
+	assert_out "iOS simulator download failed"
+}
