@@ -59,6 +59,9 @@ git-filter-repo.pkg-path = "git-filter-repo"
 f3.pkg-path = "f3"
 cocoapods.pkg-path = "cocoapods"
 cocoapods.systems = ["aarch64-darwin"]
+watchman.pkg-path = "watchman"
+xcbeautify.pkg-path = "xcbeautify"
+xcbeautify.systems = ["aarch64-darwin"]
 yamllint.pkg-path = "yamllint"
 
 

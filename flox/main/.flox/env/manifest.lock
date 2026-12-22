@@ -141,8 +141,17 @@
       "tuicr": {
         "pkg-path": "tuicr"
       },
+      "watchman": {
+        "pkg-path": "watchman"
+      },
       "wget": {
         "pkg-path": "wget"
+      },
+      "xcbeautify": {
+        "pkg-path": "xcbeautify",
+        "systems": [
+          "aarch64-darwin"
+        ]
       },
       "yamllint": {
         "pkg-path": "yamllint"
@@ -4257,6 +4266,96 @@
       "priority": 5
     },
     {
+      "attr_path": "watchman",
+      "broken": false,
+      "derivation": "/nix/store/vpkv1iy8x07iigr3ipbzq0my90hhvrrx-watchman-2026.07.27.00.drv",
+      "description": "Watches files and takes action when they change",
+      "install_id": "watchman",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "watchman-2026.07.27.00",
+      "pname": "watchman",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:24.166373Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2026.07.27.00",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/g8zd3kbsb3xj1188vphgsn55wav3ph85-watchman-2026.07.27.00"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "watchman",
+      "broken": false,
+      "derivation": "/nix/store/2314n6k3yr8k136xbx17ly2hxypbcqp0-watchman-2026.07.27.00.drv",
+      "description": "Watches files and takes action when they change",
+      "install_id": "watchman",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "watchman-2026.07.27.00",
+      "pname": "watchman",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:13:55.376003Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2026.07.27.00",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/y480a57bql24r817kaggmvj4hv5wwm0y-watchman-2026.07.27.00"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "watchman",
+      "broken": false,
+      "derivation": "/nix/store/z1m8lkbppzakbyjf3wn665r0hfxan00l-watchman-2026.07.27.00.drv",
+      "description": "Watches files and takes action when they change",
+      "install_id": "watchman",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "watchman-2026.07.27.00",
+      "pname": "watchman",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T06:42:11.042049Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2026.07.27.00",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/xkqhmb2ml3q0rjqbpmhcgd4ykg1c39f3-watchman-2026.07.27.00"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "wget",
       "broken": false,
       "derivation": "/nix/store/z499jd606y5gs33jxj74p0w7gpnakqyp-wget-1.25.0.drv",
@@ -4360,6 +4459,36 @@
         "out": "/nix/store/84f51khcdyhm4774j8zpm92wbl9l80fw-wget-1.25.0"
       },
       "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "xcbeautify",
+      "broken": false,
+      "derivation": "/nix/store/d2wbhbkdgwi09qgqhq9nghwkbpc091gg-xcbeautify-3.2.1.drv",
+      "description": "Little beautifier tool for xcodebuild",
+      "install_id": "xcbeautify",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+      "name": "xcbeautify-3.2.1",
+      "pname": "xcbeautify",
+      "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "rev_count": 1137158,
+      "rev_date": "2026-12-06T07:15:29Z",
+      "scrape_date": "2026-12-10T05:48:24.167844Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "3.2.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/j1r0pg632yivhk1r63j0diwvlcvbbl1a-xcbeautify-3.2.1"
+      },
+      "system": "aarch64-darwin",
       "group": "toplevel",
       "priority": 5
     },
