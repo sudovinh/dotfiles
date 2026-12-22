@@ -78,6 +78,7 @@ ffmpeg.pkg-path = "ffmpeg"
 qemu.pkg-path = "qemu"
 gnused.pkg-path = "gnused"
 lima.pkg-path = "lima"
+gcrane.pkg-path = "gcrane"
 
 
 ## Environment Variables ---------------------------------------------

@@ -1,2 +1,5 @@
 export EDITOR="code --wait"
 export KUBE_EDITOR="code --wait"
+
+# Fall back to the macOS agent when the terminal's agent socket is gone.
+[[ -S "$SSH_AUTH_SOCK" ]] || export SSH_AUTH_SOCK=$(launchctl getenv SSH_AUTH_SOCK)
