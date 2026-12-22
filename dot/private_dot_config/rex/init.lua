@@ -42,7 +42,7 @@ if exists(obsidian_dev .. "/init.lua") then
 end
 
 -- rex-roar: palette actions for the menu bar app (the app comes from nix-darwin).
-local roar = { "sudovinh/rex-roar", version = "^0.2.0", opts = {} }
+local roar = { "sudovinh/rex-roar", version = "^0.3.0", opts = {} }
 local roar_dev = home .. "/code/sudovinh/rex-roar"
 if exists(roar_dev .. "/init.lua") then
   roar = { "sudovinh/rex-roar", path = roar_dev, opts = {} }
