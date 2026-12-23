@@ -48,4 +48,4 @@ script runs `amber install` after each change. Update with `amber update` and `a
 when those exist, else from the latest `0.x` release.
 
 The Rex Roar menu bar app comes from nix-darwin (the `rex-roar` flake input). To update it:
-`nix flake update rex-roar` (or `make nix-flake-update`), then `make darwin-switch`.
+`nix flake update rex-roar` (or `make nix-flake-update`), then `make`.

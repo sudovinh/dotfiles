@@ -65,14 +65,11 @@ else
 endif
 
 # mac-setup keeps going if a cask fails (as the old brew targets did);
-# rerun `make darwin-switch` once fixed. The sub-make inherits -n.
+# rerun `make` once fixed. The sub-make inherits -n.
 .PHONY: _install-nix-darwin-soft
 _install-nix-darwin-soft:
 	@$(MAKE) install-nix-darwin || \
-		echo "Warning: nix-darwin switch failed; fix it, then run 'make darwin-switch'."
-
-.PHONY: darwin-switch
-darwin-switch: install-nix-darwin ## Build and activate the flake for PROFILE
+		echo "Warning: nix-darwin switch failed; fix it, then run 'make'."
 
 .PHONY: darwin-build
 darwin-build: ## Build the flake for PROFILE without activating (no sudo)

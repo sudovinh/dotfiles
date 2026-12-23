@@ -8,7 +8,7 @@ fix the key (see `GIT_SSH_KEY` in `.env.example`), then run `make` again.
 
 **nix-darwin failed, but the rest of setup ran.** Setup keeps going so your dotfiles still
 apply. Fix the error (often a cask or the CA bundle; see [new-machine.md](new-machine.md)),
-then run `make darwin-switch`.
+then run `make` again.
 
 **A dev_setup pull failed.** `make` only warns. Fix the repo in `~/dev_setup` by hand
 (usually a rebase conflict) and run `make` again.

@@ -13,11 +13,11 @@ brews and casks. GUI apps live in Homebrew; CLIs live in Flox.
 
 | Task | Command |
 |------|---------|
-| Add an app | Edit `modules/homebrew/*.nix`, then `make darwin-switch` |
+| Add an app | Edit `modules/homebrew/*.nix`, then `make` |
 | Upgrade apps | `make update` (bumps the pinned taps, commits `flake.lock`; push it) |
 | See what a switch would remove | `make brew-cleanup-preview` |
 | Build without applying | `make darwin-build` |
-| Update nixpkgs and nix-darwin too | `make nix-flake-update`, then `make darwin-switch` |
+| Update nixpkgs and nix-darwin too | `make nix-flake-update`, then `make` |
 | Roll back | `sudo darwin-rebuild --rollback` (restores the config, not older cask versions) |
 
 ## Things to know
