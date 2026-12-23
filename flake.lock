@@ -143,11 +143,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797926581,
-        "narHash": "sha256-3QekqUY5Nx8rSWJGWj6Nvd25/8DALLftau1tHxfPkjM=",
+        "lastModified": 1798005157,
+        "narHash": "sha256-6FzpRI77vUhgar4tc6bMfOmgWOJJpBs1HrutwygBFRw=",
         "owner": "sudovinh",
         "repo": "rex-roar",
-        "rev": "416178d4948647083a947a0fb11f4afedf1e7273",
+        "rev": "2a7465d776b4e9b12366f45daa9bcd850e00223b",
         "type": "github"
       },
       "original": {
