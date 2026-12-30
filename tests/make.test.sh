@@ -117,7 +117,8 @@ test_public_targets_exist() {
 		setup-shell refresh-flox-config install-flox upgrade-flox install-direnv \
 		install-zellij install-orion claude setup-claude-config sync-repos setup-work \
 		install-powerline-fonts rex-install rex-check rex-pull rex-apply \
-		setup-git-ssh check-github-ssh check-env print-variables test help; do
+		setup-git-ssh check-github-ssh check-env print-variables install-git-hooks \
+		test test-templates help; do
 		is_target "$t" || fail "missing target: $t"
 	done
 }

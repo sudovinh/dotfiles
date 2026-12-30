@@ -4,7 +4,11 @@
     "schema-version": "1.12.0",
     "install": {
       "_1password-cli": {
-        "pkg-path": "_1password-cli"
+        "pkg-path": "_1password-cli",
+        "systems": [
+          "aarch64-linux",
+          "x86_64-linux"
+        ]
       },
       "_7zz": {
         "pkg-path": "_7zz"
@@ -349,36 +353,6 @@
       },
       "system": "x86_64-linux",
       "group": "cloudquery",
-      "priority": 5
-    },
-    {
-      "attr_path": "_1password-cli",
-      "broken": false,
-      "derivation": "/nix/store/34m4iv57hpx75grz012n2m51in1cfm27-1password-cli-2.43.0.drv",
-      "description": "1Password command-line tool",
-      "install_id": "_1password-cli",
-      "license": "Unfree",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "name": "1password-cli-2.43.0",
-      "pname": "_1password-cli",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T05:53:25.614392Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": true,
-      "version": "2.43.0",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/hrhx3sj6lsa47as5rih8rdmrq6sxfx3n-1password-cli-2.43.0"
-      },
-      "system": "aarch64-darwin",
-      "group": "toplevel",
       "priority": 5
     },
     {

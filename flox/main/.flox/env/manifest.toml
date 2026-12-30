@@ -36,6 +36,7 @@ pre-commit.pkg-path = "pre-commit"
 pre-commit.outputs = "all"
 terraform.pkg-path = "terraform"
 _1password-cli.pkg-path = "_1password-cli"
+_1password-cli.systems = ["aarch64-linux", "x86_64-linux"] # macOS: Homebrew cask
 rsync.pkg-path = "rsync"
 claude-code.pkg-path = "claude-code"
 claude-code.pkg-group = "claude-code"

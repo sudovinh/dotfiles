@@ -18,6 +18,7 @@ include make/nix-darwin.mk
 include make/chezmoi.mk
 include make/shell.mk
 include make/flox.mk
+include make/hooks.mk
 include make/claude.mk
 include make/rex.mk
 include make/ssh.mk
@@ -33,12 +34,12 @@ include make/linux.mk
 ifeq ($(UNAME_S), Darwin)
 SETUP_STEPS := request-sudo install-flox _pull-dotfiles _install-nix-darwin-soft \
 	install-powerline-fonts install-chezmoi _rex-check-advisory \
-	setup-chezmoi install-direnv sync-repos setup-shell \
+	setup-chezmoi install-git-hooks install-direnv sync-repos setup-shell \
 	claude setup-work _report-missing-repos
 UPDATE_STEPS := request-sudo brew-taps-update refresh-flox-config
 else ifeq ($(UNAME_S), Linux)
 SETUP_STEPS := install-powerline-fonts install-chezmoi install-zellij install-orion install-flox \
-	install-direnv sync-repos setup-chezmoi setup-shell \
+	install-direnv sync-repos setup-chezmoi install-git-hooks setup-shell \
 	claude _report-missing-repos
 UPDATE_STEPS := refresh-flox-config
 else
@@ -57,6 +58,10 @@ update: check-env $(UPDATE_STEPS) setup ## Bump pinned versions, then run setup
 .PHONY: test
 test: ## Run the test suite (T=<filter> to run some)
 	@tests/run.sh $(T)
+
+.PHONY: test-templates
+test-templates: ## Render the dotfiles for both profiles into a temp home
+	@tests/templates.sh
 
 .PHONY: help
 help: ## Show this message

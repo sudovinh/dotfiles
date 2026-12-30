@@ -1,0 +1,46 @@
+name: macOS
+
+# Only when it matters: macOS runners are often unavailable, which fails the run.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - .github/workflows/macos.yml
+      - Makefile
+      - "*.sh"
+      - make/**
+      - scripts/**
+      - tests/**
+      - dot/**
+      - configs/**
+  pull_request:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-macos:
+    # The suite again with macOS's make 3.81, bash 3.2 and BSD tools.
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: tests/run.sh
+
+      - name: Render templates
+        run: |
+          brew install chezmoi
+          tests/templates.sh

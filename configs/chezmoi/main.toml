@@ -4,7 +4,8 @@
 
 [git]
     autoCommit = true
-    autoPush = true
+    # Review before pushing: this repo is public.
+    autoPush = false
     commitMessageTemplate = "{{ promptString \"commit message:\" }}"
 
 [data]

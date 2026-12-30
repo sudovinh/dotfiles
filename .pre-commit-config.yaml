@@ -3,6 +3,6 @@ repos:
     hooks:
       - id: gitleaks
         name: Detect secrets with gitleaks
-        entry: gitleaks protect --staged --redact
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
         language: system
         pass_filenames: false

@@ -39,6 +39,7 @@ trufflehog.pkg-path = "trufflehog"
 argocd.pkg-path = "argocd"
 nodejs.pkg-path = "nodejs"
 colima.pkg-path = "colima"
+colima.systems = ["aarch64-linux", "x86_64-linux"] # macOS: Homebrew, for brew services
 yamllint.pkg-path = "yamllint"
 s5cmd.pkg-path = "s5cmd"
 git-filter-repo.pkg-path = "git-filter-repo"

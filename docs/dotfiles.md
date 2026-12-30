@@ -20,6 +20,9 @@ profile's data from `configs/chezmoi/<profile>.toml` (email, profile).
 `dot/.chezmoiignore` skips files by profile. For example, only `main` gets
 `~/.pi/agent/models.json` (Pi's Ollama provider, URL from `~/dev_setup/pi/ollama_url`).
 
+`chezmoi add` and `edit` commit but don't push: review, then `chezmoi git push`. `make` installs
+a pre-commit hook that runs gitleaks (`make install-git-hooks`).
+
 ## Flox
 
 CLI packages per profile, activated in every shell:
@@ -71,4 +74,6 @@ Flox-managed Claude Code.
 `make` runs one list of steps per OS (`SETUP_STEPS` in the `Makefile`); each step is idempotent.
 The modules are in `make/`. `make help` lists the targets that have a `##` comment.
 `make test` runs `tests/run.sh`, which runs each target against stubs in a throwaway home.
-CI runs it on Linux and macOS and builds both nix-darwin configs.
+`make test-templates` renders the dotfiles for both profiles with real chezmoi.
+CI runs both on Linux for every push, plus a gitleaks scan. The macOS tests and nix-darwin builds
+run when their files change, and weekly.

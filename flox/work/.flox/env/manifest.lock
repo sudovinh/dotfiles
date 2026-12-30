@@ -44,7 +44,11 @@
         "pkg-path": "cmctl"
       },
       "colima": {
-        "pkg-path": "colima"
+        "pkg-path": "colima",
+        "systems": [
+          "aarch64-linux",
+          "x86_64-linux"
+        ]
       },
       "coreutils": {
         "pkg-path": "coreutils"
@@ -1415,36 +1419,6 @@
         "out": "/nix/store/b4yc08wkygbgkfndmsnnvd9yq6p53vj4-cmctl-2.6.2"
       },
       "system": "x86_64-linux",
-      "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "colima",
-      "broken": false,
-      "derivation": "/nix/store/752gbxwqv8pdkv8svmlha827wgi8y2pf-colima-0.10.3.drv",
-      "description": "Container runtimes with minimal setup",
-      "install_id": "colima",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "name": "colima-0.10.3",
-      "pname": "colima",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T05:53:25.635841Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.10.3",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/j2jwknzpdgpp6fjy2wikxq2nvj61i06c-colima-0.10.3"
-      },
-      "system": "aarch64-darwin",
       "group": "toplevel",
       "priority": 5
     },

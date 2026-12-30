@@ -1,0 +1,50 @@
+name: nix-darwin
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - .github/workflows/darwin.yml
+      - flake.nix
+      - flake.lock
+      - hosts/**
+      - modules/**
+      - pkgs/**
+      - scripts/xcode-setup.sh
+  pull_request:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  darwin-build:
+    # Build both nix-darwin configs and pkgs/ (no activation).
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # --impure: flake.nix reads the username from $USER (the runner's here).
+      - name: Build both configs and custom packages
+        run: |
+          nix --extra-experimental-features 'nix-command flakes' build --impure --no-link \
+            .#darwinConfigurations.main.system \
+            .#darwinConfigurations.work.system \
+            .#darwinConfigurations.main.pkgs.rexpad \
+            .#darwinConfigurations.work.pkgs.mj
