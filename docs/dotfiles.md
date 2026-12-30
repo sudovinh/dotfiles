@@ -15,7 +15,7 @@ profile's data from `configs/chezmoi/<profile>.toml` (email, profile).
 | `~/.config/zellij/config.kdl` | Zellij |
 | `~/.config/rex/` | Rex keys and board, see [rex.md](rex.md) |
 | `~/.local/bin/` | `git-clone-bare-for-worktrees`, `wt-add`, `chezmoi-session-sync`, `tm-backup` |
-| `~/.oh-my-zsh` and its plugins | cloned by chezmoi (`dot/.chezmoiexternal.toml`), pulled weekly |
+| `~/.oh-my-zsh`, `~/.local/share/zsh-custom` (plugins) | cloned by chezmoi (`dot/.chezmoiexternal.toml`), pulled weekly |
 
 `dot/.chezmoiignore` skips files by profile. For example, only `main` gets
 `~/.pi/agent/models.json` (Pi's Ollama provider, URL from `~/dev_setup/pi/ollama_url`).
