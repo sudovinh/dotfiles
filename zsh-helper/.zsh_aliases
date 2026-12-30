@@ -1,0 +1,123 @@
+##SSH STUFF
+alias copymyssh="pbcopy < ~/.ssh/id_rsa.pub"
+alias killssh='killall ssh-agent; eval \"$(ssh-agent)\"'
+alias resetssh='ssh-add -D'
+
+##Easy commands
+alias sourcezsh='source ~/.zshrc && refresh-global'
+alias plz="arch -x86_64 $1"
+alias showFiles='defaults write com.apple.finder AppleShowAllFiles YES; killall Finder /System/Library/CoreServices/Finder.app'
+alias hideFiles='defaults write com.apple.finder AppleShowAllFiles NO; killall Finder /System/Library/CoreServices/Finder.app'
+if command -v ifconfig >/dev/null 2>&1; then
+  IP=$(ifconfig en0 2>/dev/null | awk '$1=="inet" {print $2}')
+else
+  IP=$(ip -4 addr show scope global 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)
+fi
+alias zshconfig="chezmoi edit ~/.zshrc"
+alias check-sha256="shasum -a 256 $1"
+alias check-sha1="shasum -a 1 $1"
+alias check-md5="md5 $1"
+alias resetdns="sudo killall -HUP mDNSResponder"
+alias removeknownhost="ssh-keygen -R $1"
+alias decodebase64="pbpaste | base64 --decode"
+#alias turnonverbose = 'sudo nvram boot-args="-v"'
+#alias turnoffverbose = 'sudo nvram boot-args='
+alias curltime="curl -o /dev/null -s -w 'Establish Connection: %{time_connect}s\nTTFB: %{time_starttransfer}s\nTotal: %{time_total}s\n' "
+alias flushmydns="sudo dscacheutil -flushcache;sudo killall -HUP mDNSResponder"
+alias showpublicip='curl ifconfig.me 2>/dev/null | grep -oE "\b([0-9]{1,3}\.){3}[0-9]{1,3}\b"'
+alias createbashscript='_newbashscript'
+alias dotfiles='cd ~/dotfiles'
+alias chezmoidir='cd ~/.local/share/chezmoi'
+alias chz='/opt/homebrew/bin/chezmoi'
+alias cleannix='nix-store --gc'
+
+## GIT commands
+alias gs='git status'
+alias grestore='git restore'
+alias gpush="git push origin HEAD"
+alias gpushforce="git push origin HEAD --force-with-lease"
+alias gpull="git pull origin HEAD"
+alias gcheck="git checkout $1"
+alias gcmain="git checkout main && git pull origin main"
+alias gfrebase='git fetch -p && git rebase --autostash origin/main'
+alias gresetcommit='git reset HEAD~'
+alias gsubmitplz='git-submit --force-with-lease --ignore-multiple-codeowners-groups-warning $1'
+alias glogline='git log --oneline origin/main..HEAD'
+alias greset-pull="git checkout \$1 && git fetch origin && git reset --hard origin/\$1 && git pull origin \$1"
+alias gitgrep='git grep --color=always $1'
+alias gprcreate='gh pr create'
+alias gprauto='gh pr merge --auto -d -m'
+alias ghardresetmain='git fetch origin && git clean -fd && git reset --hard origin/main'
+
+## AWS commands
+alias unsetaws='unset AWS_DEFAULT_PROFILE AWS_PROFILE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN'
+alias awsavailablecidrs='f(){ aws ec2 describe-subnets --filters "Name=vpc-id,Values=$1" --query "Subnets[*].{SubnetId:SubnetId,AvailableIPs:AvailableIpAddressCount,CIDR:CidrBlock,AZ:AvailabilityZone}" --output table; unset -f f; }; f'
+
+## K8s/Container command
+alias dockerlinuxbox='docker run -ti --rm -v $(pwd):/root/ phusion/baseimage bash'
+alias dockeraws='echo "docker run -it --rm --env AWS_ACCESS_KEY_ID= --env AWS_SECRET_ACCESS_KEY= --env AWS_DEFAULT_REGION= garland/aws-cli-docker sh"'
+alias docker_kill='docker kill $(docker ps -q)'
+alias docker_delete_containers='docker rm $(docker ps -a -q)'
+alias docker_delete_img='docker rmi $(docker images -q)'
+alias docker_build_arm="docker build --platform=linux/arm64 -t $1-arm64 ."
+alias docker_build_amd="docker build --platform=linux/amd64 -t $1-amd64 ."
+alias k='kubectl'
+alias kg="kubectl get"
+alias kd="kubectl describe"
+alias klog="kubectl logs"
+alias kexec="kubectl exec -it"
+alias ka="kubectl apply"
+alias kdel="kubectl delete"
+alias kgetns='kubectl get ns -o jsonpath="{.items[*].metadata.name}" | tr " " "\n"'
+alias kbuild='kustomize build'
+alias kgetsecretyaml="_getk8secret"
+alias kcreatesecretfile='_createk8secret'
+alias k8snetshoot="kubectl run -it vinh-test --image=nicolaka/netshoot --restart=Never --rm -- /bin/bash"
+alias kgetevents='kubectl get events --namespace $1 --sort-by=".metadata.creationTimestamp"'
+alias kgetallresources='kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get -n $1'
+alias kgetpodsinnode='kubectl get pods --all-namespaces -o wide | grep $1'
+alias kgetownerref='f(){ kubectl get sts -n "$1" -o json | jq -r ".items[] | [.metadata.name, .metadata.ownerReferences[0].kind, .metadata.ownerReferences[0].name] | @tsv"; unset -f f; }; f'
+alias kgetnodestypes='k get no --sort-by=.metadata.creationTimestamp -L kops.k8s.io/instance-group,topology.kubernetes.io/zone,karpenter.sh/capacity-type'
+alias dockerarchs='f(){ docker manifest inspect "$1" --verbose | jq -r ".[] | .Descriptor.platform | select(.architecture != \"unknown\") | \"\(.architecture)/\(.os)\"" | sort -u; unset -f f; }; f'
+
+## Shell profiling
+alias zsh-time='time zsh -i -c exit'
+
+## IDE: use switch-ide to change, which-ide to check current
+# The 'code' function is defined in .zsh_functions
+
+## Claude
+alias reload-claude='make -C ~/.local/share/chezmoi setup-claude-config'
+alias claude-resume='atuin threads resume'  # pick a past session and resume it
+
+## Zellij
+alias zj-a='zellij attach'
+alias zj-l='zellij list-sessions'
+alias zj-n='zellij --session'
+alias zj-k='zellij kill-session'
+alias zj-d='zellij detach'
+alias zj-main='zellij attach main 2>/dev/null || zellij --session main'
+alias zj-help='echo "Zellij Aliases:
+  zj-a <name>    Attach to session
+  zj-l            List sessions
+  zj-n <name>    New named session
+  zj-k <name>    Kill session
+  zj-d            Detach
+  zj-main         Attach/create \"main\" session
+  zj-help         Show this help
+
+Copy in Zellij:
+  Mouse select   Auto-copies to clipboard (no mode needed)
+  Ctrl-a         Enter Pane mode
+  | or -         Split pane right / down
+  h/j/k/l        Navigate panes"'
+
+## Flox
+alias flox-update='flox upgrade'
+alias flox-list='flox list'
+alias flox-cli-upgrade='make -C ~/.local/share/chezmoi upgrade-flox'
+alias flox-help='_flox_help'
+
+## Rex
+# Pull the rex-obsidian dev clone and reload Rex (the macOS app keeps rex off PATH).
+alias rex-obsidian-pull='git -C ~/code/sudovinh/rex-obsidian pull --ff-only && "${commands[rex]:-$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex}" --autostart=false config reload'

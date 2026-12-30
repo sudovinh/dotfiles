@@ -1,0 +1,1251 @@
+function updatezsh() {
+  current_dir=$(pwd)
+  chezmoi update
+  cd ~/dev_setup && git pull
+  cd $current_dir
+  source ~/.zshrc
+  refresh-global
+}
+
+###############################################################################
+# IDE Switcher
+# Usage:
+#   switch-ide           # Interactive selection with fzf
+#   switch-ide vscode    # Direct switch to VS Code
+#   switch-ide cursor    # Direct switch to Cursor
+#   switch-ide zed       # Direct switch to Zed
+###############################################################################
+
+# Default IDE (can be overridden in ~/.extra)
+export DEFAULT_IDE="${DEFAULT_IDE:-vscode}"
+
+# IDE configuration file
+IDE_CONFIG_FILE="$HOME/.config/dotfiles/ide"
+KUBE_EDITOR_FILE="$HOME/.config/dotfiles/kube_editor"
+GIT_EDITOR_FILE="$HOME/.config/dotfiles/git_editor"
+
+# Export KUBE_EDITOR from config file if it exists
+if [ -f "$KUBE_EDITOR_FILE" ]; then
+    export KUBE_EDITOR="$(cat "$KUBE_EDITOR_FILE")"
+fi
+
+# Export GIT_EDITOR from config file if it exists (overrides direnv/other settings)
+if [ -f "$GIT_EDITOR_FILE" ]; then
+    export GIT_EDITOR="$(cat "$GIT_EDITOR_FILE")"
+fi
+
+# Available IDEs and their commands
+typeset -A IDE_COMMANDS
+IDE_COMMANDS=(
+    ["vscode"]="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+    ["cursor"]="/Applications/Cursor.app/Contents/Resources/app/bin/cursor"
+    ["zed"]="/Applications/Zed.app/Contents/MacOS/cli"
+    ["sublime"]="/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl"
+    ["webstorm"]="/Applications/WebStorm.app/Contents/MacOS/webstorm"
+    ["intellij"]="/Applications/IntelliJ IDEA.app/Contents/MacOS/idea"
+)
+
+# Editor commands for git and kubectl (with --wait flags for proper editing)
+typeset -A IDE_EDITOR_COMMANDS
+IDE_EDITOR_COMMANDS=(
+    ["vscode"]="code --wait"
+    ["cursor"]="cursor --wait"
+    ["zed"]="zed --wait"
+    ["sublime"]="subl -n -w"
+    ["webstorm"]="webstorm --wait"
+    ["intellij"]="idea --wait"
+)
+
+# Get current IDE from config file
+function _get_current_ide() {
+    if [ -f "$IDE_CONFIG_FILE" ]; then
+        cat "$IDE_CONFIG_FILE"
+    else
+        echo "$DEFAULT_IDE"
+    fi
+}
+
+# Set current IDE and configure git/kubectl editors
+function _set_current_ide() {
+    local ide="$1"
+    mkdir -p "$(dirname "$IDE_CONFIG_FILE")"
+    echo "$ide" > "$IDE_CONFIG_FILE"
+
+    # Configure git editor
+    local editor_cmd="${IDE_EDITOR_COMMANDS[$ide]}"
+    if [ -n "$editor_cmd" ]; then
+        git config --global core.editor "$editor_cmd"
+    fi
+
+    # Configure kubectl editor via environment variable in config file
+    echo "$editor_cmd" > "$KUBE_EDITOR_FILE"
+    export KUBE_EDITOR="$editor_cmd"
+
+    # Configure GIT_EDITOR env var (overrides direnv/other settings)
+    echo "$editor_cmd" > "$GIT_EDITOR_FILE"
+    export GIT_EDITOR="$editor_cmd"
+}
+
+# Switch IDE function
+function switch-ide() {
+    local selected_ide="$1"
+
+    # Get list of installed IDEs
+    local installed_ides=()
+    for ide in ${(k)IDE_COMMANDS}; do
+        local cmd="${IDE_COMMANDS[$ide]}"
+        # Check if IDE is installed
+        if [[ -x "$cmd" ]] || [[ -d "${cmd%/Contents/*}.app" ]]; then
+            installed_ides+=("$ide")
+        fi
+    done
+
+    if [ ${#installed_ides[@]} -eq 0 ]; then
+        echo "No supported IDEs found installed."
+        return 1
+    fi
+
+    # If no argument provided, use fzf for selection
+    if [ -z "$selected_ide" ]; then
+        if ! command -v fzf &>/dev/null; then
+            echo "fzf not found. Specify IDE directly: switch-ide [vscode|cursor|zed|sublime]"
+            echo "Installed IDEs: ${installed_ides[*]}"
+            return 1
+        fi
+
+        local current=$(_get_current_ide)
+        selected_ide=$(printf '%s\n' "${installed_ides[@]}" | fzf --prompt="Select IDE (current: $current): " --height=10)
+
+        if [ -z "$selected_ide" ]; then
+            echo "No IDE selected."
+            return 1
+        fi
+    fi
+
+    # Validate selection
+    local found=0
+    for ide in "${installed_ides[@]}"; do
+        if [[ "$ide" == "$selected_ide" ]]; then
+            found=1
+            break
+        fi
+    done
+
+    if [ $found -eq 0 ]; then
+        echo "IDE '$selected_ide' not found or not installed."
+        echo "Available: ${installed_ides[*]}"
+        return 1
+    fi
+
+    _set_current_ide "$selected_ide"
+    local editor_cmd="${IDE_EDITOR_COMMANDS[$selected_ide]}"
+    echo "Switched to $selected_ide"
+    echo "  - git core.editor: $editor_cmd"
+    echo "  - GIT_EDITOR: $editor_cmd"
+    echo "  - KUBE_EDITOR: $editor_cmd"
+    echo "Run 'source ~/.zshrc' or open new terminal for full effect."
+}
+
+# The 'code' function that uses the current IDE
+function code() {
+    local current_ide=$(_get_current_ide)
+    local cmd="${IDE_COMMANDS[$current_ide]}"
+
+    if [ -z "$cmd" ]; then
+        echo "Unknown IDE: $current_ide. Run 'switch-ide' to configure."
+        return 1
+    fi
+
+    # Check if command exists
+    if [[ -x "$cmd" ]]; then
+        "$cmd" "$@"
+    else
+        echo "IDE command not found: $cmd"
+        echo "Run 'switch-ide' to select a different IDE."
+        return 1
+    fi
+}
+
+# Show current IDE
+function which-ide() {
+    local current=$(_get_current_ide)
+    echo "Current IDE: $current"
+    echo "Command: ${IDE_COMMANDS[$current]}"
+    echo "Editor: ${IDE_EDITOR_COMMANDS[$current]}"
+    echo "Git core.editor: $(git config --global core.editor)"
+    echo "GIT_EDITOR: $GIT_EDITOR"
+    echo "KUBE_EDITOR: $KUBE_EDITOR"
+}
+
+# Interactive git rebase with Zed editor fix
+# Uses --new flag to prevent Zed session restore showing stale rebase-todo files
+function grebase() {
+  git fetch
+
+  local real_editor
+  if [[ -f "$HOME/.config/dotfiles/git_editor" ]]; then
+    real_editor="$(cat "$HOME/.config/dotfiles/git_editor")"
+  else
+    real_editor="$(git config core.editor)"
+  fi
+
+  # If editor is Zed, use --new to avoid session restore showing stale files
+  if [[ "$real_editor" == *"zed"* ]]; then
+    real_editor="zed --new --wait"
+  fi
+
+  if [[ -n "$real_editor" ]]; then
+    GIT_EDITOR="$real_editor" git rebase -i --autosquash --autostash origin/main
+  else
+    echo "No editor available, running non-interactive rebase"
+    git rebase --autosquash --autostash origin/main
+  fi
+}
+
+function _getk8secret(){
+  kubectl get secrets $1 -n $2 -o yaml >> $1.yaml
+}
+
+function _createk8secret(){
+  kubectl create secret generic $2 --from-file=$1 --dry-run=true  --output=yaml > $2.yaml
+}
+
+function codezshfiles() {
+  local zshfile
+  zshfile="$(find $HOME/.local/share/chezmoi/zsh-helper -type f -name '.*' | fzf --height 40% --reverse)"
+
+  if [ -n "$zshfile" ]; then
+    code $zshfile
+  fi
+}
+
+function switchkconfig() {
+  local config
+  local command
+  config="$(ls -1 $HOME/.kube/configs | fzf --height 40% --reverse)"
+
+  if [ -n "$config" ]; then
+    export KUBECONFIG="$HOME/.kube/configs/$config"
+  fi
+
+  echo "Set kubeconfig to $config"
+}
+
+function podsVsNodes() {
+    uniqueNodes=$(kubectl get pod -n $1 -o wide | grep -v NAME | sed 's/ \{1,\}/,/g' | sort --unique -t, -k7,7 | wc -l)
+    pods=$(kubectl get pod -n $1 | grep -v NAME | wc -l)
+    echo "Pods in Namespace: ${pods}\nNodes In Use By Namespace: ${uniqueNodes}"
+}
+
+function _knetworktest() {
+    if [ -n "$1" ]; then
+        img=$1
+    else
+        img='nicolaka/netshoot:latest'
+    fi
+    kubectl run vinh-tmp-shell --rm -i --tty -n examples--emojivoto --image=$img --restart=Never -- /bin/bash
+}
+
+function _newbashscript() {
+    if [ -z "$2" ]; then
+        cp ~/scripts/template_bash_script "$1/default_script";
+    else
+        cp ~/scripts/template_bash_script "$1/$2.sh";
+    fi;
+}
+
+function gitcommit() {
+  local commit_type
+  commit_type="$(echo -e "feat\nfix\nchore\nrefactor\ndocs\nstyle\ntest\nperf\nci\nbuild\nrevert" | fzf)"
+
+  if [ -n "$commit_type" ]; then
+    echo "Selected commit type: $commit_type"
+    echo "Enter commit message:"
+    read -r commit_message
+    if [ -n "$commit_message" ]; then
+      git commit -m "$commit_type: $commit_message"
+    else
+      echo "No commit message entered, exiting."
+    fi
+  else
+    echo "No commit type selected, exiting."
+  fi
+}
+
+# Delete stale deploy branches in a manifests repo clone.
+# usage: gitdeletebranches [--yes] [min_age_hours=24] [batch=100]
+# Dry run unless --yes. Only touches build-ID branches
+# (<app>_YYYYMMDDTHHMMSS_<sha>_<key>[_tier]); age comes from the name (PT).
+function gitdeletebranches() {
+  local yes=0; [[ $1 == --yes ]] && { yes=1; shift }
+  local min_age=${1:-24} batch=${2:-100}
+  zmodload zsh/datetime
+  local cutoff; local -x TZ=America/Los_Angeles
+  strftime -s cutoff %Y%m%d%H%M%S $(( EPOCHSECONDS - min_age * 3600 ))
+
+  local -a branches=(${(f)"$(git ls-remote --heads origin \
+    | awk '{sub("refs/heads/","",$2); print $2}' \
+    | awk -v c="$cutoff" 'match($0,/_[0-9]{8}T[0-9]{6}_/) {
+        ts=substr($0,RSTART+1,15); gsub("T","",ts); if (ts < c) print }')"})
+
+  echo "${#branches} branches older than ${min_age}h"
+  (( ${#branches} )) || return 0
+  if (( ! yes )); then
+    printf '  %s\n' ${branches[1,5]}; echo "  ..."
+    echo "dry run; rerun with --yes to delete"; return 0
+  fi
+
+  local i end
+  for (( i = 1; i <= ${#branches}; i += batch )); do
+    end=$(( i + batch - 1 > ${#branches} ? ${#branches} : i + batch - 1 ))
+    git push --quiet origin --delete ${branches[i,end]} \
+      || echo "batch $i-$end failed; continuing"
+    echo "$end/${#branches}"
+    sleep 2
+  done
+}
+
+function aws_profiles() {
+  profiles=$(aws --no-cli-pager configure list-profiles 2> /dev/null)
+  if [[ -z "$profiles" ]]; then
+    echo "No AWS profiles found in '$HOME/.aws/config, check if ~/.aws/config exists and properly configured.'"
+    return 1
+  else
+    echo $profiles
+  fi
+}
+
+function gresetbranchremote() {
+    # Get the current branch name
+    local branch_name=$(git rev-parse --abbrev-ref HEAD)
+
+    if [ -z "$branch_name" ]; then
+        echo "Error: Unable to determine the current branch."
+        return 1
+    fi
+
+    echo "Fetching the latest changes from origin..."
+    git fetch origin
+
+    echo "Resetting the local branch '$branch_name' to match 'origin/$branch_name'..."
+    git reset --hard origin/"$branch_name"
+
+    echo "The local branch '$branch_name' is now in sync with 'origin/$branch_name'."
+}
+
+function find_merge() {
+  commit=$1
+  branch=${2:-HEAD}
+  (git rev-list $commit..$branch --ancestry-path | cat -n; git rev-list $commit..$branch --first-parent | cat -n) | sort -k2 -s | uniq -f1 -d | sort -n | tail -1 | cut -f2
+}
+
+function show_merge() {
+  merge=$(find_merge $1 $2)
+  [ -n "$merge" ] && git show $merge
+}
+
+function encode2json() {
+  if [[ -z "$1" ]]; then
+    echo "Usage: encodefile <file-path>"
+    return 1
+  fi
+
+  if [[ ! -f "$1" ]]; then
+    echo "Error: File '$1' not found"
+    return 1
+  fi
+
+  cat "$1" | base64 | jq -R --arg type "opaque" '{type: $type, value: .}'
+}
+
+# thanks ssoriche
+# https://github.com/ssoriche/kubectl.fish/blob/main/functions/kubectl-why-not-deleted.fish
+function k-why-not-deleted() {
+    # Handle help option first
+    if [[ " $* " =~ " --help " ]] || [[ " $* " =~ " -h " ]]; then
+        echo "kubectl-why-not-deleted - Analyze why a Kubernetes resource is not being deleted"
+        echo ""
+        echo "USAGE:"
+        echo "  kubectl-why-not-deleted RESOURCE NAME [-n NAMESPACE]"
+        echo ""
+        echo "DESCRIPTION:"
+        echo "  This function analyzes why a Kubernetes resource is not being deleted by checking"
+        echo "  for finalizers, owner references, dependent resources, and providing actionable"
+        echo "  insights. It helps debug stuck deletions by examining the resource's metadata"
+        echo "  and relationships with other resources."
+        echo ""
+        echo "EXAMPLES:"
+        echo "  kubectl-why-not-deleted pod my-pod"
+        echo "  kubectl-why-not-deleted deployment my-app -n production"
+        echo "  kubectl-why-not-deleted pvc my-volume-claim"
+        echo "  kubectl-why-not-deleted namespace my-namespace"
+        echo ""
+        echo "DEPENDENCIES:"
+        echo "  - kubectl: Kubernetes command-line tool"
+        echo "  - jq: JSON processor for parsing resource metadata"
+        echo ""
+        echo "INSTALLATION:"
+        echo "  # macOS"
+        echo "  brew install jq"
+        echo ""
+        echo "  # Ubuntu/Debian"
+        echo "  sudo apt-get install jq"
+        return 0
+    fi
+
+    # Check if we have the required arguments
+    if [[ $# -lt 2 ]]; then
+        echo "Error: Insufficient arguments provided" >&2
+        echo "Usage: kubectl-why-not-deleted RESOURCE NAME [-n NAMESPACE]" >&2
+        echo "Use 'kubectl-why-not-deleted --help' for more information" >&2
+        return 1
+    fi
+
+    # Check if kubectl is available
+    if ! command -v kubectl >/dev/null 2>&1; then
+        echo "Error: kubectl is not installed or not in PATH" >&2
+        echo "Please install kubectl to use this function" >&2
+        return 1
+    fi
+
+    # Check if jq is available
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "Error: jq is required but not installed" >&2
+        echo "Install with: brew install jq (macOS) or apt-get install jq (Ubuntu)" >&2
+        return 1
+    fi
+
+    local resource_type="$1"
+    local resource_name="$2"
+    local namespace_args=""
+
+    # Convert common plural resource types to singular
+    case "$resource_type" in
+        jobs) resource_type="job" ;;
+        pods) resource_type="pod" ;;
+        deployments) resource_type="deployment" ;;
+        services) resource_type="service" ;;
+        configmaps) resource_type="configmap" ;;
+        secrets) resource_type="secret" ;;
+        persistentvolumeclaims|pvcs) resource_type="persistentvolumeclaim" ;;
+        namespaces) resource_type="namespace" ;;
+        replicasets) resource_type="replicaset" ;;
+        statefulsets) resource_type="statefulset" ;;
+        daemonsets) resource_type="daemonset" ;;
+        ingresses) resource_type="ingress" ;;
+        services) resource_type="service" ;;
+        endpoints) resource_type="endpoints" ;;
+        events) resource_type="events" ;;
+        nodes) resource_type="node" ;;
+        persistentvolumes|pvs) resource_type="persistentvolume" ;;
+        storageclasses) resource_type="storageclass" ;;
+        clusterroles) resource_type="clusterrole" ;;
+        clusterrolebindings) resource_type="clusterrolebinding" ;;
+        roles) resource_type="role" ;;
+        rolebindings) resource_type="rolebinding" ;;
+        serviceaccounts) resource_type="serviceaccount" ;;
+        crds) resource_type="crd" ;;
+        customresourcedefinitions) resource_type="customresourcedefinition" ;;
+    esac
+
+    # Parse namespace argument if provided
+    shift 2  # Remove the first two arguments (resource_type and resource_name)
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -n|--namespace)
+                if [[ $# -gt 1 ]]; then
+                    namespace_args="-n$2"
+                    shift 2
+                else
+                    echo "Error: -n/--namespace requires a value" >&2
+                    return 1
+                fi
+                ;;
+            *)
+                shift
+                ;;
+        esac
+    done
+
+    echo "🔍 Analyzing why $resource_type/$resource_name is not being deleted..."
+    echo ""
+
+    # Get the resource in JSON format
+    local resource_json
+    local kubectl_exit_status
+    resource_json=$(kubectl get "$resource_type" "$resource_name" $namespace_args -o json 2>/dev/null)
+    kubectl_exit_status=$?
+
+    if [[ $kubectl_exit_status -ne 0 ]]; then
+        echo "❌ Error: Could not find $resource_type/$resource_name"
+        if [[ -z "$namespace_args" ]]; then
+            echo "   Try specifying a namespace with -n <namespace>"
+        fi
+        return 1
+    fi
+
+    # Check if resource is marked for deletion
+    local deletion_timestamp
+    deletion_timestamp=$(kubectl get "$resource_type" "$resource_name" $namespace_args -o jsonpath='{.metadata.deletionTimestamp}' 2>/dev/null)
+
+    # Also check for finalizers to see if they exist
+    local finalizers_check
+    finalizers_check=$(kubectl get "$resource_type" "$resource_name" $namespace_args -o jsonpath='{.metadata.finalizers}' 2>/dev/null)
+
+    if [[ -z "$deletion_timestamp" ]] || [[ "$deletion_timestamp" == "null" ]]; then
+        echo "ℹ️  Resource is NOT marked for deletion"
+        echo "   The resource has not received a delete request yet."
+        echo "   Use 'kubectl delete $resource_type $resource_name -n ${namespace_args#-n}' to delete it."
+        return 0
+    fi
+
+    echo "🗑️  Resource IS marked for deletion (since: $deletion_timestamp)"
+    echo ""
+
+    # Check for finalizers
+    local finalizers
+    finalizers=$(kubectl get "$resource_type" "$resource_name" $namespace_args -o jsonpath='{.metadata.finalizers[*]}' 2>/dev/null)
+
+    if [[ -n "$finalizers" ]]; then
+        echo "🔒 FINALIZERS blocking deletion:"
+        echo "$finalizers" | tr ' ' '\n' | while read -r finalizer; do
+            if [[ -n "$finalizer" ]]; then
+                echo "   • $finalizer"
+            fi
+        done
+        echo ""
+        echo "💡 Finalizers must be processed by their respective controllers before deletion can complete."
+        echo "   Common solutions:"
+        echo "   - Wait for controllers to process finalizers"
+        echo "   - Check controller logs for errors"
+        echo "   - As last resort, manually remove finalizers (DANGEROUS):"
+        echo "     kubectl patch $resource_type $resource_name -n ${namespace_args#-n} --type='merge' -p '{\"metadata\":{\"finalizers\":null}}'"
+        echo ""
+    else
+        echo "✅ No finalizers blocking deletion"
+        echo ""
+    fi
+
+    # Check for owner references
+    local owner_refs
+    owner_refs=$(kubectl get "$resource_type" "$resource_name" $namespace_args -o jsonpath='{range .metadata.ownerReferences[*]}{.kind}/{.name}{"\n"}{end}' 2>/dev/null)
+
+    if [[ -n "$owner_refs" ]]; then
+        echo "👑 OWNER REFERENCES:"
+        echo "$owner_refs" | while read -r owner; do
+            if [[ -n "$owner" ]]; then
+                echo "   • Owned by: $owner"
+
+                # Check if owner still exists
+                local owner_kind
+                local owner_name
+                owner_kind=$(echo "$owner" | cut -d'/' -f1)
+                owner_name=$(echo "$owner" | cut -d'/' -f2)
+
+                local owner_exists
+                owner_exists=$(kubectl get "$owner_kind" "$owner_name" -n "${namespace_args#-n}" -o name 2>/dev/null)
+                if [[ -n "$owner_exists" ]]; then
+                    local owner_deletion
+                    owner_deletion=$(kubectl get "$owner_kind" "$owner_name" -n "${namespace_args#-n}" -o jsonpath='{.metadata.deletionTimestamp}' 2>/dev/null)
+                    if [[ -n "$owner_deletion" ]]; then
+                        echo "     Status: Owner is also marked for deletion ($owner_deletion)"
+                    else
+                        echo "     Status: Owner still exists and is NOT marked for deletion"
+                    fi
+                else
+                    echo "     Status: Owner no longer exists"
+                fi
+            fi
+        done
+        echo ""
+        echo "💡 Resources with owner references are typically deleted when their owner is deleted."
+        echo ""
+    else
+        echo "✅ No owner references"
+        echo ""
+    fi
+
+    # Check for dependent resources (resources that this one owns)
+    local resource_uid
+    resource_uid=$(kubectl get "$resource_type" "$resource_name" $namespace_args -o jsonpath='{.metadata.uid}' 2>/dev/null)
+
+    if [[ -n "$resource_uid" ]]; then
+        echo "🔗 Checking for DEPENDENT RESOURCES..."
+
+        # Get all resources in the namespace that might be owned by this resource
+        local dependents=()
+
+        # Common resource types that might have owner references
+        local resource_types=("pods" "replicasets" "deployments" "services" "configmaps" "secrets" "persistentvolumeclaims")
+
+        for rt in "${resource_types[@]}"; do
+            local owned_resources
+            owned_resources=$(kubectl get "$rt" -n "${namespace_args#-n}" -o jsonpath='{range .items[?(@.metadata.ownerReferences[0].uid=="'$resource_uid'")]}{.kind}/{.metadata.name}{"\n"}{end}' 2>/dev/null)
+
+            if [[ -n "$owned_resources" ]]; then
+                echo "$owned_resources" | while read -r dep; do
+                    if [[ -n "$dep" ]]; then
+                        dependents+=("$dep")
+                    fi
+                done
+            fi
+        done
+
+        if [[ ${#dependents[@]} -gt 0 ]]; then
+            echo "   Found dependent resources:"
+            for dep in "${dependents[@]}"; do
+                echo "   • $dep"
+            done
+            echo ""
+            echo "💡 These dependent resources should be deleted automatically with cascade deletion."
+        else
+            echo "   ✅ No dependent resources found"
+        fi
+        echo ""
+    fi
+
+    # Final summary and recommendations
+    echo "📋 SUMMARY:"
+
+    if [[ -n "$finalizers" ]]; then
+        echo "   🔴 Deletion blocked by finalizers"
+        echo "   🎯 Action needed: Wait for controllers to process finalizers or investigate controller issues"
+    elif [[ -n "$owner_refs" ]]; then
+        echo "   🟡 Resource has owner references"
+        echo "   🎯 Typically handled automatically when owner is deleted"
+    else
+        echo "   🟢 No obvious blockers found"
+        echo "   🎯 Resource should complete deletion soon"
+    fi
+
+    echo ""
+    echo "🔧 Useful debugging commands:"
+    echo "   kubectl describe $resource_type $resource_name -n ${namespace_args#-n}"
+    echo "   kubectl get events -n ${namespace_args#-n} --field-selector involvedObject.name=$resource_name"
+
+    if [[ -n "$finalizers" ]]; then
+        echo "   kubectl get $resource_type $resource_name -n ${namespace_args#-n} -o yaml | grep -A5 finalizers"
+    fi
+}
+
+kgetpodsnodes() {
+    local namespace="$1"
+
+    if [[ -z "$namespace" ]]; then
+        echo "Usage: check_namespace_nodes <namespace>"
+        echo "Example: check_namespace_nodes web--jobboard"
+        return 1
+    fi
+
+    echo "=== PODS IN NAMESPACE: $namespace ==="
+    kubectl get pods -n "$namespace" -o custom-columns=\
+"POD NAME:.metadata.name,\
+NODE:.spec.nodeName,\
+STATUS:.status.phase,\
+NODE_LABELS:.spec.nodeSelector"
+
+    echo ""
+    echo "=== NODE ARCHITECTURES ==="
+
+    # Get unique nodes that have pods from this namespace
+    local nodes=$(kubectl get pods -n "$namespace" -o jsonpath='{.items[*].spec.nodeName}' | tr ' ' '\n' | sort -u | xargs)
+
+    if [[ -z "$nodes" ]]; then
+        echo "No pods found in namespace '$namespace' or pods are not scheduled to nodes yet."
+        return 1
+    fi
+
+    kubectl get nodes $nodes \
+    -o custom-columns=\
+"NODE:.metadata.name,\
+ARCH:.metadata.labels.kubernetes\.io/arch,\
+INSTANCE:.metadata.labels.node\.kubernetes\.io/instance-type,\
+ZONE:.metadata.labels.topology\.kubernetes\.io/zone,\
+CAPACITY:.metadata.labels.karpenter\.sh/capacity-type"
+}
+
+function awswhoami() {
+    # Get AWS profile
+    local profile="${AWS_PROFILE:-default}"
+
+    # Get AWS region
+    local region
+    region=$(aws configure get region 2>/dev/null)
+
+    # Get caller identity - suppress any browser popup by checking credentials first
+    local account_id user_id arn
+
+    # Try to get identity - if it fails, it means SSO session expired
+    local identity_json
+    identity_json=$(aws sts get-caller-identity --output json 2>&1)
+    local exit_code=$?
+
+    if [[ $exit_code -ne 0 ]]; then
+        echo "Error: Unable to get AWS caller identity." >&2
+        if echo "$identity_json" | grep -q "sso"; then
+            echo "Your AWS SSO session has expired. Run: aws sso login" >&2
+        else
+            echo "Check your AWS credentials." >&2
+        fi
+        return 1
+    fi
+
+    # Parse the JSON output
+    account_id=$(echo "$identity_json" | jq -r '.Account')
+    user_id=$(echo "$identity_json" | jq -r '.UserId')
+    arn=$(echo "$identity_json" | jq -r '.Arn')
+
+    # Display the information cleanly
+    echo "Profile:    $profile"
+    echo "Region:     $region"
+    echo "Account:    $account_id"
+    echo "UserId:     $user_id"
+    echo "Arn:        $arn"
+}
+
+function ecr-login() {
+    # Get the current AWS account ID
+    local account_id
+    account_id=$(aws sts get-caller-identity --query Account --output text 2>/dev/null)
+
+    if [[ -z "$account_id" ]]; then
+        echo "Error: Unable to get AWS account ID. Check your AWS credentials." >&2
+        return 1
+    fi
+
+    # Get the current AWS region
+    local region
+    region=$(aws configure get region 2>/dev/null)
+
+    if [[ -z "$region" ]]; then
+        region="us-east-1"
+        echo "Warning: No region configured, defaulting to us-east-1"
+    fi
+
+    echo "Logging into ECR..."
+    echo "Account ID: $account_id"
+    echo "Region: $region"
+    echo ""
+
+    # Login to ECR
+    aws ecr get-login-password --region "$region" | docker login --username AWS --password-stdin "$account_id.dkr.ecr.$region.amazonaws.com"
+
+    if [[ $? -eq 0 ]]; then
+        echo ""
+        echo "✅ Successfully logged into ECR: $account_id.dkr.ecr.$region.amazonaws.com"
+    else
+        echo ""
+        echo "❌ Failed to log into ECR" >&2
+        return 1
+    fi
+}
+
+function claude() {
+  # All logic lives in the shim, so non-interactive launchers get the same
+  # behavior. The function only beats flox/direnv PATH changes made after .zshenv.
+  ~/.local/shims/claude "$@"
+}
+
+function setup-claude-bedrock() {
+  # Default values
+  local REGION="us-west-2"
+  local TAG_KEY="Name"
+  local MODEL_ID=""
+  local PROFILE_NAME=""
+  local TAG_VALUE=""
+
+  # Available Claude models for inference profiles
+  local -a MODEL_NAMES=(
+    "Claude Opus 4.5"
+    "Claude Sonnet 4.5"
+    "Claude Sonnet 4"
+    "Claude Haiku 3.5"
+  )
+  local -a MODEL_IDS=(
+    "us.anthropic.claude-opus-4-5-20251101-v1:0"
+    "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    "us.anthropic.claude-sonnet-4-20250514-v1:0"
+    "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+  )
+
+  # Parse command line arguments
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      -n|--name)
+        PROFILE_NAME="$2"
+        shift 2
+        ;;
+      -r|--region)
+        REGION="$2"
+        shift 2
+        ;;
+      -k|--tag-key)
+        TAG_KEY="$2"
+        shift 2
+        ;;
+      -v|--tag-value)
+        TAG_VALUE="$2"
+        shift 2
+        ;;
+      -m|--model)
+        MODEL_ID="$2"
+        shift 2
+        ;;
+      -h|--help)
+        echo "Usage: setup-claude-bedrock [OPTIONS]"
+        echo ""
+        echo "Options:"
+        echo "  -n, --name NAME           Name for the inference profile (required)"
+        echo "  -r, --region REGION       AWS region (default: us-west-2)"
+        echo "  -k, --tag-key KEY         Tag key for cost allocation (default: Name)"
+        echo "  -v, --tag-value VALUE     Tag value for cost allocation (default: same as profile name)"
+        echo "  -m, --model MODEL         System inference profile ID (interactive selection if not provided)"
+        echo "  -h, --help                Show this help message"
+        echo ""
+        echo "Available models:"
+        for i in {1..${#MODEL_NAMES[@]}}; do
+          echo "  $i) ${MODEL_NAMES[$i]}: ${MODEL_IDS[$i]}"
+        done
+        echo ""
+        echo "Example:"
+        echo "  setup-claude-bedrock --name \"JohnDoeProfile\""
+        echo "  setup-claude-bedrock --name \"TeamAlpha\" --tag-key \"Team\" --tag-value \"alpha\""
+        return 0
+        ;;
+      *)
+        echo "Unknown option: $1"
+        echo "Use -h or --help for usage information"
+        return 1
+        ;;
+    esac
+  done
+
+  # Validate required arguments
+  if [ -z "$PROFILE_NAME" ]; then
+    echo "Error: Profile name is required. Use -n or --name to specify."
+    return 1
+  fi
+
+  # If no model specified, prompt for selection
+  if [ -z "$MODEL_ID" ]; then
+    echo "Select a Claude model for the inference profile:"
+    echo ""
+    for i in {1..${#MODEL_NAMES[@]}}; do
+      echo "  $i) ${MODEL_NAMES[$i]}"
+    done
+    echo ""
+    echo -n "Enter selection (1-${#MODEL_NAMES[@]}): "
+    read selection
+
+    if [[ ! "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -lt 1 ] || [ "$selection" -gt "${#MODEL_NAMES[@]}" ]; then
+      echo "Invalid selection."
+      return 1
+    fi
+
+    MODEL_ID="${MODEL_IDS[$selection]}"
+    echo ""
+    echo "Selected: ${MODEL_NAMES[$selection]}"
+  fi
+
+  # Set TAG_VALUE to PROFILE_NAME if not specified
+  if [ -z "$TAG_VALUE" ]; then
+    TAG_VALUE="$PROFILE_NAME"
+  fi
+
+  echo "=========================================="
+  echo "Claude Code Bedrock Setup"
+  echo "=========================================="
+  echo "Profile Name: $PROFILE_NAME"
+  echo "Region: $REGION"
+  echo "Model: $MODEL_ID"
+  echo "Tag: $TAG_KEY=$TAG_VALUE"
+  echo "=========================================="
+  echo ""
+
+  # Step 1: Get the system inference profile ARN
+  echo "Step 1: Retrieving system inference profile ARN..."
+  local SYS_ARN
+  SYS_ARN=$(aws bedrock get-inference-profile \
+    --region "$REGION" \
+    --inference-profile-identifier "$MODEL_ID" \
+    --query "inferenceProfileArn" \
+    --output text)
+
+  if [ -z "$SYS_ARN" ]; then
+    echo "Error: Failed to retrieve system inference profile ARN"
+    return 1
+  fi
+
+  echo "System inference profile ARN: $SYS_ARN"
+  echo ""
+
+  # Step 2: Create the application inference profile
+  echo "Step 2: Creating application inference profile..."
+  local CREATE_RESPONSE
+  CREATE_RESPONSE=$(aws bedrock create-inference-profile \
+    --inference-profile-name "$PROFILE_NAME" \
+    --model-source "copyFrom=$SYS_ARN" \
+    --region "$REGION" \
+    --tags "key=$TAG_KEY,value=$TAG_VALUE" \
+    --output json)
+
+  if [ $? -ne 0 ]; then
+    echo "Error: Failed to create application inference profile"
+    return 1
+  fi
+
+  echo "Application inference profile created successfully!"
+  echo ""
+
+  # Step 3: Wait a moment for profile to be fully active
+  echo "Step 3: Waiting for profile to become active..."
+  sleep 2
+
+  # Step 4: Retrieve the application inference profile ARN
+  echo "Step 4: Retrieving application inference profile details..."
+  local APP_PROFILE_INFO
+  APP_PROFILE_INFO=$(aws bedrock list-inference-profiles \
+    --region "$REGION" \
+    --type-equals APPLICATION \
+    --query "inferenceProfileSummaries[?inferenceProfileName=='$PROFILE_NAME'].[inferenceProfileName, inferenceProfileArn, inferenceProfileId]" \
+    --output text)
+
+  if [ -z "$APP_PROFILE_INFO" ]; then
+    echo "Error: Failed to retrieve application inference profile details"
+    return 1
+  fi
+
+  # Parse the output
+  local APP_PROFILE_ARN=$(echo "$APP_PROFILE_INFO" | awk '{print $2}')
+  local APP_PROFILE_ID=$(echo "$APP_PROFILE_INFO" | awk '{print $3}')
+
+  echo "Profile Name: $(echo "$APP_PROFILE_INFO" | awk '{print $1}')"
+  echo "Profile ARN: $APP_PROFILE_ARN"
+  echo "Profile ID: $APP_PROFILE_ID"
+  echo ""
+
+  # Step 5: Generate environment variable setup
+  echo "=========================================="
+  echo "Setup Complete!"
+  echo "=========================================="
+  echo ""
+  echo "Add these environment variables to your shell configuration:"
+  echo ""
+  echo "export CLAUDE_CODE_USE_BEDROCK=1"
+  echo "export AWS_REGION=\"$REGION\""
+  echo "export ANTHROPIC_MODEL=\"$APP_PROFILE_ID\""
+  echo ""
+  echo "Or run these commands now:"
+  echo ""
+  echo "  export CLAUDE_CODE_USE_BEDROCK=1"
+  echo "  export AWS_REGION=\"$REGION\""
+  echo "  export ANTHROPIC_MODEL=\"$APP_PROFILE_ARN\""
+  echo ""
+  echo "To make these permanent, add them to your ~/.bashrc or ~/.zshrc:"
+  echo ""
+  echo "  echo 'export CLAUDE_CODE_USE_BEDROCK=1' >> ~/.zshrc"
+  echo "  echo 'export AWS_REGION=\"$REGION\"' >> ~/.zshrc"
+  echo "  echo 'export ANTHROPIC_MODEL=\"$APP_PROFILE_ARN\"' >> ~/.zshrc"
+  echo "  source ~/.zshrc"
+  echo ""
+  echo "=========================================="
+  echo "Verification"
+  echo "=========================================="
+  echo ""
+  echo "To verify your setup, run:"
+  echo ""
+  echo "  aws bedrock get-inference-profile \\"
+  echo "    --region \"$REGION\" \\"
+  echo "    --inference-profile-identifier \"$APP_PROFILE_ARN\""
+  echo ""
+  echo "Then test Claude Code with:"
+  echo "  claude \"Hello, test message\""
+  echo ""
+}
+
+# List Bedrock inference profiles - Show existing AWS Bedrock inference profiles
+function list-bedrock-profiles() {
+  local REGION="us-west-2"
+  local TYPE="APPLICATION"
+  local VERBOSE=false
+
+  # Parse command line arguments
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      -r|--region)
+        REGION="$2"
+        shift 2
+        ;;
+      -t|--type)
+        TYPE="$2"
+        shift 2
+        ;;
+      -a|--all)
+        TYPE=""
+        shift
+        ;;
+      -v|--verbose)
+        VERBOSE=true
+        shift
+        ;;
+      -h|--help)
+        echo "Usage: list-bedrock-profiles [OPTIONS]"
+        echo ""
+        echo "List existing AWS Bedrock inference profiles"
+        echo ""
+        echo "Options:"
+        echo "  -r, --region REGION       AWS region (default: us-west-2)"
+        echo "  -t, --type TYPE           Profile type: APPLICATION or SYSTEM (default: APPLICATION)"
+        echo "  -a, --all                 Show all profile types"
+        echo "  -v, --verbose             Show full details including ARN"
+        echo "  -h, --help                Show this help message"
+        echo ""
+        echo "Examples:"
+        echo "  list-bedrock-profiles                  # List your application profiles"
+        echo "  list-bedrock-profiles -t SYSTEM       # List available system profiles"
+        echo "  list-bedrock-profiles -a              # List all profiles"
+        echo "  list-bedrock-profiles -v              # Show full details"
+        return 0
+        ;;
+      *)
+        echo "Unknown option: $1"
+        echo "Use -h or --help for usage information"
+        return 1
+        ;;
+    esac
+  done
+
+  local QUERY_ARGS=("--region" "$REGION")
+
+  if [ -n "$TYPE" ]; then
+    QUERY_ARGS+=("--type-equals" "$TYPE")
+  fi
+
+  echo "Listing Bedrock inference profiles (region: $REGION, type: ${TYPE:-ALL})"
+  echo "=========================================="
+
+  if [ "$VERBOSE" = true ]; then
+    aws bedrock list-inference-profiles "${QUERY_ARGS[@]}" \
+      --query "inferenceProfileSummaries[].{Name:inferenceProfileName,ID:inferenceProfileId,ARN:inferenceProfileArn,Type:type,Status:status}" \
+      --output table
+  else
+    aws bedrock list-inference-profiles "${QUERY_ARGS[@]}" \
+      --query "inferenceProfileSummaries[].{Name:inferenceProfileName,ID:inferenceProfileId,Type:type,Status:status}" \
+      --output table
+  fi
+}
+
+###############################################################################
+# Delete StatefulSets with cascade=orphan
+# Useful for fixing ArgoCD sync issues with immutable StatefulSet fields
+#
+# Usage:
+#   delete-statefulsets-orphan <namespace> [--dry-run]
+#
+# Examples:
+#   delete-statefulsets-orphan logs--loki --dry-run
+#   delete-statefulsets-orphan logs--loki
+###############################################################################
+function delete-statefulsets-orphan() {
+    if [[ $# -lt 1 ]]; then
+        echo "Usage: delete-statefulsets-orphan <namespace> [--dry-run]"
+        echo ""
+        echo "Delete all StatefulSets in a namespace with --cascade=orphan."
+        echo "This keeps PVCs and pods running while removing the StatefulSet resource,"
+        echo "allowing ArgoCD to recreate them with updated specs."
+        echo ""
+        echo "Examples:"
+        echo "  delete-statefulsets-orphan logs--loki --dry-run"
+        echo "  delete-statefulsets-orphan logs--loki"
+        return 1
+    fi
+
+    local namespace="$1"
+    shift
+
+    local dry_run_flag=""
+    if [[ ${1-} == "--dry-run" ]]; then
+        dry_run_flag="true"
+        echo "=== DRY RUN MODE ==="
+    fi
+
+    echo "Namespace: ${namespace}"
+    echo "Current kubectl context: $(kubectl config current-context)"
+    echo ""
+
+    # Get all StatefulSets in the namespace
+    local statefulsets
+    statefulsets=$(kubectl get statefulset --namespace="${namespace}" -o jsonpath='{.items[*].metadata.name}' 2>/dev/null)
+
+    if [[ -z ${statefulsets} ]]; then
+        echo "No StatefulSets found in namespace ${namespace}"
+        return 0
+    fi
+
+    echo "=== Deleting StatefulSets (cascade=orphan) ==="
+    echo "This will delete the StatefulSet resources but keep PVCs and pods running."
+    echo "ArgoCD will recreate the StatefulSets on next sync."
+    echo ""
+
+    for sts in ${=statefulsets}; do
+        echo "Deleting StatefulSet: ${sts}"
+        if [[ -n ${dry_run_flag} ]]; then
+            echo "  [dry-run] would delete statefulset/${sts}"
+        else
+            kubectl delete statefulset "${sts}" \
+                --namespace="${namespace}" \
+                --cascade=orphan
+        fi
+    done
+
+    echo ""
+    echo "Done!"
+    echo ""
+    echo "Next steps:"
+    echo "1. Trigger an ArgoCD sync to recreate the StatefulSets"
+    echo "2. Verify pods are running: kubectl get pods -n ${namespace}"
+    echo "3. Check ArgoCD sync status"
+}
+
+###############################################################################
+# Get last restart state for pods in a namespace
+# Shows why pods restarted (OOMKilled, Error, etc.)
+#
+# Usage:
+#   kpod-last-state <namespace>           # All pods in namespace
+#   kpod-last-state <namespace> <pod>     # Specific pod
+#
+# Examples:
+#   kpod-last-state monitoring--prometheus
+#   kpod-last-state web--jobboard my-pod-0
+###############################################################################
+function kgetpod-last-state() {
+    if [[ $# -lt 1 ]]; then
+        echo "Usage: kpod-last-state <namespace> [pod-name]"
+        echo ""
+        echo "Show the last termination state for restarted pods."
+        echo "Displays reason, exit code, and timestamps for container restarts."
+        echo ""
+        echo "Examples:"
+        echo "  kpod-last-state monitoring--prometheus"
+        echo "  kpod-last-state web--jobboard my-pod-0"
+        return 1
+    fi
+
+    local namespace="$1"
+    local pod_name="${2:-}"
+
+    if [[ -n "$pod_name" ]]; then
+        # Single pod
+        echo "=== Last State for pod: $pod_name ==="
+        kubectl get pod "$pod_name" -n "$namespace" -o json 2>/dev/null | jq -r '
+            .status.containerStatuses[]? |
+            select(.restartCount > 0) |
+            "Container: \(.name)\n  Restart Count: \(.restartCount)\n  Last State: \(.lastState.terminated.reason // "N/A")\n  Exit Code: \(.lastState.terminated.exitCode // "N/A")\n  Finished: \(.lastState.terminated.finishedAt // "N/A")\n  Message: \(.lastState.terminated.message // "N/A")\n"
+        '
+    else
+        # All pods in namespace
+        echo "=== Last State for restarted pods in namespace: $namespace ==="
+        kubectl get pods -n "$namespace" -o json 2>/dev/null | jq -r '
+            .items[] |
+            . as $pod |
+            .status.containerStatuses[]? |
+            select(.restartCount > 0) |
+            "Pod: \($pod.metadata.name)\n  Container: \(.name)\n  Restart Count: \(.restartCount)\n  Last State: \(.lastState.terminated.reason // "N/A")\n  Exit Code: \(.lastState.terminated.exitCode // "N/A")\n  Finished: \(.lastState.terminated.finishedAt // "N/A")\n"
+        '
+    fi
+
+    # Check if any output was produced
+    local result
+    if [[ -n "$pod_name" ]]; then
+        result=$(kubectl get pod "$pod_name" -n "$namespace" -o json 2>/dev/null | jq -r '.status.containerStatuses[]? | select(.restartCount > 0) | .name')
+    else
+        result=$(kubectl get pods -n "$namespace" -o json 2>/dev/null | jq -r '.items[].status.containerStatuses[]? | select(.restartCount > 0) | .name')
+    fi
+
+    if [[ -z "$result" ]]; then
+        echo "No restarted containers found."
+    fi
+}
+
+###############################################################################
+# Get pods with restarts only, sorted by restart count
+#
+# Usage:
+#   kgetrestarts                          # Current namespace
+#   kgetrestarts -n <namespace>           # Specific namespace
+#   kgetrestarts -A                       # All namespaces
+###############################################################################
+function kgetrestarts() {
+    kubectl get pods "$@" --sort-by=".status.containerStatuses[0].restartCount" \
+        -o custom-columns="NAME:.metadata.name,RESTARTS:.status.containerStatuses[0].restartCount,STATUS:.status.phase" \
+        | awk 'NR==1 || $2>0'
+}
+
+###############################################################################
+# Flox environment switcher using fzf
+# Usage:
+#   floxswitch           # Interactive fzf picker, activates selected env
+###############################################################################
+function floxswitch() {
+  if ! command -v fzf &>/dev/null; then
+    echo "fzf not found. Install with: brew install fzf"
+    return 1
+  fi
+
+  local env_list
+  # Sort order: active first (0), then /main paths (1), then everything else (2)
+  env_list=$(flox envs 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | awk '
+    /^Active/   { section = "active" }
+    /^Inactive/ { section = "inactive" }
+    /^[[:space:]]+[^[:space:]]/ {
+      gsub(/^[[:space:]]+/, "")
+      if ($2 ~ /^\//) {
+        status = (section == "active") ? " [active]" : ""
+        if (section == "active")    key = "0"
+        else if ($2 ~ /\/main$/)    key = "1"
+        else                        key = "2"
+        print key "\t" $1 status "\t" $2
+      }
+    }
+  ' | sort -t$'\t' -k1,1 | cut -f2-)
+
+  if [[ -z "$env_list" ]]; then
+    echo "No flox environments found."
+    return 1
+  fi
+
+  local selected
+  selected=$(echo "$env_list" \
+    | fzf --prompt="flox env> " \
+          --height=40% \
+          --reverse \
+          --delimiter=$'\t' \
+          --with-nth=1 \
+          --preview='echo "Path: {2}"' \
+    )
+
+  [[ -z "$selected" ]] && return 0
+
+  local env_path
+  env_path=$(echo "$selected" | cut -f2)
+
+  echo "Activating: $env_path"
+  flox activate -d "$env_path"
+}
+
+function _flox_help() {
+  echo "Flox Aliases:
+  flox-update          Upgrade packages in active env (flox upgrade)
+  flox-list            List installed packages in active env (flox list)
+  flox-cli-upgrade     Upgrade the flox CLI itself (make upgrade-flox)
+  floxswitch           Interactive env switcher (fzf)
+
+Flox Commands:
+  flox activate -d <path>   Activate an env by path
+  flox install <pkg>        Install a package
+  flox uninstall <pkg>      Remove a package
+  flox search <query>       Search available packages
+  flox show <pkg>           Show available versions of a package
+  flox envs                 List all known environments"
+}

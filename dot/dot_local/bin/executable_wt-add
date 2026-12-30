@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: wt-add <name> [<branch>]
+
+Add a git worktree.
+
+Bare-repo setups (a .bare/ dir above $PWD, else $WT_DEFAULT_ROOT): <root>/<name>.
+Any other git repo: ~/code/.worktrees/<repo>/<name>.
+
+If <branch> is omitted, creates a new branch named <name> based on the
+remote's default branch.
+
+EXAMPLES:
+  wt-add my-feature
+  wt-add hotfix origin/release-1.0
+USAGE
+}
+
+# Walk up from $PWD looking for a .bare/ directory
+_find_bare_root() {
+  local dir="$PWD"
+  while [[ "$dir" != "/" ]]; do
+    if [[ -d "$dir/.bare" ]]; then
+      echo "$dir"
+      return 0
+    fi
+    dir="$(dirname "$dir")"
+  done
+  return 1
+}
+
+if [[ $# -lt 1 ]] || [[ "$1" == "-h" ]] || [[ "$1" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+name="$1"
+branch="${2:-}"
+
+# Resolve where the worktree goes: bare root by walk-up, then a plain repo,
+# then $WT_DEFAULT_ROOT.
+base="origin/main"
+if root="$(_find_bare_root 2>/dev/null)"; then
+  wt_path="$root/$name"
+elif common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"; then
+  root="$(dirname "$common")"
+  wt_path="$HOME/code/.worktrees/$(basename "$root")/$name"
+  base="$(git -C "$root" symbolic-ref -q --short refs/remotes/origin/HEAD || echo origin/main)"
+elif [[ -n "${WT_DEFAULT_ROOT:-}" ]]; then
+  root="$WT_DEFAULT_ROOT"
+  wt_path="$root/$name"
+else
+  echo "Error: not in a git repo and WT_DEFAULT_ROOT is unset" >&2
+  exit 1
+fi
+
+if [[ ! -d "$root/.bare" ]] && [[ ! -e "$root/.git" ]]; then
+  echo "Error: no git repo at $root" >&2
+  exit 1
+fi
+
+if [[ -d "$wt_path" ]]; then
+  echo "Error: $wt_path already exists" >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$wt_path")"
+if [[ -n "$branch" ]]; then
+  git -C "$root" worktree add "$wt_path" "$branch"
+else
+  echo "Fetching latest ${base#origin/}..."
+  git -C "$root" fetch origin "${base#origin/}"
+  git -C "$root" worktree add "$wt_path" -b "$name" "$base"
+fi
+
+# Bare-repo worktrees only: symlink the shared .envrc
+envrc_src="$HOME/dev_setup/worktree-config/envrc"
+if [[ -d "$root/.bare" ]] && [[ -f "$envrc_src" ]] && [[ ! -e "$wt_path/.envrc" ]]; then
+  ln -sf "$envrc_src" "$wt_path/.envrc"
+  if command -v direnv &>/dev/null; then
+    direnv allow "$wt_path" 2>/dev/null || true
+  fi
+fi
+
+echo ""
+echo "Worktree ready: $wt_path"
+echo "  cd $wt_path"

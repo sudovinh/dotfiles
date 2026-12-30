@@ -1,0 +1,17 @@
+# Read by every zsh, including non-interactive ones (Rex run, scripts).
+# Keep it to PATH. Don't source anything that acts on "$@" here: a sourced file
+# with no arguments inherits the shell's own argv (e.g. `env claude ...`).
+# Work-only PATH setup belongs in ~/dev_setup/zsh_work.
+
+# nix-darwin packages (it doesn't manage /etc/zsh*; see hosts/common.nix).
+[[ -d /run/current-system/sw/bin ]] && path=(/run/current-system/sw/bin ${path:#/run/current-system/sw/bin})
+
+# Shims that must win over flox and project envs (see ~/.local/shims/claude).
+path=("$HOME/.local/shims" ${path:#$HOME/.local/shims})
+export PATH
+
+# Non-interactive shells skip the flox/nix setup that sets this; nix's fallback
+# path doesn't exist on macOS, so fetches fail TLS without it.
+if [[ -z ${NIX_SSL_CERT_FILE:-} && -r /etc/ssl/cert.pem ]]; then
+  export NIX_SSL_CERT_FILE=/etc/ssl/cert.pem
+fi

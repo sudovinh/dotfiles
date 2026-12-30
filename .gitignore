@@ -1,0 +1,8 @@
+.chezmoiroot
+.env
+.claude/
+.worktrees/
+
+# Deep-research output
+research_notes/
+reports/

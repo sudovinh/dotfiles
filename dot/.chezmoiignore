@@ -1,0 +1,4 @@
+{{ if or (ne .profile "main") (not (stat (joinPath .chezmoi.homeDir "dev_setup/pi/ollama_url"))) }}
+# Pi's ollama provider: main only, and needs its URL from ~/dev_setup/pi/ollama_url.
+.pi/agent/models.json
+{{ end }}

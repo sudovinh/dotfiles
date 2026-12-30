@@ -1,0 +1,12 @@
+[edit]
+    command = "zed"
+    args = ["--wait"]
+
+[git]
+    autoCommit = true
+    autoPush = true
+    commitMessageTemplate = "{{ promptString \"commit message:\" }}"
+
+[data]
+    email = "vinh@sudovinh.com"
+    profile = "main"

@@ -1,0 +1,13 @@
+[user]
+	email = {{ .email | quote }}
+	name = Vinh Nguyen
+[github]
+  user = sudovinh
+[core]
+	editor = "zed --wait"
+	excludesfile = {{ .chezmoi.homeDir }}/.gitignore_global
+[push]
+    autoSetupRemote = true
+# Per-machine settings written by `make setup` (e.g. GIT_SSH_KEY); skipped if absent.
+[include]
+	path = ~/.config/dotfiles/gitconfig
